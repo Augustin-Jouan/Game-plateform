@@ -1,0 +1,27 @@
+package com.example;
+
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+
+public class Displayable implements com.example.interfaces.Displayable{
+
+    private Image spriteSheet;
+    private ImageView sprite;
+    private Location location;
+    private Pane root;
+
+    public Displayable(Location location,Pane root,String path) {
+        spriteSheet = new Image(path);
+        sprite = new ImageView(spriteSheet);
+        this.location = location;
+        this.root = root;
+        root.getChildren().add(sprite);
+    }
+    @Override
+    public void display() {
+        sprite.setX(location.getX());
+        sprite.setY(location.getY());
+    }
+    
+}
