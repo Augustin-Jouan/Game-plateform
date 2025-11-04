@@ -19,8 +19,8 @@ public class App extends Application {
         this.root = new Pane();
         this.scene = new Scene(root, 1280, 720);
 
-        Ghost ghost = new Ghost(100, 200, "/ghost.png", 3.0);
-        root.getChildren().add(ghost.getSprite());
+        Mario mario = new Mario(100, 200, "/mario.png", 3.0);
+        root.getChildren().add(mario.getSprite());
 
 
         stage.setScene(scene);
