@@ -1,38 +1,33 @@
 package com.example;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-
 import java.io.IOException;
 
-/**
- * JavaFX App
- */
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+
 public class App extends Application {
 
-    private static Scene scene;
+    private Scene scene;
+    private Pane root;
 
     @Override
-    public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+    public void start(Stage stage) throws IOException{
+
+        this.root = new Pane();
+        this.scene = new Scene(root, 1280, 720);
+
+        Ghost ghost = new Ghost(100, 200, "/ghost.png", 3.0);
+        root.getChildren().add(ghost.getSprite());
+
+
         stage.setScene(scene);
         stage.show();
-    }
-
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }
