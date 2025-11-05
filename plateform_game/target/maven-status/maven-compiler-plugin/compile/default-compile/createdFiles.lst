@@ -1,4 +1,5 @@
 com/example/Entity.class
+<<<<<<< HEAD
 com/example/App.class
 com/example/Location.class
 com/example/Mario.class
@@ -9,3 +10,6 @@ com/example/HorizontalMovement.class
 module-info.class
 com/example/interfaces/Location.class
 com/example/Turtle.class
+=======
+module-info.class
+>>>>>>> main

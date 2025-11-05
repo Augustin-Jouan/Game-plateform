@@ -19,7 +19,5 @@ public class Turtle{
     public void update(){
         horizontalMovement.update();
         displayable.display();
-        verticalMovement.accelerate(App.GRAVITY);
-        verticalMovement.update();
     }
 }
