@@ -1,5 +1,6 @@
 package com.example;
 
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 
 import javafx.animation.KeyFrame;
@@ -8,7 +9,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import javafx.util.Duration; 
+import javafx.util.Duration;
 
 
 
@@ -40,6 +41,14 @@ public class App extends Application {
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
 
+        KeyDetecter keyDetecter = new KeyDetecter();
+        try {
+            keyDetecter.addInput(KeyEvent.VK_UP, this,this.getClass().getMethod("hello"),null);
+        } catch (NoSuchMethodException | SecurityException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
     }
     public static void main(String[] args) {
         launch();   
@@ -58,5 +67,9 @@ public class App extends Application {
         turtleHorizontalMovement.accelerate(2);
         
         turtle = new Turtle(turtleLocation,turtleDisplayable, turtleHorizontalMovement);
+    }
+
+    public void hello(){
+        System.out.println("Hello");
     }
 }
