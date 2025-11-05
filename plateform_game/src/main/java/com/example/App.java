@@ -20,17 +20,21 @@ public class App extends Application {
     private Mario mario;
     private static Turtle turtle;
     public static final double GRAVITY = 0.5;
+    private Turtle turtle;
+    private FactoryEntity factory;
 
     @Override
     public void start(Stage stage) throws IOException{
 
         this.root = new Pane();
         this.scene = new Scene(root, 1280, 720);
+        factory = new FactoryEntity(root);
 
-        mario = new Mario(100, 200, "/mario.png", 3.0);
-        root.getChildren().add(mario.getSprite());
+        mario = factory.newMario(500, 100);
+        mario.accelerateX(-4);
 
-        create_turtle();
+        turtle = factory.newTurtle(150, 150);
+        turtle.accelerateX(3);
 
         stage.setScene(scene);
         stage.show();
@@ -51,14 +55,8 @@ public class App extends Application {
         mario.update();
         turtle.update();
 
-        if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-        System.out.println("Collision!");
-    }
-
-    }
-
-    private void create_turtle() {
-        turtle = new Turtle(300, 200, "/turtle.png", 2);
-        root.getChildren().add(turtle.getSprite());
+        //if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
+        //    System.out.println("Collision!");
+        //}
     }
 }

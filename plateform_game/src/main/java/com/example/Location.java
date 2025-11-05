@@ -1,5 +1,6 @@
 package com.example;
 
+
 public class Location implements com.example.interfaces.Location {
 
     private double x;
