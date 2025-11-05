@@ -1,4 +1,12 @@
-/home/bertrand-nzomigni/Git project/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Entity.java
-/home/bertrand-nzomigni/Git project/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/App.java
-/home/bertrand-nzomigni/Git project/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java
-/home/bertrand-nzomigni/Git project/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Mario.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/HorizontalMovement.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/HorizontalMovement.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/CollisionUtil.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Entity.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Location.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Mario.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Location.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Displayable.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Turtle.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Displayable.java
+/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/App.java
