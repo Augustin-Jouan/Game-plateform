@@ -12,7 +12,7 @@ public class FactoryEntity {
         Location location = new Location(x, y);
         Displayable displayable = new Displayable(location, pane,"/turtle.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
-
+        VerticalMovement verticalMovement = new VerticalMovement(location);
         return new Turtle(location, displayable, horizontalMovement);
     }
 
@@ -20,7 +20,7 @@ public class FactoryEntity {
         Location location = new Location(x, y);
         Displayable displayable = new Displayable(location, pane,"/mario.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
-
+        VerticalMovement verticalMovement = new VerticalMovement(location);
         return new Mario(location, displayable, horizontalMovement);
     }
 

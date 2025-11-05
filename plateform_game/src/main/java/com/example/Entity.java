@@ -13,12 +13,14 @@ public abstract class Entity {
     private Location location;
     private Displayable displayable;
     private HorizontalMovement horizontalMovement;
+    private VerticalMovement verticalMovement;
 
     // --- Constructeur ---
-    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement) {
+    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement) {
         this.location = location;
         this.displayable = displayable;
         this.horizontalMovement = horizontalMovement;
+        this.verticalMovement = verticalMovement;
         
     }
 
@@ -30,6 +32,8 @@ public abstract class Entity {
     // --- Méthode abstraite à implémenter par les sous-classes ---
     public void update(){
         horizontalMovement.update();
+        verticalMovement.accelerate(App.GRAVITY);
+        verticalMovement.update();
         displayable.display();
     }
 
@@ -41,3 +45,4 @@ public abstract class Entity {
         return displayable.getSprite();
     }
 }
+verticalMovement.accelerate(App.GRAVITY);

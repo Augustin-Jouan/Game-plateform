@@ -20,7 +20,6 @@ public class App extends Application {
     private Mario mario;
     private static Turtle turtle;
     public static final double GRAVITY = 0.5;
-    private Turtle turtle;
     private FactoryEntity factory;
 
     @Override
