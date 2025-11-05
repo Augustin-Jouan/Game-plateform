@@ -11,7 +11,8 @@ public class Mario extends Entity {
 
     @Override
     public void update() {
-        // This will be filled in later (for movement, animation, etc.)
+        sprite.setTranslateX(position.getX());
+        sprite.setTranslateY(position.getY());
     }
 
     public double getSpeed() {

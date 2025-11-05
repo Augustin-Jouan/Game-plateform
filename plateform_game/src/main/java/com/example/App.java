@@ -48,15 +48,15 @@ public class App extends Application {
     public void update(){
         mario.update();
         turtle.update();
+
+        if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
+        System.out.println("Collision!");
     }
 
-    private void create_turtle(){
-        
-        Location turtleLocation = new Location(100,100);
-        Displayable turtleDisplayable = new Displayable(turtleLocation, root,"turtle.png");
-        HorizontalMovement turtleHorizontalMovement = new HorizontalMovement(turtleLocation);
-        turtleHorizontalMovement.accelerate(2);
-        
-        turtle = new Turtle(turtleLocation,turtleDisplayable, turtleHorizontalMovement);
+    }
+
+    private void create_turtle() {
+        turtle = new Turtle(300, 200, "/turtle.png", 2);
+        root.getChildren().add(turtle.getSprite());
     }
 }
