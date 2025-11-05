@@ -52,8 +52,8 @@ public class App extends Application {
         mario.update();
         turtle.update();
 
-        //if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-        //    System.out.println("Collision!");
-        //}
+        if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
+            System.out.println("Collision!");
+        }
     }
 }
