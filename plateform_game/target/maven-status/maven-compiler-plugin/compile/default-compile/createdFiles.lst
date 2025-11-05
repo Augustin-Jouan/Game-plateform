@@ -4,6 +4,7 @@ com/example/Location.class
 com/example/FactoryEntity.class
 com/example/Mario.class
 com/example/interfaces/Displayable.class
+com/example/CollisionUtil.class
 com/example/interfaces/HorizontalMovement.class
 com/example/Displayable.class
 module-info.class
