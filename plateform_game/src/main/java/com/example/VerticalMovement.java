@@ -1,0 +1,28 @@
+package com.example;
+
+public class VerticalMovement implements com.example.interfaces.VerticalMovement {
+
+    private double speed;
+    private Location location;
+    
+
+    public VerticalMovement(Location location) {
+        this.location = location;
+    }
+
+    @Override
+    public void changeSpeed(double speed) {
+        this.speed = speed;
+    }
+
+    @Override
+    public void accelerate(double acceleration) {
+        this.speed += acceleration;
+    }
+
+    @Override
+    public void update() {
+        location.setY(speed + location.getY());
+    }
+    
+}

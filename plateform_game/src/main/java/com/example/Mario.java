@@ -9,6 +9,8 @@ public class Mario extends Entity {
         this.speed = speed;
     }
 
+    
+
     @Override
     public void update() {
         // This will be filled in later (for movement, animation, etc.)

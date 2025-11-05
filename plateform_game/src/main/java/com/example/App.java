@@ -19,6 +19,7 @@ public class App extends Application {
     private Pane root;
     private Mario mario;
     private static Turtle turtle;
+    public static final double GRAVITY = 0.5;
 
     @Override
     public void start(Stage stage) throws IOException{
@@ -34,6 +35,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
 
+        // loop
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
         Timeline gameLoop = new Timeline(keyFrame);
@@ -56,7 +58,8 @@ public class App extends Application {
         Displayable turtleDisplayable = new Displayable(turtleLocation, root,"turtle.png");
         HorizontalMovement turtleHorizontalMovement = new HorizontalMovement(turtleLocation);
         turtleHorizontalMovement.accelerate(2);
+        VerticalMovement turtleVerticalMovement = new VerticalMovement(turtleLocation);
         
-        turtle = new Turtle(turtleLocation,turtleDisplayable, turtleHorizontalMovement);
+        turtle = new Turtle(turtleLocation,turtleDisplayable, turtleHorizontalMovement, turtleVerticalMovement);
     }
 }
