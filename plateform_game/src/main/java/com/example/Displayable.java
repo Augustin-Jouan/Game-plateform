@@ -23,5 +23,9 @@ public class Displayable implements com.example.interfaces.Displayable{
         sprite.setX(location.getX());
         sprite.setY(location.getY());
     }
-    
+
+    public ImageView getSprite() {
+    return sprite;
+    }
+   
 }

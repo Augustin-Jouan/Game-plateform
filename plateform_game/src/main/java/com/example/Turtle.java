@@ -1,19 +1,31 @@
 package com.example;
 
-public class Turtle {
-    private Location location;
-    private Displayable displayable;
-    private HorizontalMovement horizontalMovement;
+public class Turtle extends Entity {
 
-    public Turtle(Location location, Displayable displayable, HorizontalMovement horizontalMovement){
-        this.location = location;
-        this.displayable = displayable;
-        this.horizontalMovement = horizontalMovement;
-        
+    private double speed;
+
+    public Turtle(double x, double y, String imagePath, double speed) {
+        super(x, y, imagePath);
+        this.speed = speed;
     }
 
-    public void update(){
-        horizontalMovement.update();
-        displayable.display();
+    @Override
+    public void update() {
+        position = position.add(speed, 0);
+
+        if (position.getX() <= 0 || position.getX() >= 1280 - sprite.getImage().getWidth()) {
+            speed = -speed;
+        }
+
+        sprite.setTranslateX(position.getX());
+        sprite.setTranslateY(position.getY());
+    }
+
+    public double getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(double speed) {
+        this.speed = speed;
     }
 }
