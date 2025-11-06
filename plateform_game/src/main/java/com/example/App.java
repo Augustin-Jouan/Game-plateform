@@ -44,16 +44,8 @@ public class App extends Application {
 
         keyFactory = new KeyFactory(this);
         
-        keyHandler = keyFactory.createBasic();
-        keyReleaseHandler = keyFactory.createRelease(mario);
-
-        scene.setOnKeyPressed(event ->{
-            keyHandler.keyPressed(event);
-        });
-
-        scene.setOnKeyReleased(event -> {
-            keyReleaseHandler.keyRelease(event);
-        });
+        keyHandler = keyFactory.createBasic(mario,scene);
+        keyReleaseHandler = keyFactory.createRelease(mario,scene);
 
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
@@ -87,13 +79,5 @@ public class App extends Application {
         if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
             //System.out.println("Collision between Mario and Turtle!");
         }
-    }
-
-    public void goLeft(){
-        mario.goLeft();
-    }
-
-    public void goRight(){
-        mario.goRight();
     }
 }

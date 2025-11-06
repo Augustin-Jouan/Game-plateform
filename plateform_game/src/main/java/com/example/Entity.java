@@ -12,7 +12,7 @@ public abstract class Entity {
     protected ImageView sprite;
     private Location location;
     private Displayable displayable;
-    private HorizontalMovement horizontalMovement;
+    protected  HorizontalMovement horizontalMovement;
     private VerticalMovement verticalMovement;
 
     // --- Constructeur ---
@@ -51,21 +51,5 @@ public abstract class Entity {
 
     public void resetSpeed(){
         horizontalMovement.changeSpeed(0);
-    }
-
-    public void goLeft(){
-        System.out.println("Appelé (Gauche) !");
-        horizontalMovement.goLeft();
-        if (horizontalMovement.getSpeed() < -5){
-            horizontalMovement.changeSpeed(-5);
-        }
-    }
-
-    public void goRight(){
-        System.out.println("Appelé (Droite) !");
-        horizontalMovement.goRight();
-        if (horizontalMovement.getSpeed() > 5){
-            horizontalMovement.changeSpeed(5);
-        }
     }
 }

@@ -3,7 +3,6 @@ package com.example;
 public class HorizontalMovement implements com.example.interfaces.HorizontalMovement {
 
     private double speed;
-    private double moment;
     private Location location;
     
 
@@ -29,22 +28,6 @@ public class HorizontalMovement implements com.example.interfaces.HorizontalMove
     @Override
     public double getSpeed(){
         return speed;
-    }
-
-    @Override
-    public void goLeft(){
-        speed = speed - 1;
-    }
-
-    @Override
-    public void goRight(){
-        speed = speed + 1;
-
-    }
-
-    @Override
-    public void resetSpeed() {
-        speed = 0;
     }
     
 }
