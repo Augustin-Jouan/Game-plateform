@@ -1,12 +1,12 @@
 package com.example;
 
-public class Mario extends Entity {
+public class Obelix extends Entity {
 
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady};
     int inertia;
     private MovementState movementState;
  
-    public Mario(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement) {
         super(location,displayable,horizontalMovement, verticalMovement);
         movementState = MovementState.Steady;
         inertia = 0;
