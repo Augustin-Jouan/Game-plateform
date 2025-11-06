@@ -1,12 +1,12 @@
 package com.example;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -21,6 +21,7 @@ public class App extends Application {
     private Mario mario;
     private Turtle turtle;
     private FactoryEntity factory;
+    private KeyHandler keyHandler;
 
     @Override
     public void start(Stage stage) throws IOException{
@@ -38,20 +39,24 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
 
+        keyHandler = new KeyHandler();
+        try {
+            keyHandler.addInput(KeyCode.valueOf("LEFT"),this,this.getClass().getMethod("goLeft"),null);
+            keyHandler.addInput(KeyCode.valueOf("RIGHT"),this,this.getClass().getMethod("goRight"),null);
+        } catch (NoSuchMethodException | SecurityException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+        scene.setOnKeyPressed(event ->{
+            keyHandler.keyPressed(event);
+        });
+
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
         Timeline gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
-
-        KeyDetecter keyDetecter = new KeyDetecter();
-        keyDetecter.init();
-        try {
-            keyDetecter.addInput(KeyEvent.VK_UP, this,this.getClass().getMethod("hello"),null);
-        } catch (NoSuchMethodException | SecurityException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
 
     }
     public static void main(String[] args) {
@@ -67,7 +72,11 @@ public class App extends Application {
         }
     }
 
-    public void hello(){
-        System.out.println("Hello");
+    public void goLeft(){
+        mario.accelerateX(-3);
+    }
+
+    public void goRight(){
+        mario.accelerateX(3);
     }
 }
