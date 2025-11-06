@@ -30,7 +30,7 @@ public class KeyHandler{
         try {
             inputMethod.get(key).invoke(inputObject.get(key),inputArgs.get(key));
         } catch (Exception e) {
-            System.out.println("Error");
+            //System.out.println("Error");
         }
         
     }
