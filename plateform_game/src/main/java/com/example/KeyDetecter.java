@@ -1,12 +1,13 @@
 package com.example;
 
-import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-public class KeyDetecter implements KeyListener{
+import javax.swing.JFrame;
+public class KeyDetecter extends JFrame implements KeyListener{
 
     private Map<Integer,Object> inputObject;
     private Map<Integer,Method> inputMethod;
@@ -16,6 +17,10 @@ public class KeyDetecter implements KeyListener{
         inputObject = new HashMap<>();
         inputMethod = new HashMap<>();
         inputArgs = new HashMap<>();
+    }
+
+    public void init() {
+        this.addKeyListener(this);
     }
 
     public void addInput(int key,Object object,Method method,Object[] args){

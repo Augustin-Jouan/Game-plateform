@@ -45,6 +45,7 @@ public class App extends Application {
         gameLoop.play();
 
         KeyDetecter keyDetecter = new KeyDetecter();
+        keyDetecter.init();
         try {
             keyDetecter.addInput(KeyEvent.VK_UP, this,this.getClass().getMethod("hello"),null);
         } catch (NoSuchMethodException | SecurityException e) {
@@ -62,7 +63,7 @@ public class App extends Application {
         turtle.update();
 
         if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-            System.out.println("Collision!");
+            //System.out.println("Collision!");
         }
     }
 
