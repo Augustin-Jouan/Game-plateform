@@ -5,7 +5,4 @@ public interface  HorizontalMovement {
     void accelerate(double acceleration);
     void update();
     double getSpeed();
-    void goLeft();
-    void goRight();
-    void resetSpeed();
 }
