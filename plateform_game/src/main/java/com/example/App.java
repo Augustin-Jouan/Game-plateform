@@ -20,6 +20,7 @@ public class App extends Application {
     private Pane root;
     private Mario mario;
     private Turtle turtle;
+    public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
 
     @Override
@@ -38,6 +39,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
 
+        // loop
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
         Timeline gameLoop = new Timeline(keyFrame);
