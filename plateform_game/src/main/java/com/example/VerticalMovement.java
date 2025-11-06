@@ -4,7 +4,6 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
 
     private double speed;
     private Location location;
-    
 
     public VerticalMovement(Location location) {
         this.location = location;
@@ -23,5 +22,13 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
     @Override
     public void update() {
         location.setY(speed + location.getY());
+    }
+
+    public double getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(double speed) {
+        this.speed = speed;
     }
 }
