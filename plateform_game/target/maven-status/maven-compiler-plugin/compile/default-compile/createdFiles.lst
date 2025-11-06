@@ -7,7 +7,9 @@ com/example/interfaces/Displayable.class
 com/example/CollisionUtil.class
 com/example/interfaces/HorizontalMovement.class
 com/example/Displayable.class
-module-info.class
 com/example/HorizontalMovement.class
+module-info.class
 com/example/interfaces/Location.class
+com/example/interfaces/VerticalMovement.class
+com/example/VerticalMovement.class
 com/example/Turtle.class

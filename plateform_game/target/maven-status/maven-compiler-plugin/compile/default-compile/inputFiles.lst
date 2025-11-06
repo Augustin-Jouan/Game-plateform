@@ -1,27 +1,15 @@
-<<<<<<< HEAD
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/HorizontalMovement.java
-/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Location.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/VerticalMovement.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Mario.java
-/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Entity.java
-/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/App.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Turtle.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Displayable.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Location.java
-/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Displayable.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/VerticalMovement.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Location.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Entity.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/App.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/FactoryEntity.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/CollisionUtil.java
 /home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/HorizontalMovement.java
-=======
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/HorizontalMovement.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/HorizontalMovement.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/CollisionUtil.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Entity.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Mario.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Location.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Turtle.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/interfaces/Displayable.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/FactoryEntity.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Location.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/Displayable.java
-/home/florian/Documents/All/Pro/Formation/Epitech/project_java/T-JAV-501-REN_3/plateform_game/src/main/java/com/example/App.java
->>>>>>> main

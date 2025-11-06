@@ -45,4 +45,3 @@ public abstract class Entity {
         return displayable.getSprite();
     }
 }
-verticalMovement.accelerate(App.GRAVITY);

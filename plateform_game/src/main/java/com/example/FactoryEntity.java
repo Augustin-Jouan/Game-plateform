@@ -13,7 +13,7 @@ public class FactoryEntity {
         Displayable displayable = new Displayable(location, pane,"/turtle.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        return new Turtle(location, displayable, horizontalMovement);
+        return new Turtle(location, displayable, horizontalMovement, verticalMovement);
     }
 
     public Mario newMario(double x, double y){
@@ -21,7 +21,7 @@ public class FactoryEntity {
         Displayable displayable = new Displayable(location, pane,"/mario.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        return new Mario(location, displayable, horizontalMovement);
+        return new Mario(location, displayable, horizontalMovement, verticalMovement);
     }
 
 }
