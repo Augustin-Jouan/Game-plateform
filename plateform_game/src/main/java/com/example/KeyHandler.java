@@ -1,32 +1,32 @@
 package com.example;
 
-import java.awt.event.KeyListener;
-import java.awt.event.KeyEvent;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-public class KeyDetecter implements KeyListener{
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
-    private Map<Integer,Object> inputObject;
-    private Map<Integer,Method> inputMethod;
-    private Map<Integer,Object[]> inputArgs;
+public class KeyHandler{
 
-    public KeyDetecter(){
+    private Map<KeyCode,Object> inputObject;
+    private Map<KeyCode,Method> inputMethod;
+    private Map<KeyCode,Object[]> inputArgs;
+
+    public KeyHandler(){
         inputObject = new HashMap<>();
         inputMethod = new HashMap<>();
         inputArgs = new HashMap<>();
     }
 
-    public void addInput(int key,Object object,Method method,Object[] args){
+    public void addInput(KeyCode key,Object object,Method method,Object[] args){
         inputObject.put(key,object);
         inputMethod.put(key,method);
         inputArgs.put(key,args);
     }
 
-    @Override
     public void keyPressed(KeyEvent keyEvent) {
-        int key = keyEvent.getKeyCode();
+        KeyCode key = keyEvent.getCode();
         try {
             inputMethod.get(key).invoke(inputObject.get(key),inputArgs.get(key));
         } catch (Exception e) {
@@ -34,11 +34,5 @@ public class KeyDetecter implements KeyListener{
         }
         
     }
-
-    @Override
-    public void keyReleased(KeyEvent e){};
-
-    @Override
-    public void keyTyped(KeyEvent e) {}
     
 }
