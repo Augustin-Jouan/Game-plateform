@@ -1,13 +1,10 @@
 package com.example;
 
-import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 
 public class KeyFactory {
-    private Application application;
-    public KeyFactory(Application application){
-        this.application = application;
+    public KeyFactory(){
     }
 
     public KeyHandler createBasic(Entity entity,Scene scene){
