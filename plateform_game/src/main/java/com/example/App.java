@@ -59,25 +59,12 @@ public class App extends Application {
         launch();   
     }
 
-    public void update(Level level){
+    public void update(Level level) {
+        // Update positions
         mario.update();
         turtle.update();
 
-        // --- check collision with ground blocks ---
-        for (Block block : level.getBlocks()) {
-            if (block.isCollidable() && CollisionUtil.checkCollision(mario.getSprite(), block.getDisplayable().getSprite())) {
-                block.onCollision(mario);
-                //System.out.println("Mario on ground!");
-            }
-
-            if (block.isCollidable() && CollisionUtil.checkCollision(turtle.getSprite(), block.getDisplayable().getSprite())) {
-                block.onCollision(turtle);
-            }
-        }
-
-        // --- collision between entities ---
-        if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-            //System.out.println("Collision between Mario and Turtle!");
-        }
+        // Handle collisions
+        Collision.handleAll(mario, turtle, level);
     }
 }

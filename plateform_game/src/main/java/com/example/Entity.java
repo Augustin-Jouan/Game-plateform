@@ -16,12 +16,12 @@ public abstract class Entity {
     private VerticalMovement verticalMovement;
 
     // --- Constructeur ---
-    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement) {
+    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement) {
         this.location = location;
         this.displayable = displayable;
         this.horizontalMovement = horizontalMovement;
         this.verticalMovement = verticalMovement;
-        
+
     }
 
     // --- Getter pour la position ---
@@ -30,14 +30,14 @@ public abstract class Entity {
     }
 
     // --- Méthode abstraite à implémenter par les sous-classes ---
-    public void update(){
+    public void update() {
         horizontalMovement.update();
-        //verticalMovement.accelerate(App.GRAVITY);
+        verticalMovement.accelerate(App.GRAVITY);
         verticalMovement.update();
         displayable.display();
     }
 
-    public void accelerateX(double acceleration){
+    public void accelerateX(double acceleration) {
         horizontalMovement.accelerate(acceleration);
     }
 
@@ -45,11 +45,27 @@ public abstract class Entity {
         return displayable.getSprite();
     }
 
-    public double getSpeed(){
+    public double getSpeed() {
         return horizontalMovement.getSpeed();
     }
 
-    public void resetSpeed(){
+    public void resetSpeed() {
         horizontalMovement.changeSpeed(0);
+    }
+
+    public void goLeft(){
+        System.out.println("Appelé (Gauche) !");
+        horizontalMovement.goLeft();
+        if (horizontalMovement.getSpeed() < -5){
+            horizontalMovement.changeSpeed(-5);
+        }
+    }
+
+    public void goRight(){
+        System.out.println("Appelé (Droite) !");
+        horizontalMovement.goRight();
+        if (horizontalMovement.getSpeed() > 5){
+            horizontalMovement.changeSpeed(5);
+        }
     }
 }
