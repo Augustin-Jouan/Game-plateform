@@ -51,7 +51,7 @@ public class App extends Application {
         });
 
         Duration frameDuration = Duration.millis(16);
-        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
+        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
         Timeline gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
