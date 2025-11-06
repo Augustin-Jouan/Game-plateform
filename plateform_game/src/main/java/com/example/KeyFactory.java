@@ -19,4 +19,17 @@ public class KeyFactory {
         }
         return keyHandler;
     }
+
+    public keyReleaseHandler createRelease(Entity entity){
+        keyReleaseHandler keyReleaseHandler = new keyReleaseHandler();
+        try {
+            keyReleaseHandler.addInput(KeyCode.valueOf("LEFT"),entity,entity.getClass().getMethod("resetSpeed"),null);
+            keyReleaseHandler.addInput(KeyCode.valueOf("RIGHT"),entity,entity.getClass().getMethod("resetSpeed"),null);
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        } catch (SecurityException e) {
+            e.printStackTrace();
+        }
+        return keyReleaseHandler;
+    }
 }

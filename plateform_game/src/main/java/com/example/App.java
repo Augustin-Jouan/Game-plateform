@@ -23,6 +23,7 @@ public class App extends Application {
     private FactoryEntity factory;
     private KeyFactory keyFactory;
     private KeyHandler keyHandler;
+    private keyReleaseHandler keyReleaseHandler;
 
     @Override
     public void start(Stage stage) throws IOException{
@@ -34,7 +35,6 @@ public class App extends Application {
         Level level = new Level(root);
 
         mario = factory.newMario(500, 100);
-        mario.accelerateX(-4);
 
         turtle = factory.newTurtle(150, 150);
         turtle.accelerateX(3);
@@ -45,13 +45,18 @@ public class App extends Application {
         keyFactory = new KeyFactory(this);
         
         keyHandler = keyFactory.createBasic();
+        keyReleaseHandler = keyFactory.createRelease(mario);
 
         scene.setOnKeyPressed(event ->{
             keyHandler.keyPressed(event);
         });
 
+        scene.setOnKeyReleased(event -> {
+            keyReleaseHandler.keyRelease(event);
+        });
+
         Duration frameDuration = Duration.millis(16);
-        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
+        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
         Timeline gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
@@ -70,7 +75,7 @@ public class App extends Application {
         for (Block block : level.getBlocks()) {
             if (block.isCollidable() && CollisionUtil.checkCollision(mario.getSprite(), block.getDisplayable().getSprite())) {
                 block.onCollision(mario);
-                System.out.println("Mario on ground!");
+                //System.out.println("Mario on ground!");
             }
 
             if (block.isCollidable() && CollisionUtil.checkCollision(turtle.getSprite(), block.getDisplayable().getSprite())) {
@@ -80,15 +85,15 @@ public class App extends Application {
 
         // --- collision between entities ---
         if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-            System.out.println("Collision between Mario and Turtle!");
+            //System.out.println("Collision between Mario and Turtle!");
         }
     }
 
     public void goLeft(){
-        mario.accelerateX(-3);
+        mario.goLeft();
     }
 
     public void goRight(){
-        mario.accelerateX(3);
+        mario.goRight();
     }
 }

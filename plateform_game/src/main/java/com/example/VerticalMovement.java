@@ -24,5 +24,4 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
     public void update() {
         location.setY(speed + location.getY());
     }
-    
 }
