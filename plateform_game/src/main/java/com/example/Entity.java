@@ -32,7 +32,7 @@ public abstract class Entity {
     // --- Méthode abstraite à implémenter par les sous-classes ---
     public void update(){
         horizontalMovement.update();
-        verticalMovement.accelerate(App.GRAVITY);
+        //verticalMovement.accelerate(App.GRAVITY);
         verticalMovement.update();
         displayable.display();
     }
@@ -43,5 +43,29 @@ public abstract class Entity {
 
     public ImageView getSprite() {
         return displayable.getSprite();
+    }
+
+    public double getSpeed(){
+        return horizontalMovement.getSpeed();
+    }
+
+    public void resetSpeed(){
+        horizontalMovement.changeSpeed(0);
+    }
+
+    public void goLeft(){
+        System.out.println("Appelé (Gauche) !");
+        horizontalMovement.goLeft();
+        if (horizontalMovement.getSpeed() < -5){
+            horizontalMovement.changeSpeed(-5);
+        }
+    }
+
+    public void goRight(){
+        System.out.println("Appelé (Droite) !");
+        horizontalMovement.goRight();
+        if (horizontalMovement.getSpeed() > 5){
+            horizontalMovement.changeSpeed(5);
+        }
     }
 }
