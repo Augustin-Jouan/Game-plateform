@@ -53,19 +53,27 @@ public abstract class Entity {
         horizontalMovement.changeSpeed(0);
     }
 
-    public void goLeft(){
-        System.out.println("Appelé (Gauche) !");
-        horizontalMovement.goLeft();
-        if (horizontalMovement.getSpeed() < -5){
-            horizontalMovement.changeSpeed(-5);
+    public void onCollision(Block block) {
+        if (block instanceof GroundBlock) {
+            double entityBottom = location.getY() + displayable.getSprite().getBoundsInParent().getHeight();
+            double blockTop = block.getDisplayable().getSprite().getY();
+
+            if (verticalMovement.getSpeed() > 0 && entityBottom > blockTop) {
+                location.setY(blockTop - displayable.getSprite().getBoundsInParent().getHeight());
+                verticalMovement.setSpeed(0);
+            }
         }
     }
 
-    public void goRight(){
-        System.out.println("Appelé (Droite) !");
-        horizontalMovement.goRight();
-        if (horizontalMovement.getSpeed() > 5){
-            horizontalMovement.changeSpeed(5);
-        }
+    //public void onCollision(Entity other) {
+        // Example: stop horizontal movement when hitting another entity
+    //    double dx = location.getX() - other.getLocation().getX();
+
+    //    if (dx > 0) horizontalMovement.changeSpeed(Math.max(horizontalMovement.getSpeed(), 0));
+    //    else horizontalMovement.changeSpeed(Math.min(horizontalMovement.getSpeed(), 0));
+    //}
+
+    public Displayable getDisplayable() {
+        return displayable;
     }
 }
