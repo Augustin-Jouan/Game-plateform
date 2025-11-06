@@ -10,6 +10,6 @@ public class GroundBlock extends Block {
 
     @Override
     public void onCollision(Entity entity) {
-
+        entity.onCollision(this);
     }
 }
