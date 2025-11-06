@@ -17,7 +17,7 @@ public class App extends Application {
 
     private Scene scene;
     private Pane root;
-    private Mario mario;
+    private Obelix obelix;
     private Turtle turtle;
     public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
@@ -34,7 +34,7 @@ public class App extends Application {
 
         Level level = new Level(root);
 
-        mario = factory.newMario(500, 100);
+        obelix = factory.newObelix(500, 100);
 
         turtle = factory.newTurtle(150, 150);
         turtle.accelerateX(3);
@@ -44,8 +44,8 @@ public class App extends Application {
 
         keyFactory = new KeyFactory(this);
         
-        keyHandler = keyFactory.createBasic(mario,scene);
-        keyReleaseHandler = keyFactory.createRelease(mario,scene);
+        keyHandler = keyFactory.createBasic(obelix,scene);
+        keyReleaseHandler = keyFactory.createRelease(obelix,scene);
 
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
@@ -61,10 +61,10 @@ public class App extends Application {
 
     public void update(Level level) {
         // Update positions
-        mario.update();
+        obelix.update();
         turtle.update();
 
         // Handle collisions
-        Collision.handleAll(mario, turtle, level);
+        Collision.handleAll(obelix, turtle, level);
     }
 }
