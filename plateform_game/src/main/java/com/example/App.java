@@ -18,7 +18,7 @@ public class App extends Application {
     private Scene scene;
     private Pane root;
     private Mario mario;
-    private static Turtle turtle;
+    private Turtle turtle;
     public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
 
