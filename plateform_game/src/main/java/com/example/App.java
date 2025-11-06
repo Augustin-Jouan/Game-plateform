@@ -6,7 +6,6 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -20,8 +19,9 @@ public class App extends Application {
     private Pane root;
     private Mario mario;
     private Turtle turtle;
-    public static final double GRAVITY = 0.5;
+    public static final double GRAVITY = 0;
     private FactoryEntity factory;
+    private KeyFactory keyFactory;
     private KeyHandler keyHandler;
 
     @Override
@@ -40,14 +40,9 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
 
-        keyHandler = new KeyHandler();
-        try {
-            keyHandler.addInput(KeyCode.valueOf("LEFT"),this,this.getClass().getMethod("goLeft"),null);
-            keyHandler.addInput(KeyCode.valueOf("RIGHT"),this,this.getClass().getMethod("goRight"),null);
-        } catch (NoSuchMethodException | SecurityException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
+        keyFactory = new KeyFactory(this);
+        
+        keyHandler = keyFactory.createBasic();
 
         scene.setOnKeyPressed(event ->{
             keyHandler.keyPressed(event);
@@ -60,6 +55,7 @@ public class App extends Application {
         gameLoop.play();
 
     }
+
     public static void main(String[] args) {
         launch();   
     }
