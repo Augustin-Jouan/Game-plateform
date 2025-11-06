@@ -20,6 +20,7 @@ public class App extends Application {
     private Pane root;
     private Mario mario;
     private Turtle turtle;
+    public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
     private KeyHandler keyHandler;
 
