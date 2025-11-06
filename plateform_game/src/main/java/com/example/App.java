@@ -31,6 +31,8 @@ public class App extends Application {
         this.scene = new Scene(root, 1280, 720);
         factory = new FactoryEntity(root);
 
+        Level level = new Level(root);
+
         mario = factory.newMario(500, 100);
         mario.accelerateX(-4);
 
@@ -60,12 +62,25 @@ public class App extends Application {
         launch();   
     }
 
-    public void update(){
+    public void update(Level level){
         mario.update();
         turtle.update();
 
+        // --- check collision with ground blocks ---
+        for (Block block : level.getBlocks()) {
+            if (block.isCollidable() && CollisionUtil.checkCollision(mario.getSprite(), block.getDisplayable().getSprite())) {
+                block.onCollision(mario);
+                System.out.println("Mario on ground!");
+            }
+
+            if (block.isCollidable() && CollisionUtil.checkCollision(turtle.getSprite(), block.getDisplayable().getSprite())) {
+                block.onCollision(turtle);
+            }
+        }
+
+        // --- collision between entities ---
         if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-            //System.out.println("Collision!");
+            System.out.println("Collision between Mario and Turtle!");
         }
     }
 
