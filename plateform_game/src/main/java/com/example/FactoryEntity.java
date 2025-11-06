@@ -18,7 +18,7 @@ public class FactoryEntity {
 
     public Mario newMario(double x, double y){
         Location location = new Location(x, y);
-        Displayable displayable = new Displayable(location, pane,"/mario.png");
+        Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         return new Mario(location, displayable, horizontalMovement, verticalMovement);
