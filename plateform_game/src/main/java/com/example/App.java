@@ -20,7 +20,7 @@ public class App extends Application {
     private Pane root;
     private Mario mario;
     private Turtle turtle;
-    public static final double GRAVITY = 0.5;
+    public static final double GRAVITY = 0;
     private FactoryEntity factory;
 
     @Override
@@ -29,6 +29,8 @@ public class App extends Application {
         this.root = new Pane();
         this.scene = new Scene(root, 1280, 720);
         factory = new FactoryEntity(root);
+
+        Level level = new Level(root);
 
         mario = factory.newMario(500, 100);
         mario.accelerateX(-4);
@@ -41,7 +43,7 @@ public class App extends Application {
 
         // loop
         Duration frameDuration = Duration.millis(16);
-        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update());
+        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
         Timeline gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
@@ -59,12 +61,25 @@ public class App extends Application {
         launch();   
     }
 
-    public void update(){
+    public void update(Level level){
         mario.update();
         turtle.update();
 
+        // --- check collision with ground blocks ---
+        for (Block block : level.getBlocks()) {
+            if (block.isCollidable() && CollisionUtil.checkCollision(mario.getSprite(), block.getDisplayable().getSprite())) {
+                block.onCollision(mario);
+                System.out.println("Mario on ground!");
+            }
+
+            if (block.isCollidable() && CollisionUtil.checkCollision(turtle.getSprite(), block.getDisplayable().getSprite())) {
+                block.onCollision(turtle);
+            }
+        }
+
+        // --- collision between entities ---
         if (CollisionUtil.checkCollision(mario.getSprite(), turtle.getSprite())) {
-            System.out.println("Collision!");
+            System.out.println("Collision between Mario and Turtle!");
         }
     }
 
