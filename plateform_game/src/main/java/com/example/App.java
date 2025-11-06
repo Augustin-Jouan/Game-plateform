@@ -17,7 +17,7 @@ public class App extends Application {
 
     private Scene scene;
     private Pane root;
-    private Mario mario;
+    private Obelix obelix;
     private Turtle turtle;
     public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
@@ -34,7 +34,7 @@ public class App extends Application {
 
         Level level = new Level(root);
 
-        mario = factory.newMario(500, 100);
+        obelix = factory.newObelix(500, 100);
 
         turtle = factory.newTurtle(150, 150);
         turtle.accelerateX(3);
