@@ -21,7 +21,8 @@ public class FactoryEntity {
         Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        return new Obelix(location, displayable, horizontalMovement, verticalMovement);
+        com.example.interfaces.SpriteManagerObelix spriteManager = new SpriteManagerObelix();
+        return new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager);
     }
 
 }

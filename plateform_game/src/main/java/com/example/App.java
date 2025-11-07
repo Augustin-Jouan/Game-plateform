@@ -65,8 +65,7 @@ public class App extends Application {
         legionary.update();
 
         // Update animations
-        long now = System.nanoTime();
-        obelix.updateSprite(now);
+        obelix.updateSprite();
 
         // Handle collisions
         Collision.handleAll(obelix, legionary, level);
