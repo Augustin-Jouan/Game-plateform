@@ -65,13 +65,31 @@ public abstract class Entity {
         }
     }
 
-    //public void onCollision(Entity other) {
-        // Example: stop horizontal movement when hitting another entity
-    //    double dx = location.getX() - other.getLocation().getX();
+    public void onCollision(Entity other) {
+        // Get horizontal bounds of both entities
+        double thisLeft = location.getX();
+        double thisRight = location.getX() + getSprite().getBoundsInParent().getWidth();
+        double otherLeft = other.getLocation().getX();
+        double otherRight = other.getLocation().getX() + other.getSprite().getBoundsInParent().getWidth();
 
-    //    if (dx > 0) horizontalMovement.changeSpeed(Math.max(horizontalMovement.getSpeed(), 0));
-    //    else horizontalMovement.changeSpeed(Math.min(horizontalMovement.getSpeed(), 0));
-    //}
+        // Check if overlapping horizontally
+        if (thisRight > otherLeft && thisLeft < otherRight) {
+            double dx = location.getX() - other.getLocation().getX();
+
+            // Compute minimum displacement to separate entities
+            double overlap;
+            if (dx > 0) {
+                overlap = thisRight - otherLeft;
+                location.setX(location.getX() + overlap); // push this entity to the right
+            } else {
+                overlap = otherRight - thisLeft;
+                location.setX(location.getX() - overlap); // push this entity to the left
+            }
+
+            // Stop horizontal movement in the collision direction
+            horizontalMovement.changeSpeed(0);
+        }
+    }
 
     public Displayable getDisplayable() {
         return displayable;
