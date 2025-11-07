@@ -22,11 +22,11 @@ public class Camera {
         return location.getY();
     }
 
-    public double getOffsetX(double object_x){
+    public double getScreenX(double object_x){
         return object_x - location.getX() + screenWidth/2 ;
     }
 
-    public double getOffsetY(double object_y){
+    public double getScreenY(double object_y){
         return object_y - location.getY();
     }
 
@@ -39,6 +39,14 @@ public class Camera {
         else if (distance < -range){
             location.setX(location.getX() - (distance + range));
         }
+        
+        /**distance = location.getY() - focus.getLocation().getY();
+        /if (distance > range){
+            location.setY(location.getY() - (distance - range));
+        }
+        else if (distance < -range){
+            location.setY(location.getY() - (distance + range));
+        }**/
 
     }
 

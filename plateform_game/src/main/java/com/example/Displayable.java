@@ -22,8 +22,8 @@ public class Displayable implements com.example.interfaces.Displayable{
     }
     @Override
     public void display() {
-        sprite.setX(camera.getOffsetX(location.getX()));
-        sprite.setY(camera.getOffsetY(location.getY()));
+        sprite.setX(camera.getScreenX(location.getX()));
+        sprite.setY(camera.getScreenY(location.getY()));
     }
 
     public ImageView getSprite() {
