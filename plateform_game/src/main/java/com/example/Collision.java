@@ -23,10 +23,10 @@ public class Collision {
             }
         }
 
-        // Entity <-> Entity collisions
-        //if (check(entity1.getDisplayable(), entity2.getDisplayable())) {
-        //    entity1.onCollision(entity2);
-        //    entity2.onCollision(entity1);
-        //}
+        //Entity <-> Entity collisions
+        if (check(entity1.getDisplayable(), entity2.getDisplayable())) {
+            entity1.onCollision(entity2);
+            entity2.onCollision(entity1);
+        }
     }
 }
