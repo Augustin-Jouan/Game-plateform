@@ -12,7 +12,7 @@ public class Displayable implements com.example.interfaces.Displayable{
     private Pane root;
 
     public Displayable(Location location,Pane root,String path) {
-        spriteSheet = new Image(path);
+        spriteSheet = new Image(getClass().getResourceAsStream(path));
         sprite = new ImageView(spriteSheet);
         this.location = location;
         this.root = root;
