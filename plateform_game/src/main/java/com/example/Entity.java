@@ -14,6 +14,7 @@ public abstract class Entity {
     private Displayable displayable;
     protected  HorizontalMovement horizontalMovement;
     private VerticalMovement verticalMovement;
+    protected boolean onGround = false;
 
     // --- Constructeur ---
     public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement) {
@@ -61,6 +62,7 @@ public abstract class Entity {
             if (verticalMovement.getSpeed() > 0 && entityBottom > blockTop) {
                 location.setY(blockTop - displayable.getSprite().getBoundsInParent().getHeight());
                 verticalMovement.setSpeed(0);
+                onGround = true;
             }
         }
     }
