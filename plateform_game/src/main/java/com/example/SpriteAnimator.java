@@ -1,4 +1,4 @@
-package com.example.animation;
+package com.example;
 
 import javafx.animation.AnimationTimer;
 import javafx.scene.image.Image;
