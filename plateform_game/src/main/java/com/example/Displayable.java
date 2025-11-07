@@ -10,18 +10,20 @@ public class Displayable implements com.example.interfaces.Displayable{
     private ImageView sprite;
     private Location location;
     private Pane root;
+    private Camera camera;
 
-    public Displayable(Location location,Pane root,String path) {
+    public Displayable(Location location,Pane root,String path,Camera camera) {
         spriteSheet = new Image(getClass().getResourceAsStream(path));
         sprite = new ImageView(spriteSheet);
         this.location = location;
         this.root = root;
         root.getChildren().add(sprite);
+        this.camera = camera;
     }
     @Override
     public void display() {
-        sprite.setX(location.getX());
-        sprite.setY(location.getY());
+        sprite.setX(camera.getScreenX(location.getX()));
+        sprite.setY(camera.getScreenY(location.getY()));
     }
 
     public ImageView getSprite() {

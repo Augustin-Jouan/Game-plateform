@@ -2,6 +2,7 @@ package com.example;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javafx.scene.layout.Pane;
 
 public class Level {
@@ -18,18 +19,18 @@ public class Level {
             {1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0}
     };
 
-    public Level(Pane root) {
+    public Level(Pane root,Camera camera) {
         this.root = root;
-        load();
+        load(camera);
     }
 
-    private void load() {
+    private void load(Camera camera) {
         for (int row = 0; row < map.length; row++) {
             for (int col = 0; col < map[row].length; col++) {
                 if (map[row][col] == 1) {
                     double x = col * BLOCK_SIZE;
                     double y = 500 + row * BLOCK_SIZE; // adjust ground height
-                    GroundBlock block = new GroundBlock(x, y, root);
+                    GroundBlock block = new GroundBlock(x, y, root,camera);
                     blocks.add(block);
                     block.display();
                 }
