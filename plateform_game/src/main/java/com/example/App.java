@@ -18,7 +18,7 @@ public class App extends Application {
     private Scene scene;
     private Pane root;
     private Obelix obelix;
-    private Turtle turtle;
+    private DefaultLegionary legionary;
     public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
     private KeyFactory keyFactory;
@@ -36,8 +36,8 @@ public class App extends Application {
 
         obelix = factory.newObelix(500, 100);
 
-        turtle = factory.newTurtle(150, 150);
-        turtle.accelerateX(3);
+        legionary = factory.newDefaultLegionary(150, 150);
+        legionary.accelerateX(3);
 
         stage.setScene(scene);
         stage.show();
@@ -62,12 +62,12 @@ public class App extends Application {
     public void update(Level level) {
         // Update positions
         obelix.update();
-        turtle.update();
+        legionary.update();
 
         // Update animations
         obelix.updateSprite();
 
         // Handle collisions
-        Collision.handleAll(obelix, turtle, level);
+        Collision.handleAll(obelix, legionary, level);
     }
 }
