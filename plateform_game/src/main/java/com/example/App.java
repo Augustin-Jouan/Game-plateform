@@ -42,7 +42,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
 
-        keyFactory = new KeyFactory(this);
+        keyFactory = new KeyFactory();
         
         keyHandler = keyFactory.createBasic(obelix,scene);
         keyReleaseHandler = keyFactory.createRelease(obelix,scene);
