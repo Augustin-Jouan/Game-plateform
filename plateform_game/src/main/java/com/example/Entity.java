@@ -13,7 +13,7 @@ public abstract class Entity {
     private Location location;
     private Displayable displayable;
     protected  HorizontalMovement horizontalMovement;
-    private VerticalMovement verticalMovement;
+    protected VerticalMovement verticalMovement;
     protected boolean onGround = false;
 
     // --- Constructeur ---

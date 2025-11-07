@@ -15,6 +15,7 @@ public class KeyFactory {
         try {
             keyHandler.addInput(KeyCode.valueOf("LEFT"),entity,entity.getClass().getMethod("goLeft"),null);
             keyHandler.addInput(KeyCode.valueOf("RIGHT"),entity,entity.getClass().getMethod("goRight"),null);
+            keyHandler.addInput(KeyCode.valueOf("UP"),entity,entity.getClass().getMethod("jump"),null);
         } catch (NoSuchMethodException | SecurityException e) {
             e.printStackTrace();
         }

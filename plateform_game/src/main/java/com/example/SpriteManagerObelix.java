@@ -22,6 +22,11 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
         String[] frames;
 
         switch (obelix.getMovementState()) {
+            case Jump:
+                frames = new String[]{
+                    basePath + "jump/obelix_jump1.png",
+                };
+                break;
             case WalkLeft:
             case WalkRight:
                 frames = new String[] {
