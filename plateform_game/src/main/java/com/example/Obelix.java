@@ -79,4 +79,17 @@ public class Obelix extends Entity {
     public void updateSprite() {
         spriteManager.changeSprite(this);
     }
+
+
+    @Override
+    public void update() {
+        super.update();
+
+        // pour Obelix qui touche le sol après un saut
+        if (onGround && movementState == MovementState.Jump) {
+            movementState = MovementState.Steady;
+            updateSprite();
+        }
+}
+
 }
