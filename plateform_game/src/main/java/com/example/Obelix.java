@@ -13,7 +13,7 @@ public class Obelix extends Entity {
     }
 
     public void goLeft(){        
-        if (inertia > 3){
+        if (inertia > 8){
             movementState = MovementState.RunLeft;
         }
         else{
@@ -24,7 +24,7 @@ public class Obelix extends Entity {
     }
 
     public void goRight(){
-        if (inertia > 3){
+        if (inertia > 8){
             movementState = MovementState.RunRight;
         }
         else{
