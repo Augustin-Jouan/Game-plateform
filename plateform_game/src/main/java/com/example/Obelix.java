@@ -5,11 +5,13 @@ public class Obelix extends Entity {
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady};
     int inertia;
     private MovementState movementState;
+    private com.example.interfaces.SpriteManagerObelix spriteManager;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager) {
         super(location,displayable,horizontalMovement, verticalMovement);
         movementState = MovementState.Steady;
         inertia = 0;
+        this.spriteManager = spriteManager;
     }
 
     public void goLeft(){        
@@ -40,8 +42,11 @@ public class Obelix extends Entity {
         updateSpeed();
     }
 
+    public MovementState getMovementState(){
+        return movementState;
+    }
+
     private void updateSpeed(){
-        System.out.println(movementState);
         switch(movementState){
             case WalkLeft:
                 horizontalMovement.changeSpeed(-2);
@@ -60,57 +65,7 @@ public class Obelix extends Entity {
         }
     }
 
-    //for animation:
-
-    private int frameIndex = 0;
-    private long lastFrameTime = 0;
-
-    public void updateSprite(long now) {
-        
-        if (now - lastFrameTime < 100_000_000) {
-            return; // Limit to 10 frames per second
-        }
-        lastFrameTime = now;
-
-        String basePath = "/asset/obelix/";
-        String[] frames;
-
-        switch (movementState) {
-            case WalkLeft:
-            case WalkRight:
-                frames = new String[] {
-                    basePath + "walk/obelix_walk1.png",
-                    basePath + "walk/obelix_walk2.png",
-                    basePath + "walk/obelix_walk3.png",
-                    basePath + "walk/obelix_walk4.png",
-                    basePath + "walk/obelix_walk5.png",
-                    basePath + "walk/obelix_walk6.png"
-                };
-                break;
-            case RunLeft:
-            case RunRight:
-                frames = new String[] {
-                    basePath + "run/obelix_run1.png",
-                    basePath + "run/obelix_run2.png",
-                    basePath + "run/obelix_run3.png",
-                    basePath + "run/obelix_run4.png"
-                };
-                break;
-            default:
-                frames = new String[] { basePath + "wait/obelix_wait.png" };
-        }
-
-        // m-a-j des images
-        frameIndex = (frameIndex + 1) % frames.length;
-        getDisplayable().getSprite().setImage(new javafx.scene.image.Image(
-            getClass().getResourceAsStream(frames[frameIndex])
-        ));
-
-        // pour aller a gauche
-        if (movementState == MovementState.WalkLeft || movementState == MovementState.RunLeft)
-            getDisplayable().getSprite().setScaleX(-1);
-        else
-            getDisplayable().getSprite().setScaleX(1);
+    public void updateSprite() {
+        spriteManager.changeSprite(this);
     }
-
 }

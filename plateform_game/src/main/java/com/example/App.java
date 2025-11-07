@@ -65,8 +65,7 @@ public class App extends Application {
         turtle.update();
 
         // Update animations
-        long now = System.nanoTime();
-        obelix.updateSprite(now);
+        obelix.updateSprite();
 
         // Handle collisions
         Collision.handleAll(obelix, turtle, level);
