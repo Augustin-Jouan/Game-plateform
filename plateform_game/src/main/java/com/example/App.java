@@ -24,17 +24,23 @@ public class App extends Application {
     private KeyFactory keyFactory;
     private KeyHandler keyHandler;
     private keyReleaseHandler keyReleaseHandler;
+    private Camera camera;
+    private Level level;
 
     @Override
     public void start(Stage stage) throws IOException{
+        Location location_camera = new Location(0,0);
+        camera = new Camera(location_camera,15,1280);
 
         this.root = new Pane();
         this.scene = new Scene(root, 1280, 720);
-        factory = new FactoryEntity(root);
+        factory = new FactoryEntity(root,camera);
 
-        Level level = new Level(root);
+        level = new Level(root,camera);
 
         obelix = factory.newObelix(500, 100);
+
+        camera.setFocus(obelix);
 
         legionary = factory.newDefaultLegionary(150, 150);
         legionary.accelerateX(3);
@@ -60,6 +66,7 @@ public class App extends Application {
     }
 
     public void update(Level level) {
+        camera.update();
         // Update positions
         obelix.update();
         legionary.update();
@@ -69,5 +76,11 @@ public class App extends Application {
 
         // Handle collisions
         Collision.handleAll(obelix, legionary, level);
+
+        for(Block block : level.getBlocks()){
+            block.display();
+        }
+
+        
     }
 }

@@ -7,9 +7,9 @@ public abstract class Block {
     protected Displayable displayable;
     protected boolean collidable;
 
-    public Block(Location location, Pane root, String imagePath, boolean collidable) {
+    public Block(Location location, Pane root, String imagePath, boolean collidable,Camera camera) {
         this.location = location;
-        this.displayable = new Displayable(location, root, imagePath);
+        this.displayable = new Displayable(location, root, imagePath,camera);
         this.collidable = collidable;
     }
 
