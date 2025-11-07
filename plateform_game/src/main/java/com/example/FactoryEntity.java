@@ -8,12 +8,12 @@ public class FactoryEntity {
         this.pane = pane;
     }
 
-    public Turtle newTurtle(double x, double y){
+    public DefaultLegionary newDefaultLegionary(double x, double y){
         Location location = new Location(x, y);
-        Displayable displayable = new Displayable(location, pane,"/turtle.png");
+        Displayable displayable = new Displayable(location, pane,"/asset/legionary01/wait/legionary01_wait.png");
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        return new Turtle(location, displayable, horizontalMovement, verticalMovement);
+        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement);
     }
 
     public Obelix newObelix(double x, double y){
