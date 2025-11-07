@@ -2,7 +2,7 @@ package com.example;
 
 public class Obelix extends Entity {
 
-    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady};
+    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump};
     int inertia;
     private MovementState movementState;
     private com.example.interfaces.SpriteManagerObelix spriteManager;
@@ -12,6 +12,11 @@ public class Obelix extends Entity {
         movementState = MovementState.Steady;
         inertia = 0;
         this.spriteManager = spriteManager;
+    }
+
+    public void jump(){
+        movementState = MovementState.Jump;
+        updateSpeed();
     }
 
     public void goLeft(){        
@@ -60,6 +65,12 @@ public class Obelix extends Entity {
             case RunRight:
                 horizontalMovement.changeSpeed(5);
                 return;
+            case Jump:
+                if (onGround){
+                    verticalMovement.accelerate(-10);
+                    onGround = false;
+                }
+                return;
             case Steady:
                 horizontalMovement.changeSpeed(0);
         }
@@ -68,4 +79,17 @@ public class Obelix extends Entity {
     public void updateSprite() {
         spriteManager.changeSprite(this);
     }
+
+
+    @Override
+    public void update() {
+        super.update();
+
+        // pour Obelix qui touche le sol après un saut
+        if (onGround && movementState == MovementState.Jump) {
+            movementState = MovementState.Steady;
+            updateSprite();
+        }
+}
+
 }

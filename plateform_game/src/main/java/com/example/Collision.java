@@ -15,6 +15,7 @@ public class Collision {
 
             if (check(entity1.getDisplayable(), block.getDisplayable())) {
                 block.onCollision(entity1);
+                
             }
 
             if (check(entity2.getDisplayable(), block.getDisplayable())) {
