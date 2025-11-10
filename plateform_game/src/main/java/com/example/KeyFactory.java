@@ -7,7 +7,7 @@ public class KeyFactory {
     public KeyFactory(){
     }
 
-    public KeyHandler createBasic(Entity entity,Scene scene){
+    public KeyHandler createBasic(Entity entity,Scene scene,App app){
         KeyHandler keyHandler = new KeyHandler();
         scene.setOnKeyPressed(event ->{
             keyHandler.keyPressed(event);
@@ -16,6 +16,7 @@ public class KeyFactory {
             keyHandler.addInput(KeyCode.valueOf("LEFT"),entity,entity.getClass().getMethod("goLeft"),null);
             keyHandler.addInput(KeyCode.valueOf("RIGHT"),entity,entity.getClass().getMethod("goRight"),null);
             keyHandler.addInput(KeyCode.valueOf("UP"),entity,entity.getClass().getMethod("jump"),null);
+            keyHandler.addInput(KeyCode.valueOf("SPACE"),app,app.getClass().getMethod("deathScreen"),null);
         } catch (NoSuchMethodException | SecurityException e) {
             e.printStackTrace();
         }

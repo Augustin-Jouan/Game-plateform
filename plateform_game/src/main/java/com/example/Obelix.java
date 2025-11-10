@@ -1,5 +1,7 @@
 package com.example;
 
+import javafx.application.Application;
+
 public class Obelix extends Entity {
 
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump};
@@ -88,8 +90,7 @@ public class Obelix extends Entity {
     }
 
 
-    @Override
-    public void update() {
+    public void update(App application) {
         super.update(); 
         if (onGround && movementState == MovementState.Jump) {
             double vx = horizontalMovement.getSpeed(); // vitesse horizontale
@@ -113,7 +114,11 @@ public class Obelix extends Entity {
 
             updateSprite();
         }
-    }
+            System.out.println(location.getY());
+        if (location.getY() > 2400){
+            application.deathScreen();
+        }
+}
 
 
 }
