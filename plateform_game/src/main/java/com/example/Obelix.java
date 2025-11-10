@@ -91,7 +91,9 @@ public class Obelix extends Entity {
 
 
     public void update(App application) {
-        super.update(); 
+        super.update();
+
+        // pour Obelix qui touche le sol après un saut
         if (onGround && movementState == MovementState.Jump) {
             double vx = horizontalMovement.getSpeed(); // vitesse horizontale
 
@@ -114,7 +116,7 @@ public class Obelix extends Entity {
 
             updateSprite();
         }
-            System.out.println(location.getY());
+        System.out.println(location.getY());
         if (location.getY() > 2400){
             application.deathScreen();
         }
