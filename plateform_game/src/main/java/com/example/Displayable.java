@@ -26,6 +26,16 @@ public class Displayable implements com.example.interfaces.Displayable{
         sprite.setY(camera.getScreenY(location.getY()));
     }
 
+    @Override
+    public double getHeight() {
+        return sprite.getImage().getHeight();
+    }
+
+    @Override
+    public double getWidth() {
+        return sprite.getImage().getWidth();
+    }
+
     public ImageView getSprite() {
     return sprite;
     }
