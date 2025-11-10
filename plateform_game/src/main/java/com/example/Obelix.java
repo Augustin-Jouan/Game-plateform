@@ -1,5 +1,7 @@
 package com.example;
 
+import javafx.application.Application;
+
 public class Obelix extends Entity {
 
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump};
@@ -81,14 +83,17 @@ public class Obelix extends Entity {
     }
 
 
-    @Override
-    public void update() {
+    public void update(App application) {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
         if (onGround && movementState == MovementState.Jump) {
             movementState = MovementState.Steady;
             updateSprite();
+        }
+        System.out.println(location.getY());
+        if (location.getY() > 2400){
+            application.deathScreen();
         }
 }
 
