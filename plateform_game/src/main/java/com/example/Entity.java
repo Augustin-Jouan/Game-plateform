@@ -10,7 +10,7 @@ public abstract class Entity {
     protected Point2D position;
     protected Image spriteSheet;
     protected ImageView sprite;
-    private Location location;
+    protected Location location;
     private Displayable displayable;
     protected  HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
@@ -87,10 +87,10 @@ public abstract class Entity {
             // Compute minimum displacement to separate entities
             double overlap;
             if (dx > 0) {
-                overlap = thisRight - otherLeft;
+                overlap = otherRight - thisLeft;
                 location.setX(location.getX() + overlap); // push this entity to the right
             } else {
-                overlap = otherRight - thisLeft;
+                overlap = thisRight - otherLeft;
                 location.setX(location.getX() - overlap); // push this entity to the left
             }
 
