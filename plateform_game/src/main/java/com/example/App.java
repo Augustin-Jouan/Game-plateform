@@ -30,7 +30,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException{
         Location location_camera = new Location(0,0);
-        camera = new Camera(location_camera,100,1280);
+        camera = new Camera(location_camera,100,1280,720);
 
         this.root = new Pane();
         this.scene = new Scene(root, 1280, 720);

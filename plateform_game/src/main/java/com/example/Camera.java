@@ -1,14 +1,16 @@
 package com.example;
 
 public class Camera {
+    private final double screenHeight;
     private Location location;
     private Entity focus;
     private double range;
     private double screenWidth;
-    public Camera(Location location,double range,double screenWidth){
+    public Camera(Location location,double range,double screenWidth,double screenHeight) {
         this.location = location;
         this.range = range;
         this.screenWidth = screenWidth;
+        this.screenHeight = screenHeight;
     }
     public void setFocus(Entity focus){
         this.focus = focus;
@@ -27,7 +29,7 @@ public class Camera {
     }
 
     public double getScreenY(double object_y){
-        return object_y - location.getY();
+        return object_y - location.getY() + screenHeight/2;
     }
 
     public void update(){
@@ -38,14 +40,7 @@ public class Camera {
         else if (distance < -range){
             location.setX(location.getX() - (distance + range));
         }
-        
-        /**distance = location.getY() - focus.getLocation().getY();
-        /if (distance > range){
-            location.setY(location.getY() - (distance - range));
-        }
-        else if (distance < -range){
-            location.setY(location.getY() - (distance + range));
-        }**/
+        location.setY(focus.getLocation().getY());
 
     }
 

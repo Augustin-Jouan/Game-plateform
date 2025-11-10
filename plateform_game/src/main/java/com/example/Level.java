@@ -14,8 +14,8 @@ public class Level {
     // Simple level layout
     // 0 = empty, 1 = ground
     private int[][] map = {
-            {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
+            {0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
             {1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0}
     };
 
@@ -25,12 +25,14 @@ public class Level {
     }
 
     private void load(Camera camera) {
+        Surface surface;
         for (int row = 0; row < map.length; row++) {
             for (int col = 0; col < map[row].length; col++) {
                 if (map[row][col] == 1) {
                     double x = col * BLOCK_SIZE;
                     double y = 500 + row * BLOCK_SIZE; // adjust ground height
-                    GroundBlock block = new GroundBlock(x, y, root,camera);
+                    surface = new Surface(new Location(x,y),BLOCK_SIZE,BLOCK_SIZE);
+                    GroundBlock block = new GroundBlock(x, y, root,camera,surface);
                     blocks.add(block);
                     block.display();
                 }
