@@ -32,7 +32,6 @@ public class Camera {
 
     public void update(){
         double distance = location.getX() - focus.getLocation().getX();
-        System.out.println(distance);
         if (distance > range){
             location.setX(location.getX() - (distance - range));
         }
