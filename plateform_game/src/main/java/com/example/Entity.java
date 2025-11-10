@@ -87,10 +87,10 @@ public abstract class Entity {
             // Compute minimum displacement to separate entities
             double overlap;
             if (dx > 0) {
-                overlap = thisRight - otherLeft;
+                overlap = otherRight - thisLeft;
                 location.setX(location.getX() + overlap); // push this entity to the right
             } else {
-                overlap = otherRight - thisLeft;
+                overlap = thisRight - otherLeft;
                 location.setX(location.getX() - overlap); // push this entity to the left
             }
 
