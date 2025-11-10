@@ -15,13 +15,15 @@ public abstract class Entity {
     protected  HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
     protected boolean onGround = false;
+    protected Surface surface;
 
     // --- Constructeur ---
-    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement) {
+    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,Surface surface) {
         this.location = location;
         this.displayable = displayable;
         this.horizontalMovement = horizontalMovement;
         this.verticalMovement = verticalMovement;
+        this.surface = surface;
 
     }
 
@@ -56,23 +58,27 @@ public abstract class Entity {
 
     public void onCollision(Block block) {
         if (block instanceof GroundBlock) {
-            double entityBottom = location.getY() + displayable.getSprite().getBoundsInParent().getHeight();
-            double blockTop = block.getDisplayable().getSprite().getY();
+            double entityBottom = surface.bottomLeftCorner().getY();
+            double blockTop = block.getSurface().topLeftCorner().getY();
 
             if (verticalMovement.getSpeed() > 0 && entityBottom > blockTop) {
-                location.setY(blockTop - displayable.getSprite().getBoundsInParent().getHeight());
+                location.setY(blockTop - surface.getHeight());
                 verticalMovement.setSpeed(0);
                 onGround = true;
             }
         }
     }
 
+    public Surface getSurface() {
+        return surface;
+    }
+
     public void onCollision(Entity other) {
         // Get horizontal bounds of both entities
-        double thisLeft = location.getX();
-        double thisRight = location.getX() + getSprite().getBoundsInParent().getWidth();
-        double otherLeft = other.getLocation().getX();
-        double otherRight = other.getLocation().getX() + other.getSprite().getBoundsInParent().getWidth();
+        double thisLeft = surface.topLeftCorner().getX();
+        double thisRight = surface.topRightCorner().getX();
+        double otherLeft = other.getSurface().topLeftCorner().getX();
+        double otherRight = other.getSurface().topRightCorner().getX();
 
         // Check if overlapping horizontally
         if (thisRight > otherLeft && thisLeft < otherRight) {

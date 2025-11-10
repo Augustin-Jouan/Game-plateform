@@ -7,8 +7,8 @@ public class Obelix extends Entity {
     private MovementState movementState;
     private com.example.interfaces.SpriteManagerObelix spriteManager;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager) {
-        super(location,displayable,horizontalMovement, verticalMovement);
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Surface surface) {
+        super(location,displayable,horizontalMovement, verticalMovement,surface);
         movementState = MovementState.Steady;
         inertia = 0;
         this.spriteManager = spriteManager;

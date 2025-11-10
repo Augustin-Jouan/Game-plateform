@@ -2,8 +2,8 @@ package com.example;
 
 public abstract class Legionary extends Enemy {
 
-    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement) {
-        super(location, displayable, horizontalMovement, verticalMovement);
+    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,Surface surface) {
+        super(location, displayable, horizontalMovement, verticalMovement,surface);
     }
 
     public void patrol() {

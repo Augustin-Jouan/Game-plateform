@@ -15,7 +15,8 @@ public class FactoryEntity {
         Displayable displayable = new Displayable(location, pane,"/asset/legionary01/wait/legionary01_wait.png",camera);
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement);
+        Surface surface = new Surface(location,displayable.getHeight(),displayable.getWidth());
+        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement,surface);
     }
 
     public Obelix newObelix(double x, double y){
@@ -24,7 +25,8 @@ public class FactoryEntity {
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         com.example.interfaces.SpriteManagerObelix spriteManager = new SpriteManagerObelix();
-        return new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager);
+        Surface surface = new Surface(location,displayable.getHeight(),displayable.getWidth());
+        return new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,surface);
     }
 
 }
