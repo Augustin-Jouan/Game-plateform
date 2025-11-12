@@ -1,0 +1,25 @@
+1 - Menu principal
+2 - Le légionnaire peut attaquer
+3 - Obelix a un point de vie.
+4 - Faire le Game Design book
+5 - Obélix meurt quand il tombe dans le vide.
+6 - Faire un nouveau screen pour la mort d'Obélix
+7 - Obélix a un nombre limité d'essais (9).
+8 - Les niveaux ont des checkpoints
+9 - Obélix peut tuer des ennemis en leur sautant dessus
+10 - Le jeu a de la musique.
+11 - Le jeu a des effets sonores.
+12 - Faire le design d'un niveau
+13 - Faire un ennemi sanglier
+14 - Obélix peut finir un niveau
+15 - Chaque niveau a un arrière-plan
+16 - Corriger la collision horizontale
+17 - Il y a des items
+18 - Il y a un score.
+19 - L'animation d'Obélix ne saccade plus.
+20 - Chaque entité a une animation.
+21 - Obélix perd un point de vie quand il est attaqué
+
+Liste priorité (Du plus prioritaire au moins prioritaire):
+
+9 - 2 - 16 - 19 - 3 - 21 - 5 - 6 - 12 - 14 
