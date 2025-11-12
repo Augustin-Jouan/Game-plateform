@@ -19,7 +19,7 @@ public class App extends Application {
     private Scene scene;
     private Pane root;
     private Obelix obelix;
-    private DefaultLegionary legionary;
+    private Legionary legionary;
     public static final double GRAVITY = 0.5;
     private FactoryEntity factory;
     private KeyFactory keyFactory;
@@ -44,7 +44,6 @@ public class App extends Application {
         
 
         legionary = factory.newDefaultLegionary(150, 150);
-        legionary.accelerateX(3);
 
         camera.setFocus(obelix);
 
@@ -72,7 +71,7 @@ public class App extends Application {
         camera.update();
         // Update positions
         obelix.update(this);
-        legionary.update();
+        legionary.update(this);
 
         // Update animations
         obelix.updateSprite();

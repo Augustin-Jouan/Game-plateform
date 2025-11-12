@@ -5,7 +5,7 @@ public abstract class Enemy extends Entity {
         super(location, displayable, horizontalMovement, verticalMovement,surface);
     }
 
-    public abstract void attack();
+    // public abstract void attack();
 
     public void patrol(){}
 }
