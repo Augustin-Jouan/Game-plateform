@@ -10,14 +10,16 @@ public class FactoryEntity {
         this.camera = camera;
     }
 
-    public DefaultLegionary newDefaultLegionary(double x, double y){
+    public Legionary newDefaultLegionary(double x, double y) {
         Location location = new Location(x, y);
-        Displayable displayable = new Displayable(location, pane,"/asset/legionary01/wait/legionary01_wait.png",camera);
+        Displayable displayable = new Displayable(location, pane, "/asset/legionary01/wait/Legionary01_wait.png", camera);
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
-        Surface surface = new Surface(location,displayable.getHeight(),displayable.getWidth());
-        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement,surface);
+        Surface surface = new Surface(location, displayable.getHeight(), displayable.getWidth());
+        
+        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement, surface);
     }
+
 
     public Obelix newObelix(double x, double y){
         Location location = new Location(x, y);

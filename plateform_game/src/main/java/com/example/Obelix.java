@@ -120,7 +120,6 @@ public class Obelix extends Entity {
 
             updateSprite();
         }
-        System.out.println(location.getY());
         if (location.getY() > 2400){
             application.deathScreen();
         }

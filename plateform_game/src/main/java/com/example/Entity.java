@@ -35,7 +35,11 @@ public abstract class Entity {
     // --- Méthode abstraite à implémenter par les sous-classes ---
     public void update() {
         horizontalMovement.update();
-        verticalMovement.accelerate(App.GRAVITY);
+        if (onGround){
+            verticalMovement.accelerate(0);
+        } else {
+            verticalMovement.accelerate(App.GRAVITY);
+        }
         verticalMovement.update();
         displayable.display();
     }

@@ -56,7 +56,7 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
         frameIndex = (frameIndex + 1) % frames.length;
         obelix.getSprite().setImage(new javafx.scene.image.Image(getClass().getResourceAsStream(frames[frameIndex])));
 
-        //GESTION DES SPRITES VERS LA GAUCHES
+        //GESTION DES SPRITES VERS LA GAUCHE
         
         // pour aller a gauche
         if (obelix.getMovementState() == MovementState.WalkLeft || obelix.getMovementState() == MovementState.RunLeft){
