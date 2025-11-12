@@ -48,14 +48,6 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
                     basePath + "run/obelix_run4.png"
                 };
                 break;
-            // case Steady:
-            //     if (obelix.isFacingLeft()) {
-            //         frames = new String[] { basePath + "wait/obelix_wait2.png" };
-            //     } else {
-            //         frames = new String[] { basePath + "wait/obelix_wait.png" };
-            //     }
-            //     break;
-
             default:
                 frames = new String[] { basePath + "wait/obelix_wait.png" };
         }
@@ -63,12 +55,26 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
         // m-a-j des images
         frameIndex = (frameIndex + 1) % frames.length;
         obelix.getSprite().setImage(new javafx.scene.image.Image(getClass().getResourceAsStream(frames[frameIndex])));
+
+        //GESTION DES SPRITES VERS LA GAUCHES
         
         // pour aller a gauche
-        if (obelix.getMovementState() == MovementState.WalkLeft || obelix.getMovementState() == MovementState.RunLeft)
+        if (obelix.getMovementState() == MovementState.WalkLeft || obelix.getMovementState() == MovementState.RunLeft){
+            obelix.setFacingLeft(true);
             obelix.getSprite().setScaleX(-1);
-        else
+        // pour aller a droite
+        } else if (obelix.getMovementState() == MovementState.WalkRight || obelix.getMovementState() == MovementState.RunRight) {
+            obelix.setFacingLeft(false);
             obelix.getSprite().setScaleX(1);
+        // pour le wait
+        } else {
+            if (obelix.isFacingLeft()) {
+                obelix.getSprite().setScaleX(-1);
+            } else {
+                obelix.getSprite().setScaleX(1);
+            }
+
+        }
     }
     
 }

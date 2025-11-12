@@ -21,6 +21,10 @@ public class Obelix extends Entity {
         return facingLeft;
     }
 
+    public void setFacingLeft(boolean facingLeft) {
+        this.facingLeft = facingLeft;
+    }
+
     public void jump(){
         movementState = MovementState.Jump;
         updateSpeed();
