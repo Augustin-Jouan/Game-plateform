@@ -6,6 +6,7 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
 
     private int frameIndex = 0;
     private long lastFrameTime = 0;
+    
 
     public SpriteManagerObelix(){
     }
@@ -47,6 +48,14 @@ public class SpriteManagerObelix implements com.example.interfaces.SpriteManager
                     basePath + "run/obelix_run4.png"
                 };
                 break;
+            // case Steady:
+            //     if (obelix.isFacingLeft()) {
+            //         frames = new String[] { basePath + "wait/obelix_wait2.png" };
+            //     } else {
+            //         frames = new String[] { basePath + "wait/obelix_wait.png" };
+            //     }
+            //     break;
+
             default:
                 frames = new String[] { basePath + "wait/obelix_wait.png" };
         }
