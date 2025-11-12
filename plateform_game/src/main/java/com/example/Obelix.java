@@ -8,6 +8,7 @@ public class Obelix extends Entity {
     int inertia;
     private MovementState movementState;
     private com.example.interfaces.SpriteManagerObelix spriteManager;
+    private boolean facingLeft = false;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Surface surface) {
         super(location,displayable,horizontalMovement, verticalMovement,surface);
@@ -16,12 +17,21 @@ public class Obelix extends Entity {
         this.spriteManager = spriteManager;
     }
 
+    public boolean isFacingLeft() {
+        return facingLeft;
+    }
+
+    public void setFacingLeft(boolean facingLeft) {
+        this.facingLeft = facingLeft;
+    }
+
     public void jump(){
         movementState = MovementState.Jump;
         updateSpeed();
     }
 
-    public void goLeft(){        
+    public void goLeft(){   
+        facingLeft = true;     
         if (inertia > 8){
             movementState = MovementState.RunLeft;
         }
@@ -33,6 +43,7 @@ public class Obelix extends Entity {
     }
 
     public void goRight(){
+        facingLeft = false;     
         if (inertia > 8){
             movementState = MovementState.RunRight;
         }
@@ -88,7 +99,25 @@ public class Obelix extends Entity {
 
         // pour Obelix qui touche le sol après un saut
         if (onGround && movementState == MovementState.Jump) {
-            movementState = MovementState.Steady;
+            double vx = horizontalMovement.getSpeed(); // vitesse horizontale
+
+            // si je saute tout en maintenant une touche (droite ou gauche), les sprites se remettent à marcher/courir après le saut
+            if (vx > 0) { // va vers la droite
+                if (inertia > 8) {
+                    movementState = MovementState.RunRight; // court à droite
+                } else {
+                    movementState = MovementState.WalkRight; // marche à droite
+                }
+            } else if (vx < 0) { // va vers la gauche
+                if (inertia > 8) {
+                    movementState = MovementState.RunLeft; // court à gauche
+                } else {
+                    movementState = MovementState.WalkLeft; // marche à gauche
+                }
+            } else {
+                movementState = MovementState.Steady; // immobile
+            }
+
             updateSprite();
         }
         System.out.println(location.getY());
@@ -96,5 +125,6 @@ public class Obelix extends Entity {
             application.deathScreen();
         }
 }
+
 
 }
