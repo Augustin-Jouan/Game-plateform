@@ -10,7 +10,7 @@ public abstract class Entity {
     protected Point2D position;
     protected Image spriteSheet;
     protected ImageView sprite;
-    private Location location;
+    protected Location location;
     private Displayable displayable;
     protected  HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;

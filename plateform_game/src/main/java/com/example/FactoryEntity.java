@@ -16,7 +16,8 @@ public class FactoryEntity {
         HorizontalMovement horizontalMovement = new HorizontalMovement(location);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         Surface surface = new Surface(location,displayable.getHeight(),displayable.getWidth());
-        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement,surface);
+        SpriteManagerDefaultLegionary spriteManager = new SpriteManagerDefaultLegionary();
+        return new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement,surface, spriteManager);
     }
 
     public Obelix newObelix(double x, double y){

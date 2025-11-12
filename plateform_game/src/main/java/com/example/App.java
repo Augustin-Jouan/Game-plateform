@@ -75,7 +75,7 @@ public class App extends Application {
 
         // Update animations
         obelix.updateSprite();
-
+        legionary.updateSprite();
         // Handle collisions
         Collision.handleAll(obelix, legionary, level);
 

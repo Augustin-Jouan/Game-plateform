@@ -8,9 +8,12 @@ public abstract class Legionary extends Enemy {
 
     public void patrol() {
         if (getLocation().getX() < 100) {
-            accelerateX(1);
+            moveRight();
         } else if (getLocation().getX() > 400) {
-            accelerateX(-1);
+            moveLeft();
         }
     }
+
+    public abstract void moveLeft();
+    public abstract void moveRight();
 }
