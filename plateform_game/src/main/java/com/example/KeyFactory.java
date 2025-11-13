@@ -7,7 +7,7 @@ public class KeyFactory {
     public KeyFactory(){
     }
 
-    public KeyHandler createBasic(Entity entity,Scene scene,App app){
+    public KeyHandler createBasic(Entity entity, Scene scene, Level1Scene app){
         KeyHandler keyHandler = new KeyHandler();
         scene.setOnKeyPressed(event ->{
             keyHandler.keyPressed(event);
