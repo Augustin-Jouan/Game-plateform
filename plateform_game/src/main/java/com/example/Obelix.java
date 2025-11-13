@@ -1,6 +1,8 @@
 package com.example;
 
 import javafx.application.Application;
+import javafx.scene.control.Label;
+import javafx.scene.Group;
 
 public class Obelix extends Entity {
 
@@ -17,6 +19,10 @@ public class Obelix extends Entity {
         inertia = 0;
         hp = 1;
         this.spriteManager = spriteManager;
+    }
+
+    public int getHp() {
+        return hp;
     }
 
     public boolean isFacingLeft() {
