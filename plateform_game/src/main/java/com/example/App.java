@@ -12,7 +12,10 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import javafx.scene.text.Text;
 import javafx.scene.text.Font;
-
+import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 public class App extends Application {
 
@@ -41,7 +44,13 @@ public class App extends Application {
 
         obelix = factory.newObelix(500, 100);
 
-        
+        Label obelixHpLabel = new Label("HP: " + obelix.getHp());
+        obelixHpLabel.setFont(new Font("Arial", 30));
+        obelixHpLabel.setTextFill(Color.BLACK);
+        obelixHpLabel.setTranslateY(40);
+        obelixHpLabel.setTranslateX(1150);
+
+        root.getChildren().add(obelixHpLabel);
 
         legionary = factory.newDefaultLegionary(150, 150);
 
