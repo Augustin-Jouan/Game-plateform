@@ -45,10 +45,10 @@ public class App extends Application {
         obelix = factory.newObelix(500, 100);
 
         Label obelixHpLabel = new Label("HP: " + obelix.getHp());
-        obelixHpLabel.setFont(new Font("Arial", 200));
+        obelixHpLabel.setFont(new Font("Arial", 30));
         obelixHpLabel.setTextFill(Color.BLACK);
-        obelixHpLabel.setTranslateY(100);
-        obelixHpLabel.setTranslateX(500);
+        obelixHpLabel.setTranslateY(40);
+        obelixHpLabel.setTranslateX(1150);
 
         root.getChildren().add(obelixHpLabel);
 
