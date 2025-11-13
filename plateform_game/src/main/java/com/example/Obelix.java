@@ -9,11 +9,13 @@ public class Obelix extends Entity {
     private MovementState movementState;
     private com.example.interfaces.SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
+    private int hp;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Surface surface) {
         super(location,displayable,horizontalMovement, verticalMovement,surface);
         movementState = MovementState.Steady;
         inertia = 0;
+        hp = 1;
         this.spriteManager = spriteManager;
     }
 
@@ -121,6 +123,10 @@ public class Obelix extends Entity {
             updateSprite();
         }
         if (location.getY() > 2400){
+            hp --;
+        }
+
+        if (hp < 1) {
             application.deathScreen();
         }
 }
