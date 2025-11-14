@@ -15,12 +15,12 @@ public class Collision {
         for (Block block : level.getBlocks()) {
             if (!block.isCollidable()) continue;
 
-            if (check(entity1.getDisplayable(), block.getDisplayable())) {
+            if (entity1.getRectangle().intersects(block.getRectangle().getBoundsInParent())) {
                 block.onCollision(entity1);
                 
             }
             for(Enemy entity2 : entities) {
-                if (check(entity2.getDisplayable(), block.getDisplayable())) {
+                if (entity2.getRectangle().intersects(block.getRectangle().getBoundsInParent())) {
                     block.onCollision(entity2);
                 }
             }
@@ -29,7 +29,7 @@ public class Collision {
 
         //Entity <-> Entity collisions
         for(Enemy entity2 : entities) {
-            if (check(entity1.getDisplayable(), entity2.getDisplayable())) {
+            if (entity1.getRectangle().intersects(entity2.getRectangle().getBoundsInParent())) {
                 entity1.onCollision(entity2);
                 entity2.onCollision(entity1);
             }
