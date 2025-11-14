@@ -37,4 +37,15 @@ public class Surface implements com.example.interfaces.Surface{
     public Double getHeight() {
         return height;
     }
+
+    public boolean collision(Surface surface){
+        double x1 = this.topLeftCorner().getX();
+        double x2 = this.bottomRightCorner().getX();
+        double x3 = surface.topLeftCorner().getX();
+
+        double y1 = this.topLeftCorner().getY();
+        double y2 = this.bottomRightCorner().getY();
+        double y3 = surface.topLeftCorner().getY();
+        return (x3 >= x1 && x3 <= x2 && y3 >= y1 && y3 <= y2);
+    }
 }
