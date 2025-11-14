@@ -64,11 +64,4 @@ public class App extends Application {
         root.getChildren().add(mainText);
         root.getChildren().add(secondaryText);
     }
-
-    public void kill(List<Enemy> enemies2){
-        for (Enemy enemy : enemies2){
-            enemy.destroy();
-            this.enemies.remove(enemy);
-        }
-    }
 }

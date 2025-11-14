@@ -3,6 +3,7 @@ package com.example;
 import javafx.application.Application;
 import javafx.scene.control.Label;
 import javafx.scene.Group;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
@@ -106,7 +107,7 @@ public class Obelix extends Entity {
     }
 
 
-    public void update(Pane pane) {
+    public void update(PaneLevelOne pane) {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
@@ -135,11 +136,13 @@ public class Obelix extends Entity {
         if (location.getY() > 2400) {
             hp--;
         }
-    }
-
         if (hp < 1) {
             pane.handleObelixDeath();
-    public void killNear (List<Enemy> enemies,App app){
+        }
+    }
+
+
+    public void killNear (List<Enemy> enemies, PaneLevelOne pane){
         Rectangle enemyRectangle;
         List<Enemy> toKill = new ArrayList<>();
         for(Enemy enemy : enemies){
@@ -149,6 +152,6 @@ public class Obelix extends Entity {
                 toKill.add(enemy);
             }
         }
-        app.kill(toKill);
+        pane.kill(toKill);
     }
 }
