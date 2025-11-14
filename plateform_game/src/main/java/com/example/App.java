@@ -35,6 +35,8 @@ public class App extends Application {
     private Level level;
     private List<Enemy> enemies;
     private int test;
+    private Label obelixHpLabel;
+
     @Override
     public void start(Stage stage) throws IOException{
         enemies = new ArrayList<>();
@@ -50,12 +52,11 @@ public class App extends Application {
 
         obelix = factory.newObelix(500, 100);
 
-        Label obelixHpLabel = new Label("HP: " + obelix.getHp());
+        obelixHpLabel = new Label("HP: " + obelix.getHp());
         obelixHpLabel.setFont(new Font("Arial", 30));
         obelixHpLabel.setTextFill(Color.BLACK);
         obelixHpLabel.setTranslateY(40);
         obelixHpLabel.setTranslateX(1150);
-
         root.getChildren().add(obelixHpLabel);
 
         enemies.add(factory.newDefaultLegionary(150, 150));
@@ -103,6 +104,7 @@ public class App extends Application {
 
         // Update animations
         obelix.updateSprite();
+        obelixHpLabel.setText("HP: " + obelix.getHp());
 
         for(Block block : level.getBlocks()){
             block.display();
