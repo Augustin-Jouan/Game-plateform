@@ -106,7 +106,7 @@ public class Obelix extends Entity {
     }
 
 
-    public void update() {
+    public void update(Pane pane) {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
@@ -137,6 +137,8 @@ public class Obelix extends Entity {
         }
     }
 
+        if (hp < 1) {
+            pane.handleObelixDeath();
     public void killNear (List<Enemy> enemies,App app){
         Rectangle enemyRectangle;
         List<Enemy> toKill = new ArrayList<>();

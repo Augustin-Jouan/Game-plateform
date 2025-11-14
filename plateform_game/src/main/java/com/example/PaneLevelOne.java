@@ -1,0 +1,111 @@
+package com.example;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PaneLevelOne extends Pane {
+
+    private Camera camera;
+    private Legionary legionary;
+    private Obelix obelix;
+    private Label obelixHpLabel;
+    private Level level;
+    private PaneManager manager;
+    private List<Enemy> enemies;
+
+    //Constructors
+    public PaneLevelOne(PaneManager manager) {
+        this.manager = manager;
+    }
+
+    //Methods
+    public void startLevelOne(Stage stage, Scene scene) throws IOException {
+
+
+        //Setting camera
+        Location location_camera = new Location(0, 0);
+        camera = new Camera(location_camera, 100, 1280, 720);
+
+        //Setting entities
+        FactoryEntity factory = new FactoryEntity(this, camera);
+        enemies = new ArrayList<>();
+        enemies.add(factory.newDefaultLegionary(150, 150));
+        obelix = factory.newObelix(500, 100);
+
+        //Level
+        level = new Level(this, camera);
+
+        //Focus camera on Obelix
+        camera.setFocus(obelix);
+
+        //Setting Obelix HP label
+        obelixHpLabel = new Label("HP: " + obelix.getHp());
+        obelixHpLabel.setFont(new Font("Arial", 30));
+        obelixHpLabel.setTextFill(Color.BLACK);
+        obelixHpLabel.setTranslateY(40);
+        obelixHpLabel.setTranslateX(1150);
+        this.getChildren().add(obelixHpLabel);
+
+        //Key handlers
+        KeyFactory keyFactory = new KeyFactory();
+        KeyHandler keyHandler = keyFactory.createBasic(obelix, scene, this);
+        keyReleaseHandler keyReleaseHandler = keyFactory.createRelease(obelix, scene);
+
+        //Game loop
+        Duration frameDuration = Duration.millis(16);
+        KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
+        Timeline gameLoop = new Timeline(keyFrame);
+        gameLoop.setCycleCount(Timeline.INDEFINITE);
+        gameLoop.play();
+    }
+
+    public void update(Level level) {
+
+        //Camera
+        camera.update();
+
+        //Obelix
+        obelix.onGround = false;
+        obelix.update(this); //Update position
+        obelix.updateSprite(); //Update sprite
+        obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
+
+        //Legionary
+        for (Enemy enemy:  enemies) {
+            enemy.onGround = false;
+            enemy.update();
+        }
+
+        obelix.killNear(enemies, this);
+
+        //Collisions
+        Collision.handleAll(obelix, enemies, level);
+
+        //?
+        for(Block block : level.getBlocks()){
+            block.display();
+        }
+    }
+
+    public void handleObelixDeath() {
+//        manager.showDeathScreen();
+        System.out.println("Obelix death");
+    }
+
+    public void kill(List<Enemy> enemies2) {
+        for (Enemy enemy: enemies2) {
+            enemy.destroy();
+            this.enemies.remove(enemy);
+        }
+    }
+}
