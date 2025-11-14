@@ -62,11 +62,25 @@ public abstract class Entity {
 
     public void onCollision(Block block) {
         if (block instanceof GroundBlock) {
-            double entityBottom = surface.bottomLeftCorner().getY();
-            double blockTop = block.getSurface().topLeftCorner().getY();
+            
+            // On récupère la hauteur ACTUELLE du sprite (ex: 67px)
+            double currentSpriteHeight = this.displayable.getHeight();
+            
+            // On calcule le bas de l'entité en 'double' (précis)
+            // SANS utiliser bottomLeftCorner() (qui arrondit en 'int')
+            double entityBottom = this.location.getY() + currentSpriteHeight;
+            
+            // On récupère le haut du bloc en 'double' (précis)
+            // SANS utiliser topLeftCorner() (qui arrondit en 'int')
+            // On accède à 'location' de Block.java (il est 'protected', on y a accès)
+            double blockTop = block.location.getY(); 
 
+            // Cette condition est maintenant 100% précise, sans arrondi
             if (verticalMovement.getSpeed() >= 0 && entityBottom >= blockTop) {
-                location.setY(blockTop - surface.getHeight());
+                
+                // On positionne l'entité pile sur le bloc
+                location.setY(blockTop - currentSpriteHeight);
+                
                 verticalMovement.setSpeed(0);
                 onGround = true;
             }
