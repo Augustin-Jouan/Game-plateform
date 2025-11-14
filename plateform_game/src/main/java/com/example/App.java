@@ -34,7 +34,6 @@ public class App extends Application {
     private Camera camera;
     private Level level;
     private List<Enemy> enemies;
-    private int test;
     private Label obelixHpLabel;
 
     @Override
@@ -132,6 +131,7 @@ public class App extends Application {
 
     public void kill(List<Enemy> enemies2){
         for (Enemy enemy : enemies2){
+            enemy.destroy();
             this.enemies.remove(enemy);
         }
     }
