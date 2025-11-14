@@ -1,11 +1,13 @@
 package com.example.interfaces;
 
+import com.example.newPoint;
+
 import java.awt.*;
 
 public interface Surface {
-    Point topLeftCorner();
-    Point topRightCorner();
-    Point bottomLeftCorner();
-    Point bottomRightCorner();
+    newPoint topLeftCorner();
+    newPoint topRightCorner();
+    newPoint bottomLeftCorner();
+    newPoint bottomRightCorner();
     Double getHeight();
 }

@@ -3,18 +3,22 @@ package com.example;
 import javafx.application.Application;
 import javafx.scene.control.Label;
 import javafx.scene.Group;
+import javafx.scene.shape.Rectangle;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Obelix extends Entity {
 
-    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump};
+    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
     int inertia;
     private MovementState movementState;
     private com.example.interfaces.SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
     private int hp;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Surface surface) {
-        super(location,displayable,horizontalMovement, verticalMovement,surface);
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Rectangle rectangle) {
+        super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;
         hp = 1;
@@ -88,7 +92,7 @@ public class Obelix extends Entity {
                 return;
             case Jump:
                 if (onGround){
-                    verticalMovement.accelerate(-10);
+                    verticalMovement.accelerate(-12.5);
                     onGround = false;
                 }
                 return;
@@ -102,7 +106,7 @@ public class Obelix extends Entity {
     }
 
 
-    public void update(App application) {
+    public void update() {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
@@ -128,14 +132,21 @@ public class Obelix extends Entity {
 
             updateSprite();
         }
-        if (location.getY() > 2400){
-            hp --;
+        if (location.getY() > 2400) {
+            hp--;
         }
+    }
 
-        if (hp < 1) {
-            application.deathScreen();
+    public void killNear (List<Enemy> enemies,App app){
+        Rectangle enemyRectangle;
+        List<Enemy> toKill = new ArrayList<>();
+        for(Enemy enemy : enemies){
+            enemyRectangle = enemy.getRectangle();
+            if (this.rectangle.intersects(enemyRectangle.getBoundsInParent())){
+                System.out.println("Kill");
+                toKill.add(enemy);
+            }
         }
-}
-
-
+        app.kill(toKill);
+    }
 }

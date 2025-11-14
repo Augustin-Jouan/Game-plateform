@@ -3,6 +3,7 @@ package com.example;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Rectangle;
 
 public abstract class Entity {
 
@@ -15,15 +16,15 @@ public abstract class Entity {
     protected  HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
     protected boolean onGround = false;
-    protected Surface surface;
+    protected Rectangle rectangle;
 
     // --- Constructeur ---
-    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,Surface surface) {
+    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
         this.location = location;
         this.displayable = displayable;
         this.horizontalMovement = horizontalMovement;
         this.verticalMovement = verticalMovement;
-        this.surface = surface;
+        this.rectangle = rectangle;
 
     }
 
@@ -62,41 +63,37 @@ public abstract class Entity {
 
     public void onCollision(Block block) {
         if (block instanceof GroundBlock) {
-            
-            // On récupère la hauteur ACTUELLE du sprite (ex: 67px)
-            double currentSpriteHeight = this.displayable.getHeight();
-            
-            // On calcule le bas de l'entité en 'double' (précis)
-            // SANS utiliser bottomLeftCorner() (qui arrondit en 'int')
-            double entityBottom = this.location.getY() + currentSpriteHeight;
-            
-            // On récupère le haut du bloc en 'double' (précis)
-            // SANS utiliser topLeftCorner() (qui arrondit en 'int')
-            // On accède à 'location' de Block.java (il est 'protected', on y a accès)
-            double blockTop = block.location.getY(); 
+            double entityBottom = this.location.getY() + this.displayable.getHeight();;
+            double blockTop = block.getLocation().getY();
 
-            // Cette condition est maintenant 100% précise, sans arrondi
             if (verticalMovement.getSpeed() >= 0 && entityBottom >= blockTop) {
-                
-                // On positionne l'entité pile sur le bloc
-                location.setY(blockTop - currentSpriteHeight);
-                
+                changeY(blockTop - this.displayable.getHeight());
                 verticalMovement.setSpeed(0);
                 onGround = true;
             }
         }
     }
 
-    public Surface getSurface() {
-        return surface;
+    public void changeX(double x){
+        location.setX(x);
+        rectangle.setX(x);
+    }
+
+    public void changeY(double y){
+        location.setY(y);
+        rectangle.setY(y);
+    }
+
+    public Rectangle getRectangle() {
+        return rectangle;
     }
 
     public void onCollision(Entity other) {
         // Get horizontal bounds of both entities
-        double thisLeft = surface.topLeftCorner().getX();
-        double thisRight = surface.topRightCorner().getX();
-        double otherLeft = other.getSurface().topLeftCorner().getX();
-        double otherRight = other.getSurface().topRightCorner().getX();
+        double thisLeft = rectangle.getX();
+        double thisRight = rectangle.getX() + rectangle.getWidth();
+        double otherLeft = other.getRectangle().getX();
+        double otherRight = other.getRectangle().getX() + other.getRectangle().getWidth();
 
         // Check if overlapping horizontally
         if (thisRight > otherLeft && thisLeft < otherRight) {
@@ -106,10 +103,10 @@ public abstract class Entity {
             double overlap;
             if (dx > 0) {
                 overlap = otherRight - thisLeft;
-                location.setX(location.getX() + overlap); // push this entity to the right
+                changeX(location.getX() + overlap); // push this entity to the right
             } else {
                 overlap = thisRight - otherLeft;
-                location.setX(location.getX() - overlap); // push this entity to the left
+                changeX(location.getX() - overlap); // push this entity to the left
             }
 
             // Stop horizontal movement in the collision direction
