@@ -65,7 +65,7 @@ public abstract class Entity {
             double entityBottom = surface.bottomLeftCorner().getY();
             double blockTop = block.getSurface().topLeftCorner().getY();
 
-            if (verticalMovement.getSpeed() > 0 && entityBottom > blockTop) {
+            if (verticalMovement.getSpeed() >= 0 && entityBottom >= blockTop) {
                 location.setY(blockTop - surface.getHeight());
                 verticalMovement.setSpeed(0);
                 onGround = true;

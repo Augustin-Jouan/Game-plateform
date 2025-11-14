@@ -78,6 +78,13 @@ public class App extends Application {
 
     public void update(Level level) {
         camera.update();
+
+        obelix.onGround = false;
+        legionary.onGround = false;
+
+        // Handle collisions
+        Collision.handleAll(obelix, legionary, level);
+        
         // Update positions
         obelix.update(this);
         legionary.update(this);
@@ -85,14 +92,9 @@ public class App extends Application {
         // Update animations
         obelix.updateSprite();
 
-        // Handle collisions
-        Collision.handleAll(obelix, legionary, level);
-
         for(Block block : level.getBlocks()){
             block.display();
         }
-
-        
     }
 
     public void deathScreen(){
