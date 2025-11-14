@@ -4,9 +4,14 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
 
     private double speed;
     private Location location;
+    private Entity entity;
 
     public VerticalMovement(Location location) {
         this.location = location;
+    }
+
+    public void addEntity(Entity entity) {
+        this.entity = entity;
     }
 
     @Override
@@ -20,8 +25,7 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
     }
 
     @Override
-    public void update() {
-        location.setY(speed + location.getY());
+    public void update() {entity.changeY(speed + location.getY());
     }
 
     public double getSpeed() {

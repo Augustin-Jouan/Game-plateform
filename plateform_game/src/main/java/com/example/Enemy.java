@@ -1,8 +1,10 @@
 package com.example;
 
+import javafx.scene.shape.Rectangle;
+
 public abstract class Enemy extends Entity {
-    public Enemy(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,Surface surface) {
-        super(location, displayable, horizontalMovement, verticalMovement,surface);
+    public Enemy(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
+        super(location, displayable, horizontalMovement, verticalMovement,rectangle);
     }
 
     // public abstract void attack();

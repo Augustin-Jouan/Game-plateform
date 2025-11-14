@@ -17,6 +17,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class App extends Application {
@@ -32,9 +33,12 @@ public class App extends Application {
     private keyReleaseHandler keyReleaseHandler;
     private Camera camera;
     private Level level;
-
+    private List<Enemy> enemies;
+    private int test;
     @Override
     public void start(Stage stage) throws IOException{
+        enemies = new ArrayList<>();
+
         Location location_camera = new Location(0,0);
         camera = new Camera(location_camera,100,1280,720);
 
@@ -54,7 +58,7 @@ public class App extends Application {
 
         root.getChildren().add(obelixHpLabel);
 
-        legionary = factory.newDefaultLegionary(150, 150);
+        enemies.add(factory.newDefaultLegionary(150, 150));
 
         camera.setFocus(obelix);
 
@@ -82,14 +86,20 @@ public class App extends Application {
         camera.update();
 
         obelix.onGround = false;
-        legionary.onGround = false;
+        for (Enemy enemy : enemies) {
+            enemy.onGround = false;
+        }
 
-        // Handle collisions
-        Collision.handleAll(obelix, legionary, level);
-        
         // Update positions
         obelix.update();
-        legionary.update(this);
+        for (Enemy enemy : enemies) {
+            enemy.update();
+        }
+
+        obelix.killNear(enemies,this);
+
+        // Handle collisions
+        Collision.handleAll(obelix, enemies, level);
 
         // Update animations
         obelix.updateSprite();
@@ -118,5 +128,9 @@ public class App extends Application {
         root.getChildren().add(secondaryText);
     }
 
-    public void kill(List<Enemy> enemies){}
+    public void kill(List<Enemy> enemies2){
+        for (Enemy enemy : enemies2){
+            this.enemies.remove(enemy);
+        }
+    }
 }
