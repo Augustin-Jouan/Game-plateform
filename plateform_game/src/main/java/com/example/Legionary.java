@@ -64,7 +64,7 @@ public abstract class Legionary extends Enemy {
         spriteManager.changeSprite(this);
     }
 
-    public void update(App application) {
+    public void update(PaneLevelOne pane) {
         super.update();
         patrol();
         updateSprite();

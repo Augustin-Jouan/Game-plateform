@@ -102,7 +102,7 @@ public class Obelix extends Entity {
     }
 
 
-    public void update(App application) {
+    public void update(PaneLevelOne pane) {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
@@ -133,7 +133,7 @@ public class Obelix extends Entity {
         }
 
         if (hp < 1) {
-            application.deathScreen();
+            pane.handleObelixDeath();
         }
 }
 
