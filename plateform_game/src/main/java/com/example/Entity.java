@@ -63,11 +63,11 @@ public abstract class Entity {
 
     public void onCollision(Block block) {
         if (block instanceof GroundBlock) {
-            double entityBottom = this.rectangle.getY() + this.rectangle.getHeight();
-            double blockTop = block.getRectangle().getY();
+            double entityBottom = this.location.getY() + this.displayable.getHeight();;
+            double blockTop = block.getLocation().getY();
 
             if (verticalMovement.getSpeed() >= 0 && entityBottom >= blockTop) {
-                changeY(blockTop - rectangle.getHeight());
+                changeY(blockTop - this.displayable.getHeight());
                 verticalMovement.setSpeed(0);
                 onGround = true;
             }

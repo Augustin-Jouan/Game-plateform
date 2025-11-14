@@ -35,4 +35,7 @@ public abstract class Block {
     public Rectangle getRectangle() {
         return rectangle;
     }
+    public Location getLocation() {
+        return location;
+    }
 }
