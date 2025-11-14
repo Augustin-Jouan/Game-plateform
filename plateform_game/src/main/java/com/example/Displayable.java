@@ -39,5 +39,9 @@ public class Displayable implements com.example.interfaces.Displayable{
     public ImageView getSprite() {
     return sprite;
     }
+
+    public void destroy(){
+        root.getChildren().remove(sprite);
+    }
    
 }

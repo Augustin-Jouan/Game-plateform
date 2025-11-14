@@ -117,4 +117,8 @@ public abstract class Entity {
     public Displayable getDisplayable() {
         return displayable;
     }
+
+    public void destroy(){
+        displayable.destroy();
+    }
 }
