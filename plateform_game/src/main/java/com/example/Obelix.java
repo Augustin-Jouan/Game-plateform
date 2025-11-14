@@ -4,6 +4,9 @@ import javafx.application.Application;
 import javafx.scene.control.Label;
 import javafx.scene.Group;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Obelix extends Entity {
 
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump};
@@ -102,7 +105,7 @@ public class Obelix extends Entity {
     }
 
 
-    public void update(App application) {
+    public void update() {
         super.update();
 
         // pour Obelix qui touche le sol après un saut
@@ -128,14 +131,20 @@ public class Obelix extends Entity {
 
             updateSprite();
         }
-        if (location.getY() > 2400){
-            hp --;
+        if (location.getY() > 2400) {
+            hp--;
         }
+    }
 
-        if (hp < 1) {
-            application.deathScreen();
+    public void killNear (List<Enemy> enemies,App app){
+        Surface enemySurface;
+        List<Enemy> toKill = new ArrayList<>();
+        for(Enemy enemy : enemies){
+            enemySurface = enemy.getSurface();
+            if (this.getSurface().collision(enemySurface)){
+                toKill.add(enemy);
+            }
         }
-}
-
-
+        app.kill(toKill);
+    }
 }

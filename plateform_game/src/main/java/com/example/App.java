@@ -17,6 +17,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.util.List;
+
 public class App extends Application {
 
     private Scene scene;
@@ -86,7 +88,7 @@ public class App extends Application {
         Collision.handleAll(obelix, legionary, level);
         
         // Update positions
-        obelix.update(this);
+        obelix.update();
         legionary.update(this);
 
         // Update animations
@@ -115,4 +117,6 @@ public class App extends Application {
         root.getChildren().add(mainText);
         root.getChildren().add(secondaryText);
     }
+
+    public void kill(List<Enemy> enemies){}
 }
