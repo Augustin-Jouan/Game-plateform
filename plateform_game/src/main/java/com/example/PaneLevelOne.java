@@ -10,6 +10,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PaneLevelOne extends Pane {
 
@@ -19,6 +21,7 @@ public class PaneLevelOne extends Pane {
     private Label obelixHpLabel;
     private Level level;
     private PaneManager manager;
+    private List<Enemy> enemies;
 
     //Constructors
     public PaneLevelOne(PaneManager manager) {
@@ -28,13 +31,15 @@ public class PaneLevelOne extends Pane {
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
 
+
         //Setting camera
         Location location_camera = new Location(0, 0);
         camera = new Camera(location_camera, 100, 1280, 720);
 
         //Setting entities
         FactoryEntity factory = new FactoryEntity(this, camera);
-        legionary = factory.newDefaultLegionary(150, 150);
+        enemies = new ArrayList<>();
+        enemies.add(factory.newDefaultLegionary(150, 150));
         obelix = factory.newObelix(500, 100);
 
         //Level
@@ -76,11 +81,15 @@ public class PaneLevelOne extends Pane {
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
 
         //Legionary
-        legionary.onGround = false;
-        legionary.update(this);
+        for (Enemy enemy:  enemies) {
+            enemy.onGround = false;
+            enemy.update();
+        }
+
+        obelix.killNear(enemies, this);
 
         //Collisions
-        Collision.handleAll(obelix, legionary, level);
+        Collision.handleAll(obelix, enemies, level);
 
         //?
         for(Block block : level.getBlocks()){
@@ -91,5 +100,12 @@ public class PaneLevelOne extends Pane {
     public void handleObelixDeath() {
 //        manager.showDeathScreen();
         System.out.println("Obelix death");
+    }
+
+    public void kill(List<Enemy> enemies2) {
+        for (Enemy enemy: enemies2) {
+            enemy.destroy();
+            this.enemies.remove(enemy);
+        }
     }
 }
