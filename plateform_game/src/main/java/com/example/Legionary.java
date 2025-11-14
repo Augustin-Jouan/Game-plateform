@@ -1,5 +1,7 @@
 package com.example;
 
+import javafx.scene.shape.Rectangle;
+
 public abstract class Legionary extends Enemy {
 
     enum MovementState {WalkLeft,WalkRight,Steady};
@@ -8,8 +10,8 @@ public abstract class Legionary extends Enemy {
     private com.example.interfaces.SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
 
-    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerLegionary spriteManager,Surface surface) {
-        super(location, displayable, horizontalMovement, verticalMovement,surface);
+    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerLegionary spriteManager, Rectangle rectangle) {
+        super(location, displayable, horizontalMovement, verticalMovement,rectangle);
         this.spriteManager = spriteManager;
         this.movementState = MovementState.WalkRight;
         this.inertia = 2;
@@ -64,7 +66,7 @@ public abstract class Legionary extends Enemy {
         spriteManager.changeSprite(this);
     }
 
-    public void update(PaneLevelOne pane) {
+    public void update() {
         super.update();
         patrol();
         updateSprite();

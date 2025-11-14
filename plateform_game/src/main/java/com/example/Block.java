@@ -2,17 +2,20 @@ package com.example;
 
 import javafx.scene.layout.Pane;
 
+import java.awt.*;
+import javafx.scene.shape.Rectangle;
+
 public abstract class Block {
     protected Location location;
     protected Displayable displayable;
     protected boolean collidable;
-    protected Surface surface;
+    protected Rectangle rectangle;
 
-    public Block(Location location, Pane root, String imagePath, boolean collidable,Camera camera,Surface surface) {
+    public Block(Location location, Pane root, String imagePath, boolean collidable, Camera camera, Rectangle rectangle) {
         this.location = location;
         this.displayable = new Displayable(location, root, imagePath,camera);
         this.collidable = collidable;
-        this.surface = surface;
+        this.rectangle = rectangle;
     }
 
     public void display() {
@@ -29,7 +32,10 @@ public abstract class Block {
 
     public abstract void onCollision(Entity entity);
 
-    public Surface getSurface() {
-        return surface;
+    public Rectangle getRectangle() {
+        return rectangle;
+    }
+    public Location getLocation() {
+        return location;
     }
 }

@@ -16,6 +16,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class App extends Application {
 
     private Pane root;
@@ -60,5 +63,12 @@ public class App extends Application {
         secondaryText.setY(720 / 2 + mainText.getBoundsInLocal().getHeight());
         root.getChildren().add(mainText);
         root.getChildren().add(secondaryText);
+    }
+
+    public void kill(List<Enemy> enemies2){
+        for (Enemy enemy : enemies2){
+            enemy.destroy();
+            this.enemies.remove(enemy);
+        }
     }
 }

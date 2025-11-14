@@ -4,12 +4,17 @@ public class HorizontalMovement implements com.example.interfaces.HorizontalMove
 
     private double speed;
     private Location location;
+    private Entity entity;
     
 
     public HorizontalMovement(Location location) {
         this.location = location;
+        this.entity = entity;
     }
 
+    public void addEntity(Entity entity){
+        this.entity = entity;
+    }
     @Override
     public void changeSpeed(double speed) {
         this.speed = speed;
@@ -22,7 +27,8 @@ public class HorizontalMovement implements com.example.interfaces.HorizontalMove
 
     @Override
     public void update() {
-        location.setX(speed + location.getX());
+        entity.changeX(speed + location.getX());
+
     }
 
     @Override
