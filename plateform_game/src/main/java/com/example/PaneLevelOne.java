@@ -23,6 +23,8 @@ public class PaneLevelOne extends Pane {
     private PaneManager manager;
     private List<Enemy> enemies;
     private Timeline gameLoop;
+    private Stage stage;
+    private Scene scene;
 
     //Constructors
     public PaneLevelOne(PaneManager manager) {
@@ -32,6 +34,10 @@ public class PaneLevelOne extends Pane {
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
 
+        this.getChildren().clear();
+
+        this.stage = stage;
+        this.scene = scene;
 
         //Setting camera
         Location location_camera = new Location(0, 0);
@@ -101,7 +107,11 @@ public class PaneLevelOne extends Pane {
 
     public void handleObelixDeath() {
         if (gameLoop != null) gameLoop.stop();
-        manager.showDeathScreen();
+        try {
+            manager.showDeathScreen(stage, scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         System.out.println("Obelix death");
     }
 

@@ -10,12 +10,14 @@ public class PaneManager {
     private Scene scene;
     private PaneLevelOne levelOnePane;
     private PaneNavigationMenu paneNavigationMenu;
+    private PaneDeathScreen paneDeathScreen;
 
     //Constructors
     public PaneManager(Scene scene) {
         this.scene = scene;
         levelOnePane = new PaneLevelOne(this);
         paneNavigationMenu = new PaneNavigationMenu(this);
+        paneDeathScreen = new PaneDeathScreen(this);
     }
 
     //Methods
@@ -29,9 +31,9 @@ public class PaneManager {
         levelOnePane.startLevelOne(stage, scene);
     }
 
-    public void showDeathScreen() {
-        PaneDeathScreen death = new PaneDeathScreen();
-        scene.setRoot(death);
+    public void showDeathScreen(Stage stage, Scene scene) throws IOException {
+        scene.setRoot(paneDeathScreen);
+        paneDeathScreen.startDeathScreen(stage, scene);
     }
 
     //Getters
