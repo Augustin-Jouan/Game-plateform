@@ -20,7 +20,7 @@ public class App extends Application {
         Scene scene = new Scene(root, 1280, 720);
 
         PaneManager manager = new PaneManager(scene);
-        manager.startGame(stage);
+        manager.navigationMenu(stage);
 
         stage.setScene(scene);
         stage.setTitle("Obelix Game");
