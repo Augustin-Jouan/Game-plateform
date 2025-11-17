@@ -12,6 +12,8 @@ import javafx.util.Duration;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class PaneLevelOne extends Pane {
 
@@ -24,6 +26,10 @@ public class PaneLevelOne extends Pane {
     private List<Enemy> enemies;
     private List<Entity> entities;
     private Timeline gameLoop;
+    private Stage stage;
+    private Scene scene;
+    private ImageView backgroundView;
+
 
     //Constructors
     public PaneLevelOne(PaneManager manager) {
@@ -32,6 +38,18 @@ public class PaneLevelOne extends Pane {
 
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
+
+        this.getChildren().clear();
+
+        this.stage = stage;
+        this.scene = scene;
+
+        // ajout de background
+        Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
+        this.backgroundView = new ImageView(backgroundImage);
+        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
+        this.getChildren().add(backgroundView);
+
 
         //Setting camera
         Location location_camera = new Location(0, 0);
@@ -81,6 +99,20 @@ public class PaneLevelOne extends Pane {
 
         //Camera
         camera.update();
+        
+        // avoir un background qui défile moins vite que obélix pour donner de la profondeur
+        double screenWidth = 1280.0;
+        double screenHeight = 720.0;
+        double parallaxFactor = 0.3; // ne pas toucher svp
+        // position X et Y de la caméra "ralentie"
+        double parallaxCameraX = camera.getX() * parallaxFactor;
+        double parallaxCameraY = camera.getY() * parallaxFactor; 
+        double backgroundScreenX = -parallaxCameraX;
+        double backgroundScreenY = -parallaxCameraY +450;
+        if (this.backgroundView != null) {
+            this.backgroundView.setX(backgroundScreenX);
+            this.backgroundView.setY(backgroundScreenY);
+        }
 
         //Obelix
         obelix.onGround = false;
@@ -108,7 +140,11 @@ public class PaneLevelOne extends Pane {
 
     public void handleObelixDeath() {
         if (gameLoop != null) gameLoop.stop();
-        manager.showDeathScreen();
+        try {
+            manager.showDeathScreen(stage, scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         System.out.println("Obelix death");
     }
 

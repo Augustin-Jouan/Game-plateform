@@ -27,18 +27,40 @@ public class Level {
     }
 
     private void load(Camera camera) {
-        double blockHeight = new Image("/draft-ground-block.png").getHeight();
-        double blockWidth = new Image("/draft-ground-block.png").getWidth();
+        double blockGroundHeight = new Image("/draft-ground-block.png").getHeight();
+        double blockGroundWidth = new Image("/draft-ground-block.png").getWidth();
+        double blockDirtHeight = new Image("/dirt_block.png").getHeight();
+        double blockDirtWidth = new Image("/dirt_block.png").getWidth();
+        double blockDirt2Height = new Image("/dirt_block2.png").getHeight();
+        double blockDirt2Width = new Image("/dirt_block2.png").getWidth();
         Rectangle rectangle;
         for (int row = 0; row < map.length; row++) {
             for (int col = 0; col < map[row].length; col++) {
-                if (map[row][col] == 1) {
-                    double x = col * blockWidth;
-                    double y = 500 + row * blockHeight; // adjust ground height
-                    rectangle = new Rectangle(x,y,blockWidth,blockHeight);
-                    GroundBlock block = new GroundBlock(x, y, root,camera,rectangle);
-                    blocks.add(block);
-                    block.display();
+                switch (map[row][col]) {
+                    case 1:
+                        double a = col * blockGroundWidth;
+                        double b = 1800 + row * blockGroundHeight; // adjust ground height
+                        rectangle = new Rectangle(a,b,blockGroundWidth,blockGroundHeight);
+                        GroundBlock groundBlock = new GroundBlock(a, b, root,camera,rectangle);
+                        blocks.add(groundBlock);
+                        groundBlock.display();
+                        break;
+                    case 2:
+                        double c = col * blockDirtWidth;
+                        double d = 1800 + row * blockDirtHeight; // adjust ground height
+                        rectangle = new Rectangle(c,d,blockDirtWidth,blockDirtHeight);
+                        DirtBlock dirtBlock = new DirtBlock(c, d, root,camera,rectangle);
+                        blocks.add(dirtBlock);
+                        dirtBlock.display();
+                        break;
+                    case 3:
+                        double e = col * blockDirt2Width;
+                        double f = 1800 + row * blockDirt2Height; // adjust ground height
+                        rectangle = new Rectangle(e,f,blockDirt2Width,blockDirt2Height);
+                        DirtBlock2 dirt2Block = new DirtBlock2(e, f, root,camera,rectangle);
+                        blocks.add(dirt2Block);
+                        dirt2Block.display();
+                        break;
                 }
             }
         }
