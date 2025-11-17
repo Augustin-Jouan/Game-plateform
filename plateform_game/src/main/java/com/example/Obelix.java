@@ -1,9 +1,5 @@
 package com.example;
 
-import javafx.application.Application;
-import javafx.scene.control.Label;
-import javafx.scene.Group;
-import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
