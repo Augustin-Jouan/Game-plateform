@@ -15,13 +15,14 @@ import java.util.List;
 
 public class PaneLevelOne extends Pane {
 
+    //Global attributes
     private Camera camera;
-    private Legionary legionary;
     private Obelix obelix;
     private Label obelixHpLabel;
     private Level level;
     private PaneManager manager;
     private List<Enemy> enemies;
+    private Timeline gameLoop;
 
     //Constructors
     public PaneLevelOne(PaneManager manager) {
@@ -64,7 +65,7 @@ public class PaneLevelOne extends Pane {
         //Game loop
         Duration frameDuration = Duration.millis(16);
         KeyFrame keyFrame = new KeyFrame(frameDuration, event -> update(level));
-        Timeline gameLoop = new Timeline(keyFrame);
+        gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
     }
@@ -86,19 +87,21 @@ public class PaneLevelOne extends Pane {
             enemy.update();
         }
 
+        //Ability to kill
         obelix.killNear(enemies, this);
 
         //Collisions
         Collision.handleAll(obelix, enemies, level);
 
-        //?
+        //Display a block
         for(Block block : level.getBlocks()){
             block.display();
         }
     }
 
     public void handleObelixDeath() {
-//        manager.showDeathScreen();
+        if (gameLoop != null) gameLoop.stop();
+        manager.showDeathScreen();
         System.out.println("Obelix death");
     }
 

@@ -23,7 +23,8 @@ public class PaneManager {
     }
 
     public void showDeathScreen() {
-        levelOnePane.handleObelixDeath();
+        PaneDeathScreen death = new PaneDeathScreen();
+        scene.setRoot(death);
     }
 
     //Getters
