@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
 public class DefaultLegionary extends Legionary {

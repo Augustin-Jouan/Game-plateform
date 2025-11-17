@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
 public abstract class Enemy extends Entity {
