@@ -17,6 +17,7 @@ public class Obelix extends Entity {
     private com.example.interfaces.SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
     private int hp;
+    private Component foot;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
@@ -24,6 +25,8 @@ public class Obelix extends Entity {
         inertia = 0;
         hp = 1;
         this.spriteManager = spriteManager;
+        this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
+
     }
 
     public int getHp() {
@@ -109,7 +112,7 @@ public class Obelix extends Entity {
 
     public void update(PaneLevelOne pane) {
         super.update();
-
+        foot.updateLocation();
         // pour Obelix qui touche le sol après un saut
         if (onGround && movementState == MovementState.Jump) {
             double vx = horizontalMovement.getSpeed(); // vitesse horizontale
@@ -146,10 +149,11 @@ public class Obelix extends Entity {
         Rectangle enemyRectangle;
         List<Enemy> toKill = new ArrayList<>();
         for(Enemy enemy : enemies){
-            enemyRectangle = enemy.getRectangle();
-            if (this.rectangle.intersects(enemyRectangle.getBoundsInParent())){
-                System.out.println("Kill");
-                toKill.add(enemy);
+            if (enemy instanceof DefaultLegionary){
+                if (((DefaultLegionary)enemy).hitHead(foot)) {
+                    System.out.println("Kill");
+                    toKill.add(enemy);
+                }
             }
         }
         pane.kill(toKill);
