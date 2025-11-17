@@ -100,7 +100,7 @@ public class PaneLevelOne extends Pane {
     }
 
     public void handleObelixDeath() {
-        if (gameLoop != null) gameLoop.stop(); // safe stop
+        if (gameLoop != null) gameLoop.stop();
         manager.showDeathScreen();
         System.out.println("Obelix death");
     }
