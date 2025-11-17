@@ -22,6 +22,7 @@ public class PaneLevelOne extends Pane {
     private Level level;
     private PaneManager manager;
     private List<Enemy> enemies;
+    private List<Entity> entities;
     private Timeline gameLoop;
 
     //Constructors
@@ -32,19 +33,25 @@ public class PaneLevelOne extends Pane {
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
 
-
         //Setting camera
         Location location_camera = new Location(0, 0);
         camera = new Camera(location_camera, 100, 1280, 720);
 
-        //Setting entities
-        FactoryEntity factory = new FactoryEntity(this, camera);
-        enemies = new ArrayList<>();
-        enemies.add(factory.newDefaultLegionary(150, 150));
-        obelix = factory.newObelix(500, 100);
-
         //Level
         level = new Level(this, camera);
+
+        //Setting entities
+
+        FactoryEntity factory = new FactoryEntity(this, camera);
+        enemies = new ArrayList<>();
+        entities = new ArrayList<>();
+        enemies.add(factory.newDefaultLegionary(150, 150,level.getBlocks(),entities));
+        entities.add(enemies.get(enemies.size()-1));
+
+        obelix = factory.newObelix(500, 100,level.getBlocks(),entities);
+        entities.add(obelix);
+
+
 
         //Focus camera on Obelix
         camera.setFocus(obelix);

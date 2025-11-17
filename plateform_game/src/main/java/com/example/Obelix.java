@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public class Obelix extends Entity {
     private int hp;
     private Component foot;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement,VerticalMovement verticalMovement,com.example.interfaces.SpriteManagerObelix spriteManager,Rectangle rectangle) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;

@@ -1,9 +1,12 @@
 package com.example;
 
+import com.example.interfaces.HorizontalMovement;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+
+import java.util.List;
 
 public abstract class Entity {
 
@@ -13,13 +16,13 @@ public abstract class Entity {
     protected ImageView sprite;
     protected Location location;
     private Displayable displayable;
-    protected  HorizontalMovement horizontalMovement;
+    protected HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
     protected boolean onGround = false;
     protected Rectangle rectangle;
 
     // --- Constructeur ---
-    public Entity(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
+    public Entity(Location location, Displayable displayable, com.example.interfaces.HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
         this.location = location;
         this.displayable = displayable;
         this.horizontalMovement = horizontalMovement;

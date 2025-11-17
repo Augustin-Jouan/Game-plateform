@@ -28,11 +28,11 @@ public class Collision {
         }
 
         //Entity <-> Entity collisions
-        for(Enemy entity2 : entities) {
+        /**for(Enemy entity2 : entities) {
             if (entity1.getRectangle().intersects(entity2.getRectangle().getBoundsInParent())) {
                 entity1.onCollision(entity2);
                 entity2.onCollision(entity1);
             }
-        }
+        }**/
     }
 }

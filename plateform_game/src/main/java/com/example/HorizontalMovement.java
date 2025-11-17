@@ -2,17 +2,17 @@ package com.example;
 
 public class HorizontalMovement implements com.example.interfaces.HorizontalMovement {
 
-    private double speed;
-    private Location location;
+    protected double speed;
+    protected Location location;
     private Entity entity;
     
 
-    public HorizontalMovement(Location location) {
-        this.location = location;
+    public HorizontalMovement(Entity entity) {
         this.entity = entity;
+        this.location = entity.getLocation();
     }
 
-    public void addEntity(Entity entity){
+    public void setEntity(Entity entity){
         this.entity = entity;
     }
     @Override
