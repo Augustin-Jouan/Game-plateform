@@ -8,13 +8,13 @@ public abstract class Legionary extends Enemy {
     enum MovementState {WalkLeft,WalkRight,Steady};
     int inertia;
     private MovementState movementState;
-    private com.example.interfaces.SpriteManagerLegionary spriteManager;
+    private SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
     private Component detectionZone;
     protected Obelix obelix;
     protected boolean patrolLeft;
 
-    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix) {
+    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
         this.spriteManager = spriteManager;
         this.movementState = MovementState.WalkRight;

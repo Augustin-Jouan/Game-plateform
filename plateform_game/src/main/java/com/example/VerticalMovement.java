@@ -15,11 +15,6 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
     }
 
     @Override
-    public void changeSpeed(double speed) {
-        this.speed = speed;
-    }
-
-    @Override
     public void accelerate(double acceleration) {
         this.speed += acceleration;
     }

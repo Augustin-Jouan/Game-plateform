@@ -11,13 +11,13 @@ public class Obelix extends Entity {
     enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
     int inertia;
     private MovementState movementState;
-    private com.example.interfaces.SpriteManagerObelix spriteManager;
+    private SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
     private int hp;
     private Component foot;
-    private com.example.interfaces.Location lastCheckpoint;
+    private Location lastCheckpoint;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;
@@ -27,7 +27,7 @@ public class Obelix extends Entity {
 
     }
 
-    public void setCheckpoint(com.example.interfaces.Location checkpoint){
+    public void setCheckpoint(Location checkpoint){
         this.lastCheckpoint = checkpoint;
     }
 
