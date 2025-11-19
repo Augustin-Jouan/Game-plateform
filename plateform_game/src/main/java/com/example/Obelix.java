@@ -110,29 +110,6 @@ public class Obelix extends Entity {
     public void update(PaneLevelOne pane) {
         super.update();
         foot.updateLocation();
-        // pour Obelix qui touche le sol après un saut
-        if (onGround && movementState == MovementState.Jump) {
-            double vx = horizontalMovement.getSpeed(); // vitesse horizontale
-
-            // si je saute tout en maintenant une touche (droite ou gauche), les sprites se remettent à marcher/courir après le saut
-            if (vx > 0) { // va vers la droite
-                if (inertia > 8) {
-                    movementState = MovementState.RunRight; // court à droite
-                } else {
-                    movementState = MovementState.WalkRight; // marche à droite
-                }
-            } else if (vx < 0) { // va vers la gauche
-                if (inertia > 8) {
-                    movementState = MovementState.RunLeft; // court à gauche
-                } else {
-                    movementState = MovementState.WalkLeft; // marche à gauche
-                }
-            } else {
-                movementState = MovementState.Steady; // immobile
-            }
-
-            updateSprite();
-        }
         if (location.getY() > 2400) {
             hp--;
         }
@@ -154,5 +131,30 @@ public class Obelix extends Entity {
             }
         }
         pane.kill(toKill);
+    }
+
+    // vérifier si Obelix vient d'atterrir pour mettre a jour son sprite en conséquence
+    public void checkLandingStateChange() {
+        if (onGround && movementState == MovementState.Jump) {
+            double vx = horizontalMovement.getSpeed();
+
+            if (vx > 0) { // va vers la droite
+                if (inertia > 8) {
+                    movementState = MovementState.RunRight;
+                } else {
+                    movementState = MovementState.WalkRight;
+                }
+            } else if (vx < 0) { // va vers la gauche
+                if (inertia > 8) {
+                    movementState = MovementState.RunLeft;
+                } else {
+                    movementState = MovementState.WalkLeft;
+                }
+            } else {
+                movementState = MovementState.Steady;
+            }
+
+            updateSpeed();
+        }
     }
 }
