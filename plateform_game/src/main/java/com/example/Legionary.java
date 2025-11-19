@@ -32,7 +32,7 @@ public abstract class Legionary extends Enemy {
             facingLeft = false;
             movementState = MovementState.WalkLeft;
         }
-        updateSpeed();
+
     }
     
     public boolean isFacingLeft() {
@@ -46,7 +46,7 @@ public abstract class Legionary extends Enemy {
     public void resetMovement(){
         inertia = 0;
         movementState = MovementState.Steady;
-        updateSpeed();
+
     }
 
     public MovementState getMovementState(){
@@ -77,9 +77,14 @@ public abstract class Legionary extends Enemy {
 
     public void update() {
         super.update();
-        patrol();
+        if (!detectObelix()) {
+            patrol();
+        }
+        else{
+            movementState = MovementState.Steady;
+        }
+        updateSpeed();
         updateSprite();
-        detectObelix();
 
     }
 }
