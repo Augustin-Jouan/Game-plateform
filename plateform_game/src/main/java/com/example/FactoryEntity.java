@@ -39,11 +39,7 @@ public class FactoryEntity {
 
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
 
-        Killer killer = new Killer(pane);
-
-        SpeedUpdater speedUpdater = new SpeedUpdater(horizontalMovement,verticalMovement);
-
-        Obelix result = new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,rectangle,killer,speedUpdater);
+        Obelix result = new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,rectangle);
 
         ((HorizontalCollidableMovement) horizontalMovement).setEntity(result);;
 
