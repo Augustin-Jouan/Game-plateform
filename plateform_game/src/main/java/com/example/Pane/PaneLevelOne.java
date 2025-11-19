@@ -78,7 +78,7 @@ public class PaneLevelOne extends Pane {
         enemies.add(factory.newDefaultLegionary(150, 150,level.getBlocks(),entities));
         entities.add(enemies.get(enemies.size()-1));
 
-        obelix = factory.newObelix(500, 100,level.getBlocks(),entities);
+        obelix = factory.newObelix(2399, 100,level.getBlocks(),entities);
         entities.add(obelix);
 
 
@@ -163,6 +163,16 @@ public class PaneLevelOne extends Pane {
             e.printStackTrace();
         }
         System.out.println("Obelix death");
+    }
+
+    public void handleObelixVictory() {
+        if (gameLoop != null) gameLoop.stop();
+        try {
+            manager.showVictoryScreen(stage, scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Obelix wins!");
     }
 
     public void kill(List<Enemy> enemies2) {
