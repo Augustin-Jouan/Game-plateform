@@ -9,9 +9,9 @@ import javafx.scene.input.KeyEvent;
 
 public class keyReleaseHandler{
 
-    private Map<KeyCode,Object> inputObject;
-    private Map<KeyCode,Method> inputMethod;
-    private Map<KeyCode,Object[]> inputArgs;
+    private final Map<KeyCode,Object> inputObject;
+    private final Map<KeyCode,Method> inputMethod;
+    private final Map<KeyCode,Object[]> inputArgs;
 
     public keyReleaseHandler(){
         inputObject = new HashMap<>();

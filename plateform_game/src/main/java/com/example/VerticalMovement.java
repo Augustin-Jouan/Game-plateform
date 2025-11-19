@@ -3,7 +3,7 @@ package com.example;
 public class VerticalMovement implements com.example.interfaces.VerticalMovement {
 
     private double speed;
-    private Location location;
+    private final Location location;
     private Entity entity;
 
     public VerticalMovement(Location location) {

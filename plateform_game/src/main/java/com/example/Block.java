@@ -26,10 +26,6 @@ public abstract class Block {
         return collidable;
     }
 
-    public Displayable getDisplayable() {
-        return displayable;
-    }
-
     public abstract void onCollision(Entity entity);
 
     public Rectangle getRectangle() {

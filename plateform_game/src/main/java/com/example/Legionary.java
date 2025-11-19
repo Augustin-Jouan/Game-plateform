@@ -8,9 +8,9 @@ public abstract class Legionary extends Enemy {
     enum MovementState {WalkLeft,WalkRight,Steady};
     int inertia;
     private MovementState movementState;
-    private SpriteManagerLegionary spriteManager;
+    private final SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
-    private Component detectionZone;
+    private final Component detectionZone;
     protected Obelix obelix;
     protected boolean patrolLeft;
 

@@ -48,20 +48,8 @@ public abstract class Entity {
         displayable.display();
     }
 
-    public void accelerateX(double acceleration) {
-        horizontalMovement.accelerate(acceleration);
-    }
-
     public ImageView getSprite() {
         return displayable.getSprite();
-    }
-
-    public double getSpeed() {
-        return horizontalMovement.getSpeed();
-    }
-
-    public void resetSpeed() {
-        horizontalMovement.changeSpeed(0);
     }
 
     public void onCollision(Block block) {
@@ -89,36 +77,6 @@ public abstract class Entity {
 
     public Rectangle getRectangle() {
         return rectangle;
-    }
-
-    public void onCollision(Entity other) {
-        // Get horizontal bounds of both entities
-        double thisLeft = rectangle.getX();
-        double thisRight = rectangle.getX() + rectangle.getWidth();
-        double otherLeft = other.getRectangle().getX();
-        double otherRight = other.getRectangle().getX() + other.getRectangle().getWidth();
-
-        // Check if overlapping horizontally
-        if (thisRight > otherLeft && thisLeft < otherRight) {
-            double dx = location.getX() - other.getLocation().getX();
-
-            // Compute minimum displacement to separate entities
-            double overlap;
-            if (dx > 0) {
-                overlap = otherRight - thisLeft;
-                changeX(location.getX() + overlap); // push this entity to the right
-            } else {
-                overlap = thisRight - otherLeft;
-                changeX(location.getX() - overlap); // push this entity to the left
-            }
-
-            // Stop horizontal movement in the collision direction
-            horizontalMovement.changeSpeed(0);
-        }
-    }
-
-    public Displayable getDisplayable() {
-        return displayable;
     }
 
     public void destroy(){

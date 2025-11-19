@@ -14,7 +14,7 @@ public class Obelix extends Entity {
     private SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
     private int hp;
-    private Component foot;
+    private final Component foot;
     private Location lastCheckpoint;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,SpriteManagerObelix spriteManager, Rectangle rectangle) {
