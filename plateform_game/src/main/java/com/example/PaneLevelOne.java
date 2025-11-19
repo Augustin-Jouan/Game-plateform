@@ -45,10 +45,7 @@ public class PaneLevelOne extends Pane {
         this.scene = scene;
 
         // ajout de background
-        Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
-        this.backgroundView = new ImageView(backgroundImage);
-        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
-        this.getChildren().add(backgroundView);
+        addBackground();
 
 
         //Setting camera
@@ -97,6 +94,13 @@ public class PaneLevelOne extends Pane {
         gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
+    }
+
+    private void addBackground() {
+        Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
+        this.backgroundView = new ImageView(backgroundImage);
+        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
+        this.getChildren().add(backgroundView);
     }
 
     public void update(Level level) {
@@ -173,4 +177,5 @@ public class PaneLevelOne extends Pane {
             this.enemies.remove(enemy);
         }
     }
+    
 }
