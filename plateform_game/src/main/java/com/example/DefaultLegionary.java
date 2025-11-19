@@ -23,8 +23,8 @@ public class DefaultLegionary extends Legionary {
         head.updateLocation();
         Rectangle attackZone = new Rectangle();
         attackZone.setWidth(3);
-        attackZone.setHeight(rectangle.getHeight());
-        attackZone.setY(location.getY());
+        attackZone.setHeight(rectangle.getHeight() * 0.9);
+        attackZone.setY(location.getY() - rectangle.getHeight() * 0.1);
         if (horizontalMovement.getSpeed() > 0){
             attackZone.setX(location.getX() + rectangle.getWidth());
         }
@@ -33,6 +33,7 @@ public class DefaultLegionary extends Legionary {
         }
         if (attackZone.intersects(obelix.getRectangle().getBoundsInParent())){
             System.out.println("Attention Obélix !");
+            obelix.takeDamage(1);
         }
     }
 

@@ -28,16 +28,25 @@ public class FactoryEntity {
 
     public Obelix newObelix(double x, double y, List<Block> blocks, List<Entity> entities, PaneLevelOne pane){
         Location location = new Location(x, y);
+
         Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png",camera);
+
         com.example.interfaces.HorizontalMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
+
         VerticalMovement verticalMovement = new VerticalMovement(location);
+
         com.example.interfaces.SpriteManagerObelix spriteManager = new SpriteManagerObelix();
+
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
+
         Killer killer = new Killer(pane);
+
         SpeedUpdater speedUpdater = new SpeedUpdater(horizontalMovement,verticalMovement);
 
         Obelix result = new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,rectangle,killer,speedUpdater);
+
         ((HorizontalCollidableMovement) horizontalMovement).setEntity(result);;
+
         verticalMovement.addEntity(result);
 
         return result;
