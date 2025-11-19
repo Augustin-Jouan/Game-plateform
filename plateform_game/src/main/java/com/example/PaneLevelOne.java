@@ -117,7 +117,7 @@ public class PaneLevelOne extends Pane {
         //Obelix
         obelix.onGround = false;
         obelix.update(this); //Update position
-        obelix.updateSprite(); //Update sprite
+        // obelix.updateSprite(); //Update sprite
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
 
         //Legionary
@@ -131,6 +131,11 @@ public class PaneLevelOne extends Pane {
 
         //Collisions
         Collision.handleAll(obelix, enemies, level);
+
+        // MAJ état atterrissage obelix
+        obelix.checkLandingStateChange();
+
+        obelix.updateSprite();
 
         //Display a block
         for(Block block : level.getBlocks()){
