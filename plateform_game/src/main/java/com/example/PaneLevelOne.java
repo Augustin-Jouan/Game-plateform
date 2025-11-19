@@ -62,6 +62,7 @@ public class PaneLevelOne extends Pane {
 
         obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
         entities.add(obelix);
+        obelix.setCheckpoint(checkpoint);
 
         enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
         entities.add(enemies.get(enemies.size()-1));

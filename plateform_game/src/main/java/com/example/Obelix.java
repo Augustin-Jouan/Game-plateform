@@ -23,12 +23,16 @@ public class Obelix extends Entity {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;
-        hp = 1;
+        hp = 10;
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
         this.killer = killer;
         this.speedUpdater = speedUpdater;
 
+    }
+
+    public void setCheckpoint(Checkpoint checkpoint){
+        this.lastCheckpoint = checkpoint;
     }
 
     public int getHp() {
@@ -96,6 +100,8 @@ public class Obelix extends Entity {
         foot.updateLocation();
         if (location.getY() > 2400) {
             hp--;
+            changeX(lastCheckpoint.location.getX());
+            changeY(lastCheckpoint.location.getY());
         }
         if (hp < 1) {
             pane.handleObelixDeath();
