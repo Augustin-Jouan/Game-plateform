@@ -145,4 +145,8 @@ public class Obelix extends Entity {
     public MovementState getState(){
         return movementState;
     }
+
+    public void takeDamage(double damage) {
+        this.hp -= damage;
+    }
 }
