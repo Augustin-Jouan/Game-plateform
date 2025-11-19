@@ -5,12 +5,10 @@ import javafx.scene.shape.Rectangle;
 
 public class DefaultLegionary extends Legionary {
     private Component head;
-    private Obelix obelix;
 
     public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle, Obelix obelix) {
         super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle,obelix);
         this.head = new Component(location, rectangle.getWidth() * 0.8, rectangle.getHeight()/10, rectangle.getWidth() * 0.1, 0);
-        this.obelix = obelix;
     }
 
     public boolean hitHead(Component component) {
