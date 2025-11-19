@@ -6,14 +6,13 @@ import javafx.scene.layout.Pane;
 
 public class Displayable implements com.example.interfaces.Displayable{
 
-    private Image spriteSheet;
     private ImageView sprite;
     private Location location;
     private Pane root;
     private Camera camera;
 
     public Displayable(Location location,Pane root,String path,Camera camera) {
-        spriteSheet = new Image(getClass().getResourceAsStream(path));
+        Image spriteSheet = new Image(getClass().getResourceAsStream(path));
         sprite = new ImageView(spriteSheet);
         this.location = location;
         this.root = root;
