@@ -34,7 +34,7 @@ public class FactoryEntity {
         com.example.interfaces.SpriteManagerObelix spriteManager = new SpriteManagerObelix();
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
         Killer killer = new Killer(pane);
-        SpeedUpdater speedUpdater = new SpeedUpdater();
+        SpeedUpdater speedUpdater = new SpeedUpdater(horizontalMovement);
 
         Obelix result = new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,rectangle,killer,speedUpdater);
         ((HorizontalCollidableMovement) horizontalMovement).setEntity(result);;
