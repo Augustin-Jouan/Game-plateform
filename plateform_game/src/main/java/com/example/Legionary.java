@@ -75,5 +75,8 @@ public abstract class Legionary extends Enemy {
         super.update();
         patrol();
         updateSprite();
+        if (detectionZone.collide(obelix.getRectangle())){
+            System.out.println("Dectecté !");
+        }
     }
 }
