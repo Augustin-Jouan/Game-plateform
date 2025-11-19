@@ -22,4 +22,8 @@ public class Component {
     public boolean collide(Component component) {
         return rectangle.getBoundsInParent().intersects(component.rectangle.getBoundsInParent());
     }
+
+    public boolean collide(Rectangle rectangle) {
+        return this.rectangle.getBoundsInParent().intersects(rectangle.getBoundsInParent());
+    }
 }
