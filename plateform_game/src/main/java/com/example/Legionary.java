@@ -17,7 +17,7 @@ public abstract class Legionary extends Enemy {
         this.spriteManager = spriteManager;
         this.movementState = MovementState.WalkRight;
         this.inertia = 2;
-        this.detectionZone = new Component(location, rectangle.getWidth(), rectangle.getHeight(), -20,0);
+        this.detectionZone = new Component(location, rectangle.getWidth()+40, rectangle.getHeight(), -20,0);
 
     }
 
