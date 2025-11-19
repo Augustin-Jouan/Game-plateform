@@ -15,7 +15,7 @@ public class Obelix extends Entity {
     private boolean facingLeft = false;
     private int hp;
     private Component foot;
-    private Checkpoint lastCheckpoint;
+    private com.example.interfaces.Location lastCheckpoint;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
@@ -27,7 +27,7 @@ public class Obelix extends Entity {
 
     }
 
-    public void setCheckpoint(Checkpoint checkpoint){
+    public void setCheckpoint(com.example.interfaces.Location checkpoint){
         this.lastCheckpoint = checkpoint;
     }
 
@@ -117,8 +117,8 @@ public class Obelix extends Entity {
         foot.updateLocation();
         if (location.getY() > 2400) {
             hp--;
-            changeX(lastCheckpoint.location.getX());
-            changeY(lastCheckpoint.location.getY());
+            changeX(lastCheckpoint.getX());
+            changeY(lastCheckpoint.getY());
         }
         if (hp < 1) {
             pane.handleObelixDeath();

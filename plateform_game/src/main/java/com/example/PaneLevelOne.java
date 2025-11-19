@@ -52,7 +52,7 @@ public class PaneLevelOne extends Pane {
         //Level
         level = new Level(this, camera);
 
-        Checkpoint checkpoint = new Checkpoint(new Location(0, 100));
+        Location checkpoint = new Location(0, 100);
         //Setting entities
 
         FactoryEntity factory = new FactoryEntity(this, camera);
