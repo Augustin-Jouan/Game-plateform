@@ -12,6 +12,7 @@ public abstract class Legionary extends Enemy {
     private boolean facingLeft = false;
     private Component detectionZone;
     protected Obelix obelix;
+    protected boolean patrolLeft;
 
     public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
@@ -20,19 +21,24 @@ public abstract class Legionary extends Enemy {
         this.inertia = 2;
         this.detectionZone = new Component(location, rectangle.getWidth()+40, rectangle.getHeight(), -20,0);
         this.obelix = obelix;
+        patrolLeft = false;
 
     }
 
-    public void patrol(){     
-        if (getLocation().getX() <= 100){
-            facingLeft = true;
-            movementState = MovementState.WalkRight;
+    public void patrol(){
+        if (getLocation().getX() <= 100) {
+            patrolLeft = false;
         }
-        else if (getLocation().getX() >= 400){ 
-            facingLeft = false;
-            movementState = MovementState.WalkLeft;
+        else if (getLocation().getX() >= 400) {
+            patrolLeft = true;
         }
 
+        if (patrolLeft) {
+            movementState = MovementState.WalkLeft;
+        }
+        else {
+            movementState = MovementState.WalkRight;
+        }
     }
     
     public boolean isFacingLeft() {
@@ -72,11 +78,11 @@ public abstract class Legionary extends Enemy {
     }
 
     public boolean detectObelix() {
+        detectionZone.updateLocation();
         return detectionZone.collide(obelix.getRectangle());
     }
 
     public void update() {
-        super.update();
         if (!detectObelix()) {
             patrol();
         }
@@ -84,6 +90,7 @@ public abstract class Legionary extends Enemy {
             movementState = MovementState.Steady;
         }
         updateSpeed();
+        super.update();
         updateSprite();
 
     }
