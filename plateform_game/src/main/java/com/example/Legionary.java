@@ -71,12 +71,17 @@ public abstract class Legionary extends Enemy {
         spriteManager.changeSprite(this);
     }
 
+    public void detectObelix() {
+        if (detectionZone.collide(obelix.getRectangle())){
+            System.out.println("Dectecté !");
+        }
+    }
+
     public void update() {
         super.update();
         patrol();
         updateSprite();
-        if (detectionZone.collide(obelix.getRectangle())){
-            System.out.println("Dectecté !");
-        }
+        detectObelix();
+
     }
 }
