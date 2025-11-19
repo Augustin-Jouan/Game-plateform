@@ -46,11 +46,8 @@ public class PaneLevelOne extends Pane {
 
         // ajout de background
         addBackground();
-
-
         //Setting camera
-        Location location_camera = new Location(0, 500);
-        camera = new Camera(location_camera, 100, 1280, 720);
+        camera = new Camera(new Location(0, 500), 100, 1280, 720);
 
         //Level
         level = new Level(this, camera);
@@ -68,20 +65,11 @@ public class PaneLevelOne extends Pane {
         enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
         entities.add(enemies.get(enemies.size()-1));
 
-
-
-
-
         //Focus camera on Obelix
         camera.setFocus(obelix);
 
         //Setting Obelix HP label
-        obelixHpLabel = new Label("HP: " + obelix.getHp());
-        obelixHpLabel.setFont(new Font("Arial", 30));
-        obelixHpLabel.setTextFill(Color.BLACK);
-        obelixHpLabel.setTranslateY(40);
-        obelixHpLabel.setTranslateX(1150);
-        this.getChildren().add(obelixHpLabel);
+        setObelixHPLabel();
 
         //Key handlers
         KeyFactory keyFactory = new KeyFactory();
@@ -94,6 +82,15 @@ public class PaneLevelOne extends Pane {
         gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
+    }
+
+    private void setObelixHPLabel() {
+        obelixHpLabel = new Label("HP: " + obelix.getHp());
+        obelixHpLabel.setFont(new Font("Arial", 30));
+        obelixHpLabel.setTextFill(Color.BLACK);
+        obelixHpLabel.setTranslateY(40);
+        obelixHpLabel.setTranslateX(1150);
+        this.getChildren().add(obelixHpLabel);
     }
 
     private void addBackground() {
