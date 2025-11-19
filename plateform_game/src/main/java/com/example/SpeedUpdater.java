@@ -10,8 +10,8 @@ public class SpeedUpdater {
         this.horizontalMovement = horizontalMovement;
         this.verticalMovement = verticalMovement;
     }
-    public void updateSpeed(Obelix.MovementState state, Obelix obelix) {
-        switch (state) {
+    public void updateSpeed(Obelix obelix) {
+        switch (obelix.getState()) {
             case WalkLeft:
                 horizontalMovement.changeSpeed(-2);
                 return;
