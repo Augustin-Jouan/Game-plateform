@@ -23,6 +23,12 @@ public class DefaultLegionary extends Legionary {
     public void update() {
         super.update();
         head.updateLocation();
+        Rectangle attackZone = new Rectangle();
+        attackZone.setWidth(3);
+        attackZone.setHeight(rectangle.getHeight());
+        if (horizontalMovement.getSpeed() > 0){
+            attackZone.setX(location.getX() + rectangle.getWidth());
+        }
     }
 
 }
