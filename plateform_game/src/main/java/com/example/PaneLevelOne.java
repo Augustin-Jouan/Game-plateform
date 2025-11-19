@@ -52,7 +52,7 @@ public class PaneLevelOne extends Pane {
 
 
         //Setting camera
-        Location location_camera = new Location(0, 0);
+        Location location_camera = new Location(0, 500);
         camera = new Camera(location_camera, 100, 1280, 720);
 
         //Level
@@ -63,10 +63,10 @@ public class PaneLevelOne extends Pane {
         FactoryEntity factory = new FactoryEntity(this, camera);
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
-        enemies.add(factory.newDefaultLegionary(150, 150,level.getBlocks(),entities));
+        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities));
         entities.add(enemies.get(enemies.size()-1));
 
-        obelix = factory.newObelix(2399, 100,level.getBlocks(),entities);
+        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities);
         entities.add(obelix);
 
 
