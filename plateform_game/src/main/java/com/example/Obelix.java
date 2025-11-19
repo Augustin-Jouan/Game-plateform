@@ -17,6 +17,7 @@ public class Obelix extends Entity {
     private Component foot;
     private Killer killer;
     private SpeedUpdater speedUpdater;
+    private Checkpoint lastCheckpoint;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle, Killer killer, SpeedUpdater speedUpdater) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
