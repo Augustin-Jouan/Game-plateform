@@ -82,7 +82,7 @@ public class Obelix extends Entity {
     }
 
     private void updateSpeed(){
-        this.speedUpdater.updateSpeed(movementState,verticalMovement,this);
+        this.speedUpdater.updateSpeed(movementState,this);
     }
 
     public void updateSprite() {

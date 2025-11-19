@@ -5,10 +5,12 @@ import com.example.interfaces.VerticalMovement;
 
 public class SpeedUpdater {
     HorizontalMovement horizontalMovement;
-    public SpeedUpdater(HorizontalMovement horizontalMovement){
+    VerticalMovement verticalMovement;
+    public SpeedUpdater(HorizontalMovement horizontalMovement, VerticalMovement verticalMovement) {
         this.horizontalMovement = horizontalMovement;
+        this.verticalMovement = verticalMovement;
     }
-    public void updateSpeed(Obelix.MovementState state, VerticalMovement verticalMovement, Obelix obelix) {
+    public void updateSpeed(Obelix.MovementState state, Obelix obelix) {
         switch (state) {
             case WalkLeft:
                 horizontalMovement.changeSpeed(-2);
