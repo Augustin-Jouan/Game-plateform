@@ -1,6 +1,7 @@
-package com.example;
+package com.example.SpriteManager;
 
-import com.example.Legionary.MovementState;
+import com.example.Entity.Legionary;
+import com.example.Entity.Legionary.MovementState;
 
 public class SpriteManagerLegionary implements com.example.interfaces.SpriteManagerLegionary {
 

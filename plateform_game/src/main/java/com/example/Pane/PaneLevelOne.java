@@ -1,5 +1,17 @@
-package com.example;
+package com.example.Pane;
 
+import com.example.Block.Block;
+import com.example.Camera;
+import com.example.Entity.Enemy;
+import com.example.Entity.Entity;
+import com.example.Entity.FactoryEntity;
+import com.example.Entity.Obelix;
+import com.example.Input.KeyFactory;
+import com.example.Input.KeyHandler;
+import com.example.Input.keyReleaseHandler;
+import com.example.Level;
+import com.example.Location;
+import com.example.Movement.Collision;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;

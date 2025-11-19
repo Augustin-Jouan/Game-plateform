@@ -1,4 +1,7 @@
-package com.example;
+package com.example.Movement;
+
+import com.example.Entity.Entity;
+import com.example.Location;
 
 public class VerticalMovement implements com.example.interfaces.VerticalMovement {
 

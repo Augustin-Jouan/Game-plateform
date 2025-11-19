@@ -1,6 +1,6 @@
 package com.example.interfaces;
 
-import com.example.Legionary;
+import com.example.Entity.Legionary;
 
 public interface SpriteManagerLegionary {
     void changeSprite(Legionary Legionary);

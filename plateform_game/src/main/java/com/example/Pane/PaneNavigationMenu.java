@@ -1,4 +1,4 @@
-package com.example;
+package com.example.Pane;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;

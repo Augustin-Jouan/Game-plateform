@@ -1,5 +1,10 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.*;
+import com.example.Block.Block;
+import com.example.Movement.HorizontalCollidableMovement;
+import com.example.Movement.VerticalMovement;
+import com.example.SpriteManager.SpriteManagerObelix;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 

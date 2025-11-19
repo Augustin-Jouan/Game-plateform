@@ -1,6 +1,7 @@
-package com.example;
+package com.example.SpriteManager;
 
-import com.example.Obelix.MovementState;
+import com.example.Entity.Obelix;
+import com.example.Entity.Obelix.MovementState;
 
 public class SpriteManagerObelix implements com.example.interfaces.SpriteManagerObelix {
 

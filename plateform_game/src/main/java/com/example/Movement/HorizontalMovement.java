@@ -1,4 +1,7 @@
-package com.example;
+package com.example.Movement;
+
+import com.example.Entity.Entity;
+import com.example.Location;
 
 public class HorizontalMovement implements com.example.interfaces.HorizontalMovement {
 

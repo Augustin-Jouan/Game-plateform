@@ -1,5 +1,8 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.Displayable;
+import com.example.Location;
+import com.example.Movement.VerticalMovement;
 import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
