@@ -11,13 +11,15 @@ public abstract class Legionary extends Enemy {
     private com.example.interfaces.SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
     private Component detectionZone;
+    protected Obelix obelix;
 
-    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerLegionary spriteManager, Rectangle rectangle) {
+    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
         this.spriteManager = spriteManager;
         this.movementState = MovementState.WalkRight;
         this.inertia = 2;
         this.detectionZone = new Component(location, rectangle.getWidth()+40, rectangle.getHeight(), -20,0);
+        this.obelix = obelix;
 
     }
 
