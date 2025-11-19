@@ -15,14 +15,18 @@ public class Obelix extends Entity {
     private boolean facingLeft = false;
     private int hp;
     private Component foot;
+    private Killer killer;
+    private SpeedUpdater speedUpdater;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle, Killer killer, SpeedUpdater speedUpdater) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;
         hp = 1;
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
+        this.killer = killer;
+        this.speedUpdater = speedUpdater;
 
     }
 
@@ -78,28 +82,7 @@ public class Obelix extends Entity {
     }
 
     private void updateSpeed(){
-        switch(movementState){
-            case WalkLeft:
-                horizontalMovement.changeSpeed(-2);
-                return;
-            case RunLeft:
-                horizontalMovement.changeSpeed(-5);
-                return;
-            case WalkRight:
-                horizontalMovement.changeSpeed(2);
-                return;
-            case RunRight:
-                horizontalMovement.changeSpeed(5);
-                return;
-            case Jump:
-                if (onGround){
-                    verticalMovement.accelerate(-12.5);
-                    onGround = false;
-                }
-                return;
-            case Steady:
-                horizontalMovement.changeSpeed(0);
-        }
+        this.speedUpdater.updateSpeed(movementState,horizontalMovement,verticalMovement,this);
     }
 
     public void updateSprite() {
@@ -131,17 +114,7 @@ public class Obelix extends Entity {
 
 
     public void killNear (List<Enemy> enemies, PaneLevelOne pane){
-        Rectangle enemyRectangle;
-        List<Enemy> toKill = new ArrayList<>();
-        for(Enemy enemy : enemies){
-            if (enemy instanceof DefaultLegionary){
-                if (((DefaultLegionary)enemy).hitHead(foot)) {
-                    System.out.println("Kill");
-                    toKill.add(enemy);
-                }
-            }
-        }
-        pane.kill(toKill);
+        killer.killNear(enemies,foot);
     }
 
     // vérifier si Obelix vient d'atterrir pour mettre a jour son sprite en conséquence

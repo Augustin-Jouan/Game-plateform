@@ -124,4 +124,12 @@ public abstract class Entity {
     public void destroy(){
         displayable.destroy();
     }
+
+    public boolean isOnGround() {
+        return onGround;
+    }
+
+    public void setOnGround(boolean onGround) {
+        this.onGround = onGround;
+    }
 }

@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.interfaces.VerticalMovement;
 import javafx.scene.shape.Line;
 
 import java.util.List;
@@ -64,5 +65,4 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
     public double getSpeed() {
         return basicMovement.getSpeed();
     }
-
 }
