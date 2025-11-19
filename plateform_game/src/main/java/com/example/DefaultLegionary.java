@@ -6,11 +6,13 @@ import javafx.scene.shape.Rectangle;
 public class DefaultLegionary extends Legionary {
     private Component head;
     private Component leftside;
+    private Component rightside;
 
     public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
         super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle);
         this.head = new Component(location, rectangle.getWidth() * 0.8, rectangle.getHeight()/10, rectangle.getWidth() * 0.1, 0);
         this.leftside = new Component(location,rectangle.getWidth() * 0.1, rectangle.getHeight()*0.9,0, rectangle.getHeight()*0.1);
+        this.rightside = new Component(location,rectangle.getWidth() * 0.1, rectangle.getHeight()*0.9,rectangle.getWidth()*0.9, rectangle.getHeight()*0.1);
     }
 
     public boolean hitHead(Component component) {
