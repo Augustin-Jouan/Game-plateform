@@ -13,13 +13,13 @@ public class FactoryEntity {
         this.camera = camera;
     }
 
-    public Legionary newDefaultLegionary(double x, double y, List<Block> blocks, List<Entity> entities) {
+    public Legionary newDefaultLegionary(double x, double y, List<Block> blocks, List<Entity> entities, Obelix obelix) {
         Location location = new Location(x, y);
         Displayable displayable = new Displayable(location, pane, "/asset/legionary01/wait/Legionary01_wait.png", camera);
         com.example.interfaces.HorizontalMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
-        DefaultLegionary result = new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement, rectangle);
+        DefaultLegionary result = new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement, rectangle,obelix);
         ((HorizontalCollidableMovement) horizontalMovement).setEntity(result);
         verticalMovement.addEntity(result);
         return result;

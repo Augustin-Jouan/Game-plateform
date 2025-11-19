@@ -61,13 +61,17 @@ public class PaneLevelOne extends Pane {
         //Setting entities
 
         FactoryEntity factory = new FactoryEntity(this, camera);
+
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
-        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities));
-        entities.add(enemies.get(enemies.size()-1));
 
         obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
         entities.add(obelix);
+
+        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
+        entities.add(enemies.get(enemies.size()-1));
+
+
 
 
 
