@@ -3,19 +3,23 @@ package com.example;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.Block.Block;
+import com.example.Block.DirtBlock;
+import com.example.Block.DirtBlock2;
+import com.example.Block.GroundBlock;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 public class Level {
 
-    private Pane root;
-    private List<Block> blocks = new ArrayList<>();
+    private final Pane root;
+    private final List<Block> blocks = new ArrayList<>();
     private static final int BLOCK_SIZE = 64;
 
     // Simple level layout
     // 0 = empty, 1 = ground
-    private int[][] map = {
+    private final int[][] map = {
             {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
             {1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
             {2,1,3,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0},

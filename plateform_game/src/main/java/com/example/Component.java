@@ -8,7 +8,7 @@ public class Component {
     private double offsetY;
     private Rectangle rectangle;
 
-    Component(Location location,double width, double height, double offsetX, double offsetY) {
+    public Component(Location location, double width, double height, double offsetX, double offsetY) {
         this.location = location;
         this.rectangle = new Rectangle(location.getX(), location.getY(), width, height);
         this.offsetX = offsetX;
@@ -21,5 +21,9 @@ public class Component {
 
     public boolean collide(Component component) {
         return rectangle.getBoundsInParent().intersects(component.rectangle.getBoundsInParent());
+    }
+
+    public boolean collide(Rectangle rectangle) {
+        return this.rectangle.getBoundsInParent().intersects(rectangle.getBoundsInParent());
     }
 }

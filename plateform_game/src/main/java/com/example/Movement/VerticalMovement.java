@@ -1,9 +1,12 @@
-package com.example;
+package com.example.Movement;
+
+import com.example.Entity.Entity;
+import com.example.Location;
 
 public class VerticalMovement implements com.example.interfaces.VerticalMovement {
 
     private double speed;
-    private Location location;
+    private final Location location;
     private Entity entity;
 
     public VerticalMovement(Location location) {
@@ -12,11 +15,6 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
 
     public void addEntity(Entity entity) {
         this.entity = entity;
-    }
-
-    @Override
-    public void changeSpeed(double speed) {
-        this.speed = speed;
     }
 
     @Override

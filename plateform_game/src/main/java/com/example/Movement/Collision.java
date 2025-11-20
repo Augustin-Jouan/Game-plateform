@@ -1,13 +1,14 @@
-package com.example;
+package com.example.Movement;
+
+import com.example.Block.Block;
+import com.example.Displayable;
+import com.example.Entity.Enemy;
+import com.example.Entity.Entity;
+import com.example.Level;
 
 import java.util.List;
 
 public class Collision {
-
-    // Check collision between two Displayables
-    public static boolean check(Displayable a, Displayable b) {
-        return a.getSprite().getBoundsInParent().intersects(b.getSprite().getBoundsInParent());
-    }
 
     // Handle collisions between entities and blocks, and between entities themselves
     public static void handleAll(Entity entity1, List<Enemy> entities, Level level) {

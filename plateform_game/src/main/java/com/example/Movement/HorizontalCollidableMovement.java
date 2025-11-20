@@ -1,5 +1,7 @@
-package com.example;
+package com.example.Movement;
 
+import com.example.Block.Block;
+import com.example.Entity.Entity;
 import javafx.scene.shape.Line;
 
 import java.util.List;
@@ -10,13 +12,13 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
     List<Entity> entities;
     List<Block> blocks;
 
-    HorizontalCollidableMovement(List<Entity> entities,List<Block> blocks){
+    public HorizontalCollidableMovement(List<Entity> entities, List<Block> blocks){
         this.entities = entities;
         this.blocks = blocks;
     }
 
     public void setEntity(Entity entity){
-        this.basicMovement = new com.example.HorizontalMovement(entity);
+        this.basicMovement = new HorizontalMovement(entity);
         basicMovement.setEntity(entity);
         this.entity = entity;
     }

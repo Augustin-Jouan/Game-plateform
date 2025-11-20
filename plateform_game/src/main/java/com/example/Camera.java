@@ -1,5 +1,7 @@
 package com.example;
 
+import com.example.Entity.Entity;
+
 public class Camera {
     private final double screenHeight;
     private Location location;

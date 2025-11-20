@@ -1,5 +1,7 @@
-package com.example;
+package com.example.Input;
 
+import com.example.Entity.Entity;
+import com.example.Pane.PaneLevelOne;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 
@@ -7,7 +9,7 @@ public class KeyFactory {
     public KeyFactory(){
     }
 
-    public KeyHandler createBasic(Entity entity,Scene scene,PaneLevelOne pane){
+    public KeyHandler createBasic(Entity entity, Scene scene, PaneLevelOne pane){
         KeyHandler keyHandler = new KeyHandler();
         scene.setOnKeyPressed(event ->{
             keyHandler.keyPressed(event);
@@ -22,7 +24,7 @@ public class KeyFactory {
         return keyHandler;
     }
 
-    public keyReleaseHandler createRelease(Entity entity,Scene scene){
+    public keyReleaseHandler createRelease(Entity entity, Scene scene){
         keyReleaseHandler keyReleaseHandler = new keyReleaseHandler();
 
         scene.setOnKeyReleased(event -> {

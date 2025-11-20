@@ -1,5 +1,17 @@
-package com.example;
+package com.example.Pane;
 
+import com.example.Block.Block;
+import com.example.Camera;
+import com.example.Entity.Enemy;
+import com.example.Entity.Entity;
+import com.example.Entity.FactoryEntity;
+import com.example.Entity.Obelix;
+import com.example.Input.KeyFactory;
+import com.example.Input.KeyHandler;
+import com.example.Input.keyReleaseHandler;
+import com.example.Level;
+import com.example.Location;
+import com.example.Movement.Collision;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
@@ -45,42 +57,33 @@ public class PaneLevelOne extends Pane {
         this.scene = scene;
 
         // ajout de background
-        Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
-        this.backgroundView = new ImageView(backgroundImage);
-        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
-        this.getChildren().add(backgroundView);
-
-
+        addBackground();
         //Setting camera
-        Location location_camera = new Location(0, 500);
-        camera = new Camera(location_camera, 100, 1280, 720);
+        camera = new Camera(new Location(0, 500), 100, 1280, 720);
 
         //Level
         level = new Level(this, camera);
 
+        Location checkpoint = new Location(0, 100);
         //Setting entities
 
         FactoryEntity factory = new FactoryEntity(this, camera);
+
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
-        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities));
-        entities.add(enemies.get(enemies.size()-1));
 
-        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities);
+        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
         entities.add(obelix);
+        obelix.setCheckpoint(checkpoint);
 
-
+        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
+        entities.add(enemies.get(enemies.size()-1));
 
         //Focus camera on Obelix
         camera.setFocus(obelix);
 
         //Setting Obelix HP label
-        obelixHpLabel = new Label("HP: " + obelix.getHp());
-        obelixHpLabel.setFont(new Font("Arial", 30));
-        obelixHpLabel.setTextFill(Color.BLACK);
-        obelixHpLabel.setTranslateY(40);
-        obelixHpLabel.setTranslateX(1150);
-        this.getChildren().add(obelixHpLabel);
+        setObelixHPLabel();
 
         //Key handlers
         KeyFactory keyFactory = new KeyFactory();
@@ -93,6 +96,22 @@ public class PaneLevelOne extends Pane {
         gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
+    }
+
+    private void setObelixHPLabel() {
+        obelixHpLabel = new Label("HP: " + obelix.getHp());
+        obelixHpLabel.setFont(new Font("Arial", 30));
+        obelixHpLabel.setTextFill(Color.BLACK);
+        obelixHpLabel.setTranslateY(40);
+        obelixHpLabel.setTranslateX(1150);
+        this.getChildren().add(obelixHpLabel);
+    }
+
+    private void addBackground() {
+        Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
+        this.backgroundView = new ImageView(backgroundImage);
+        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
+        this.getChildren().add(backgroundView);
     }
 
     public void update(Level level) {
@@ -169,4 +188,5 @@ public class PaneLevelOne extends Pane {
             this.enemies.remove(enemy);
         }
     }
+    
 }

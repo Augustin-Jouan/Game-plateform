@@ -1,8 +1,11 @@
-package com.example;
+package com.example.Block;
 
+import com.example.Camera;
+import com.example.Displayable;
+import com.example.Entity.Entity;
+import com.example.Location;
 import javafx.scene.layout.Pane;
 
-import java.awt.*;
 import javafx.scene.shape.Rectangle;
 
 public abstract class Block {
@@ -24,10 +27,6 @@ public abstract class Block {
 
     public boolean isCollidable() {
         return collidable;
-    }
-
-    public Displayable getDisplayable() {
-        return displayable;
     }
 
     public abstract void onCollision(Entity entity);

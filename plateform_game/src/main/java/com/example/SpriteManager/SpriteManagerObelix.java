@@ -1,17 +1,16 @@
-package com.example;
+package com.example.SpriteManager;
 
-import com.example.Obelix.MovementState;
+import com.example.Entity.Obelix;
+import com.example.Entity.Obelix.MovementState;
 
-public class SpriteManagerObelix implements com.example.interfaces.SpriteManagerObelix {
+public class SpriteManagerObelix{
 
     private int frameIndex = 0;
     private long lastFrameTime = 0;
     
 
-    public SpriteManagerObelix(){
-    }
+    public SpriteManagerObelix(){}
 
-    @Override
     public void changeSprite(Obelix obelix) {
         Long now = System.nanoTime();
         if (now - lastFrameTime < 100_000_000) {

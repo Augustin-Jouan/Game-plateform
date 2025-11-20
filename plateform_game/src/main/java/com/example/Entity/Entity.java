@@ -1,12 +1,14 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.*;
+import com.example.Block.Block;
+import com.example.Block.GroundBlock;
+import com.example.Movement.VerticalMovement;
 import com.example.interfaces.HorizontalMovement;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-
-import java.util.List;
 
 public abstract class Entity {
 
@@ -18,7 +20,7 @@ public abstract class Entity {
     private Displayable displayable;
     protected HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
-    protected boolean onGround = false;
+    public boolean onGround = false;
     protected Rectangle rectangle;
 
     // --- Constructeur ---
@@ -48,20 +50,8 @@ public abstract class Entity {
         displayable.display();
     }
 
-    public void accelerateX(double acceleration) {
-        horizontalMovement.accelerate(acceleration);
-    }
-
     public ImageView getSprite() {
         return displayable.getSprite();
-    }
-
-    public double getSpeed() {
-        return horizontalMovement.getSpeed();
-    }
-
-    public void resetSpeed() {
-        horizontalMovement.changeSpeed(0);
     }
 
     public void onCollision(Block block) {
@@ -91,37 +81,15 @@ public abstract class Entity {
         return rectangle;
     }
 
-    public void onCollision(Entity other) {
-        // Get horizontal bounds of both entities
-        double thisLeft = rectangle.getX();
-        double thisRight = rectangle.getX() + rectangle.getWidth();
-        double otherLeft = other.getRectangle().getX();
-        double otherRight = other.getRectangle().getX() + other.getRectangle().getWidth();
-
-        // Check if overlapping horizontally
-        if (thisRight > otherLeft && thisLeft < otherRight) {
-            double dx = location.getX() - other.getLocation().getX();
-
-            // Compute minimum displacement to separate entities
-            double overlap;
-            if (dx > 0) {
-                overlap = otherRight - thisLeft;
-                changeX(location.getX() + overlap); // push this entity to the right
-            } else {
-                overlap = thisRight - otherLeft;
-                changeX(location.getX() - overlap); // push this entity to the left
-            }
-
-            // Stop horizontal movement in the collision direction
-            horizontalMovement.changeSpeed(0);
-        }
-    }
-
-    public Displayable getDisplayable() {
-        return displayable;
-    }
-
     public void destroy(){
         displayable.destroy();
+    }
+
+    public boolean isOnGround() {
+        return onGround;
+    }
+
+    public void setOnGround(boolean onGround) {
+        this.onGround = onGround;
     }
 }

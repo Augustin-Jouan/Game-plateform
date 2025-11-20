@@ -4,34 +4,30 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 
-public class Displayable implements com.example.interfaces.Displayable{
+public class Displayable{
 
-    private Image spriteSheet;
-    private ImageView sprite;
-    private Location location;
-    private Pane root;
-    private Camera camera;
+    private final ImageView sprite;
+    private final Location location;
+    private final Pane root;
+    private final Camera camera;
 
     public Displayable(Location location,Pane root,String path,Camera camera) {
-        spriteSheet = new Image(getClass().getResourceAsStream(path));
+        Image spriteSheet = new Image(getClass().getResourceAsStream(path));
         sprite = new ImageView(spriteSheet);
         this.location = location;
         this.root = root;
         root.getChildren().add(sprite);
         this.camera = camera;
     }
-    @Override
     public void display() {
         sprite.setX(camera.getScreenX(location.getX()));
         sprite.setY(camera.getScreenY(location.getY()));
     }
 
-    @Override
     public double getHeight() {
         return sprite.getImage().getHeight();
     }
 
-    @Override
     public double getWidth() {
         return sprite.getImage().getWidth();
     }

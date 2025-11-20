@@ -1,8 +1,9 @@
-package com.example;
+package com.example.SpriteManager;
 
-import com.example.Legionary.MovementState;
+import com.example.Entity.Legionary;
+import com.example.Entity.Legionary.MovementState;
 
-public class SpriteManagerLegionary implements com.example.interfaces.SpriteManagerLegionary {
+public class SpriteManagerLegionary {
 
     private int frameIndex = 0;
     private long lastFrameTime = 0;
@@ -11,7 +12,6 @@ public class SpriteManagerLegionary implements com.example.interfaces.SpriteMana
     }
 
 
-    @Override
     public void changeSprite(Legionary legionary) {
         Long now = System.nanoTime();
         if (now - lastFrameTime < 100_000_000) {

@@ -1,5 +1,9 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.*;
+import com.example.Movement.VerticalMovement;
+import com.example.Pane.PaneLevelOne;
+import com.example.SpriteManager.SpriteManagerObelix;
 import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
@@ -8,22 +12,27 @@ import java.util.List;
 
 public class Obelix extends Entity {
 
-    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
+    public enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
     int inertia;
     private MovementState movementState;
-    private com.example.interfaces.SpriteManagerObelix spriteManager;
+    private SpriteManagerObelix spriteManager;
     private boolean facingLeft = false;
     private int hp;
-    private Component foot;
+    private final Component foot;
+    private Location lastCheckpoint;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, com.example.interfaces.SpriteManagerObelix spriteManager, Rectangle rectangle) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;
-        hp = 1;
+        hp = 10;
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
 
+    }
+
+    public void setCheckpoint(Location checkpoint){
+        this.lastCheckpoint = checkpoint;
     }
 
     public int getHp() {
@@ -78,27 +87,27 @@ public class Obelix extends Entity {
     }
 
     private void updateSpeed(){
-        switch(movementState){
+        switch (movementState) {
             case WalkLeft:
-                horizontalMovement.changeSpeed(-2);
+                this.horizontalMovement.changeSpeed(-2);
                 return;
             case RunLeft:
-                horizontalMovement.changeSpeed(-5);
+                this.horizontalMovement.changeSpeed(-5);
                 return;
             case WalkRight:
-                horizontalMovement.changeSpeed(2);
+                this.horizontalMovement.changeSpeed(2);
                 return;
             case RunRight:
-                horizontalMovement.changeSpeed(5);
+                this.horizontalMovement.changeSpeed(5);
                 return;
             case Jump:
-                if (onGround){
-                    verticalMovement.accelerate(-12.5);
-                    onGround = false;
+                if (isOnGround()) {
+                    this.verticalMovement.accelerate(-12.5);
+                    setOnGround(false);
                 }
                 return;
             case Steady:
-                horizontalMovement.changeSpeed(0);
+                this.horizontalMovement.changeSpeed(0);
         }
     }
 
@@ -112,6 +121,8 @@ public class Obelix extends Entity {
         foot.updateLocation();
         if (location.getY() > 2400) {
             hp--;
+            changeX(lastCheckpoint.getX());
+            changeY(lastCheckpoint.getY());
         }
         if (hp < 1) {
             pane.handleObelixDeath();
@@ -131,12 +142,10 @@ public class Obelix extends Entity {
 
 
     public void killNear (List<Enemy> enemies, PaneLevelOne pane){
-        Rectangle enemyRectangle;
         List<Enemy> toKill = new ArrayList<>();
         for(Enemy enemy : enemies){
             if (enemy instanceof DefaultLegionary){
                 if (((DefaultLegionary)enemy).hitHead(foot)) {
-                    System.out.println("Kill");
                     toKill.add(enemy);
                 }
             }
@@ -167,5 +176,13 @@ public class Obelix extends Entity {
 
             updateSpeed();
         }
+    }
+
+    public MovementState getState(){
+        return movementState;
+    }
+
+    public void takeDamage(double damage) {
+        this.hp -= damage;
     }
 }
