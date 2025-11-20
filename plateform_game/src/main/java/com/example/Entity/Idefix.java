@@ -18,4 +18,8 @@ public class Idefix {
         this.displayable.newSize(20 * 1.25,31 * 1.25);
         this.rectangle = new Rectangle(location.getX(),location.getY(),displayable.getWidth(),displayable.getHeight());
     }
+
+    public Rectangle getRectangle(){
+        return rectangle;
+    }
 }

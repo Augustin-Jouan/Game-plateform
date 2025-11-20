@@ -1,6 +1,5 @@
 package com.example.Pane;
 
-import com.example.PaneVictoryScreen;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;

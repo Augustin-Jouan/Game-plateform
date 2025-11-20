@@ -129,10 +129,6 @@ public class Obelix extends Entity {
         if (hp < 1) {
             pane.handleObelixDeath();
         }
-        if (getX() > 24000) {
-            pane.handleObelixVictory();
-        }
-        System.out.println("X: "+getX()+" Y: "+getY());
     }
 
     public void killNear (List<Enemy> enemies, PaneLevelOne pane){

@@ -24,18 +24,12 @@ public class HealPotion {
         this.verticalMovement = new com.example.Movement.VerticalMovement(location);
 
     }
-    public boolean check(Obelix obelix, PaneLevelOne pane) {
+    public void evaluate(Obelix obelix, PaneLevelOne pane) {
         if (rectangle.intersects(obelix.getRectangle().getBoundsInParent())){
             System.out.println("HealPotion check");
             obelix.heal(1);
             displayable.destroy();
-            return true;
+            pane.removeItem(this);
         }
-        else{
-            return false;
-        }
-    }
-    public void update(){
-        displayable.display();
     }
 }

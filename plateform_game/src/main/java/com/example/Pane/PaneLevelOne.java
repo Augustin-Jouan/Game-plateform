@@ -1,6 +1,5 @@
 package com.example.Pane;
 
-import com.example.Block.Block;
 import com.example.Camera;
 import com.example.Displayable;
 import com.example.Entity.*;
@@ -43,6 +42,7 @@ public class PaneLevelOne extends Pane {
     private List<HealPotion> healPotions;
     private Idefix idefix;
     private List<Displayable> displayables;
+    private List<HealPotion> toRemove;
 
 
     //Constructors
@@ -173,15 +173,16 @@ public class PaneLevelOne extends Pane {
         obelix.checkLandingStateChange();
 
 
-        List<HealPotion> toRemove = new ArrayList<>();
+        toRemove = new ArrayList<>();
         for(HealPotion healPotion:healPotions){
-            healPotion.update();
-            if (healPotion.check(obelix,this)){
-                toRemove.add(healPotion);
-            }
+            healPotion.evaluate(obelix,this);
         }
         healPotions.removeAll(toRemove);
         obelix.updateSprite();
+
+        if (obelix.getRectangle().intersects(idefix.getRectangle().getBoundsInParent())){
+            handleObelixVictory();
+        }
 
         for (Displayable displayable:displayables) {
             displayable.display();
@@ -218,7 +219,7 @@ public void kill(List<Enemy> enemies2) {
     }
 
     public void removeItem(HealPotion potion){
-        healPotions.remove(potion);
+        toRemove.add(potion);
     }
     
 }

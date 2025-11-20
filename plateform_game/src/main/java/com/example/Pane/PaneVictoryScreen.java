@@ -1,6 +1,5 @@
-package com.example;
+package com.example.Pane;
 
-import com.example.Pane.PaneManager;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
@@ -23,7 +22,7 @@ public class PaneVictoryScreen extends Pane {
     public void startVictoryScreen(Stage stage, Scene scene) throws IOException {
 
         // Texts
-        Text mainText = new Text("You have win.");
+        Text mainText = new Text("You have won.");
         Button restartButton = new Button("Start again?");
         Button quitButton = new Button("Quit?");
 
