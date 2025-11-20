@@ -15,7 +15,6 @@ public class Level {
 
     private final Pane root;
     private final List<Block> blocks = new ArrayList<>();
-    private static final int BLOCK_SIZE = 64;
 
     // Simple level layout
     // 0 = empty, 1 = ground

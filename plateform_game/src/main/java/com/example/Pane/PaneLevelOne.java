@@ -31,6 +31,7 @@ public class PaneLevelOne extends Pane {
     private Camera camera;
     private Obelix obelix;
     private Label obelixHpLabel;
+    private Label scoreLabel;
     private Level level;
     private PaneManager manager;
     private List<Enemy> enemies;
@@ -43,6 +44,7 @@ public class PaneLevelOne extends Pane {
     private Idefix idefix;
     private List<Displayable> displayables;
     private List<HealPotion> toRemove;
+    private int score;
 
 
     //Constructors
@@ -91,6 +93,8 @@ public class PaneLevelOne extends Pane {
         //Setting Obelix HP label
         setObelixHPLabel();
 
+        setScoreLabel();
+
         //Key handlers
         KeyFactory keyFactory = new KeyFactory();
         KeyHandler keyHandler = keyFactory.createBasic(obelix, scene, this);
@@ -114,6 +118,16 @@ public class PaneLevelOne extends Pane {
         obelixHpLabel.setTranslateY(40);
         obelixHpLabel.setTranslateX(1150);
         this.getChildren().add(obelixHpLabel);
+    }
+
+    private void setScoreLabel() {
+        score = 0;
+        scoreLabel = new Label("SCORE: 0");
+        scoreLabel.setFont(new Font("Arial", 30));
+        scoreLabel.setTextFill(Color.BLACK);
+        scoreLabel.setTranslateY(40);
+        scoreLabel.setTranslateX(100);
+        this.getChildren().add(scoreLabel);
     }
 
     private void addBackground() {
@@ -147,6 +161,7 @@ public class PaneLevelOne extends Pane {
         camera.update();
         // obelix.updateSprite(); //Update sprite
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
+        scoreLabel.setText("SCORE: " + score);
 
         // supp des légions morts après la fin de l'anim
         enemies.removeIf(enemy -> {
@@ -211,8 +226,7 @@ public class PaneLevelOne extends Pane {
 
 public void kill(List<Enemy> enemies2) {
         for (Enemy enemy: enemies2) {
-            if (enemy instanceof Legionary) continue; 
-            
+            score += 10;
             enemy.destroy();
             this.enemies.remove(enemy);
         }

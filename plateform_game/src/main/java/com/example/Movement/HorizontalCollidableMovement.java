@@ -45,10 +45,10 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
             if (trajectory.intersects(e.getRectangle().getBoundsInParent()) && !(e.equals(entity))){
                 collide = true;
                 if (e.getLocation().getX() >= entity.getLocation().getX()){
-                    entity.getLocation().setX(e.getLocation().getX() - entity.getRectangle().getWidth());
+                    entity.setX(e.getLocation().getX() - entity.getRectangle().getWidth());
                 }
                 else{
-                    entity.getLocation().setX(e.getLocation().getX() + e.getRectangle().getWidth());
+                    entity.setX(e.getLocation().getX() + e.getRectangle().getWidth());
                 }
             }
         }
