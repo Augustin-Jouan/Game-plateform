@@ -13,6 +13,7 @@ import com.example.Input.keyReleaseHandler;
 import com.example.Level;
 import com.example.Location;
 import com.example.Movement.Collision;
+import com.example.items.HealPotion;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
@@ -42,6 +43,7 @@ public class PaneLevelOne extends Pane {
     private Stage stage;
     private Scene scene;
     private ImageView backgroundView;
+    private List<HealPotion> healPotions;
 
 
     //Constructors
@@ -76,9 +78,13 @@ public class PaneLevelOne extends Pane {
         obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
         entities.add(obelix);
         obelix.setCheckpoint(checkpoint);
+        double legionaryPositionX;
+        for (double i = 0.0; i < 5; i++){
+            legionaryPositionX = i * 600 + 300;
+            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix));
+            entities.add(enemies.get(enemies.size()-1));
+        }
 
-        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
-        entities.add(enemies.get(enemies.size()-1));
 
         //Focus camera on Obelix
         camera.setFocus(obelix);
@@ -97,6 +103,9 @@ public class PaneLevelOne extends Pane {
         gameLoop = new Timeline(keyFrame);
         gameLoop.setCycleCount(Timeline.INDEFINITE);
         gameLoop.play();
+
+        healPotions = new ArrayList<>();
+        healPotions.add(new HealPotion(new Location(2000,1820),this,camera));
     }
 
     private void setObelixHPLabel() {
@@ -116,9 +125,6 @@ public class PaneLevelOne extends Pane {
     }
 
     public void update(Level level) {
-
-        //Camera
-        camera.update();
         
         // avoir un background qui défile moins vite que obélix pour donner de la profondeur
         double screenWidth = 1280.0;
@@ -137,6 +143,9 @@ public class PaneLevelOne extends Pane {
         //Obelix
         obelix.onGround = false;
         obelix.update(this); //Update position
+
+        //Camera
+        camera.update();
         // obelix.updateSprite(); //Update sprite
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
 
@@ -164,6 +173,15 @@ public class PaneLevelOne extends Pane {
         // MAJ état atterrissage obelix
         obelix.checkLandingStateChange();
 
+
+        List<HealPotion> toRemove = new ArrayList<>();
+        for(HealPotion healPotion:healPotions){
+            healPotion.update();
+            if (healPotion.check(obelix,this)){
+                toRemove.add(healPotion);
+            }
+        }
+        healPotions.removeAll(toRemove);
         obelix.updateSprite();
 
         //Display a block
@@ -199,6 +217,10 @@ public void kill(List<Enemy> enemies2) {
             enemy.destroy();
             this.enemies.remove(enemy);
         }
+    }
+
+    public void removeItem(HealPotion potion){
+        healPotions.remove(potion);
     }
     
 }

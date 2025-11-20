@@ -30,7 +30,7 @@ public class HorizontalMovement implements com.example.interfaces.HorizontalMove
 
     @Override
     public void update() {
-        entity.changeX(speed + location.getX());
+        entity.setX(speed + location.getX());
 
     }
 

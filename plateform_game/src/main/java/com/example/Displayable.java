@@ -14,6 +14,7 @@ public class Displayable{
     public Displayable(Location location,Pane root,String path,Camera camera) {
         Image spriteSheet = new Image(getClass().getResourceAsStream(path));
         sprite = new ImageView(spriteSheet);
+
         this.location = location;
         this.root = root;
         root.getChildren().add(sprite);
@@ -22,6 +23,11 @@ public class Displayable{
     public void display() {
         sprite.setX(camera.getScreenX(location.getX()));
         sprite.setY(camera.getScreenY(location.getY()));
+    }
+
+    public void newSize(double width, double height) {
+        sprite.setFitWidth(width);
+        sprite.setFitHeight(height);
     }
 
     public double getHeight() {

@@ -9,9 +9,10 @@ import javafx.scene.shape.Rectangle;
 public class DefaultLegionary extends Legionary {
     private Component head;
 
-    public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle, Obelix obelix) {
-        super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle,obelix);
+    public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle, Obelix obelix,double leftLimit,double rightLimit) {
+        super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle,obelix,leftLimit,rightLimit);
         this.head = new Component(location, rectangle.getWidth() * 0.9, rectangle.getHeight()/10, rectangle.getWidth() * 0.05, 0);
+        components.add(head);
     }
 
     public boolean hitHead(Component component) {
@@ -28,16 +29,15 @@ public class DefaultLegionary extends Legionary {
     @Override
     public void update() {
         super.update();
-        head.updateLocation();
         Rectangle attackZone = new Rectangle();
         attackZone.setWidth(3);
         attackZone.setHeight(rectangle.getHeight() * 0.9);
-        attackZone.setY(location.getY() - rectangle.getHeight() * 0.1);
+        attackZone.setY(getY() - rectangle.getHeight() * 0.1);
         if (horizontalMovement.getSpeed() > 0){
-            attackZone.setX(location.getX() + rectangle.getWidth());
+            attackZone.setX(getX() + rectangle.getWidth());
         }
         else{
-            attackZone.setX(location.getX() - 3);
+            attackZone.setX(getX() - 3);
         }
         if (attackZone.intersects(obelix.getRectangle().getBoundsInParent())){
             System.out.println("Attention Obélix !");

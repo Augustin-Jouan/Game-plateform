@@ -20,6 +20,7 @@ public class Obelix extends Entity {
     private int hp;
     private final Component foot;
     private Location lastCheckpoint;
+    private long lastAttackTime;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
@@ -28,6 +29,8 @@ public class Obelix extends Entity {
         hp = 10;
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
+        lastAttackTime = System.currentTimeMillis();
+        this.components.add(foot);
 
     }
 
@@ -102,7 +105,7 @@ public class Obelix extends Entity {
                 return;
             case Jump:
                 if (isOnGround()) {
-                    this.verticalMovement.accelerate(-12.5);
+                    this.verticalMovement.accelerate(-15);
                     setOnGround(false);
                 }
                 return;
@@ -118,28 +121,18 @@ public class Obelix extends Entity {
 
     public void update(PaneLevelOne pane) {
         super.update();
-        foot.updateLocation();
-        if (location.getY() > 2400) {
+        if (getY() > 2400) {
             hp--;
-            changeX(lastCheckpoint.getX());
-            changeY(lastCheckpoint.getY());
+            setX(lastCheckpoint.getX());
+            setY(lastCheckpoint.getY());
         }
         if (hp < 1) {
             pane.handleObelixDeath();
         }
-        if (location.getX() > 2400) {
+        if (getX() > 24000) {
             pane.handleObelixVictory();
         }
     }
-
-    public void checkingVictory(PaneLevelOne pane) {
-        super.update();
-        foot.updateLocation();
-        if (location.getX() > 2400) {
-            pane.handleObelixVictory();
-        }
-    }
-
 
     public void killNear (List<Enemy> enemies, PaneLevelOne pane){
         List<Enemy> toKill = new ArrayList<>();
@@ -178,11 +171,13 @@ public class Obelix extends Entity {
         }
     }
 
-    public MovementState getState(){
-        return movementState;
+    public void takeDamage(int damage) {
+        if (System.currentTimeMillis() - lastAttackTime > 500) {
+            this.hp -= damage;
+            lastAttackTime = System.currentTimeMillis();
+        }
     }
-
-    public void takeDamage(double damage) {
-        this.hp -= damage;
+    public void heal(int amount) {
+        this.hp += amount;
     }
 }

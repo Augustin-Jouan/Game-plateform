@@ -23,7 +23,7 @@ public class VerticalMovement implements com.example.interfaces.VerticalMovement
     }
 
     @Override
-    public void update() {entity.changeY(speed + location.getY());
+    public void update() {entity.setY(speed + location.getY());
     }
 
     public double getSpeed() {

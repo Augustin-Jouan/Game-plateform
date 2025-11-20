@@ -10,18 +10,22 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Entity {
 
     // --- Attributs ---
     protected Point2D position;
     protected Image spriteSheet;
     protected ImageView sprite;
-    protected Location location;
-    private Displayable displayable;
+    private Location location;
+    protected Displayable displayable;
     protected HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
     public boolean onGround = false;
     protected Rectangle rectangle;
+    protected List<Component> components;
 
     // --- Constructeur ---
     public Entity(Location location, Displayable displayable, com.example.interfaces.HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle) {
@@ -30,6 +34,7 @@ public abstract class Entity {
         this.horizontalMovement = horizontalMovement;
         this.verticalMovement = verticalMovement;
         this.rectangle = rectangle;
+        components = new ArrayList<>();
 
     }
 
@@ -48,6 +53,9 @@ public abstract class Entity {
         }
         verticalMovement.update();
         displayable.display();
+        for (Component component : components) {
+            component.updateLocation();
+        }
     }
 
     public ImageView getSprite() {
@@ -60,19 +68,19 @@ public abstract class Entity {
             double blockTop = block.getLocation().getY();
 
             if (verticalMovement.getSpeed() >= 0 && entityBottom >= blockTop) {
-                changeY(blockTop - this.rectangle.getHeight());
+                setY(blockTop - this.rectangle.getHeight());
                 verticalMovement.setSpeed(0);
                 onGround = true;
             }
         }
     }
 
-    public void changeX(double x){
+    public void setX(double x){
         location.setX(x);
         rectangle.setX(x);
     }
 
-    public void changeY(double y){
+    public void setY(double y){
         location.setY(y);
         rectangle.setY(y);
     }
@@ -91,5 +99,13 @@ public abstract class Entity {
 
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
+    }
+
+    public double getX() {
+        return location.getX();
+    }
+
+    public double getY() {
+        return location.getY();
     }
 }
