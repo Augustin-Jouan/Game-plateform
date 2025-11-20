@@ -1,0 +1,22 @@
+package com.example.Entity;
+
+import com.example.Camera;
+import com.example.Displayable;
+import com.example.Location;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
+
+public class Idefix {
+    Location location;
+    Displayable displayable;
+    Rectangle rectangle;
+    public Idefix(Location location, Pane pane, Camera camera) {
+        this.location = location;
+        this.displayable = new Displayable(location,pane,"/asset/idefix/idefix.png",camera);
+        this.displayable.newSize(20 * 1.25,31 * 1.25);
+        this.rectangle = new Rectangle(location.getX(),location.getY(),displayable.getWidth(),displayable.getHeight());
+    }
+    public void update(){
+        displayable.display();
+    }
+}

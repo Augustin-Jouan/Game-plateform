@@ -2,11 +2,7 @@ package com.example.Pane;
 
 import com.example.Block.Block;
 import com.example.Camera;
-import com.example.Entity.Enemy;
-import com.example.Entity.Entity;
-import com.example.Entity.FactoryEntity;
-import com.example.Entity.Legionary;
-import com.example.Entity.Obelix;
+import com.example.Entity.*;
 import com.example.Input.KeyFactory;
 import com.example.Input.KeyHandler;
 import com.example.Input.keyReleaseHandler;
@@ -44,6 +40,7 @@ public class PaneLevelOne extends Pane {
     private Scene scene;
     private ImageView backgroundView;
     private List<HealPotion> healPotions;
+    private Idefix idefix;
 
 
     //Constructors
@@ -85,7 +82,7 @@ public class PaneLevelOne extends Pane {
             entities.add(enemies.get(enemies.size()-1));
         }
 
-
+        idefix = new Idefix(new Location(4100,2000 - 31 * 1.25),this,camera);
         //Focus camera on Obelix
         camera.setFocus(obelix);
 
@@ -188,6 +185,8 @@ public class PaneLevelOne extends Pane {
         for(Block block : level.getBlocks()){
             block.display();
         }
+
+        idefix.update();
     }
 
     public void handleObelixDeath() {
