@@ -113,12 +113,7 @@ public abstract class Legionary extends Enemy {
             updateSprite(); // pour l'animation de mort
             return;
         }
-        if (!detectObelix()) {
-            patrol();
-        }
-        else{
-            movementState = MovementState.Steady;
-        }
+        patrol();
         updateSpeed();
         super.update();
         updateSprite();

@@ -132,6 +132,7 @@ public class Obelix extends Entity {
         if (getX() > 24000) {
             pane.handleObelixVictory();
         }
+        System.out.println("X: "+getX()+" Y: "+getY());
     }
 
     public void killNear (List<Enemy> enemies, PaneLevelOne pane){
