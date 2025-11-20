@@ -17,7 +17,7 @@ public abstract class Entity {
     protected Image spriteSheet;
     protected ImageView sprite;
     protected Location location;
-    private Displayable displayable;
+    protected Displayable displayable;
     protected HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
     public boolean onGround = false;

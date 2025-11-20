@@ -177,4 +177,7 @@ public class Obelix extends Entity {
             lastAttackTime = System.currentTimeMillis();
         }
     }
+    public void heal(int amount) {
+        this.hp += amount;
+    }
 }
