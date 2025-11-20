@@ -19,10 +19,11 @@ public class PaneVictoryScreen extends Pane {
     }
 
     // Methods
-    public void startVictoryScreen(Stage stage, Scene scene) throws IOException {
+    public void startVictoryScreen(Stage stage, Scene scene,int score) throws IOException {
 
         // Texts
         Text mainText = new Text("You have won.");
+        Text scoreText = new Text("Score : " + score);
         Button restartButton = new Button("Start again?");
         Button quitButton = new Button("Quit?");
 
@@ -55,10 +56,16 @@ public class PaneVictoryScreen extends Pane {
         quitButton.setLayoutX(1280 / 2 - quitButton.getLayoutBounds().getWidth() / 2);
         quitButton.setLayoutY(720 / 2 + 50);
 
+        scoreText.setFont(new Font(50));
+        scoreText.setX(1280 / 2 - scoreText.getLayoutBounds().getWidth() / 2);
+        scoreText.setY(720 / 2 + mainText.getLayoutBounds().getHeight() + quitButton.getLayoutBounds().getHeight() + 100);
+
+
         // Add to pane (this)
         this.getChildren().add(mainText);
         this.getChildren().add(restartButton);
         this.getChildren().add(quitButton);
+        this.getChildren().add(scoreText);
 
     }
 }

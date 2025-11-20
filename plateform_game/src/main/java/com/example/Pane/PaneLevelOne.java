@@ -217,7 +217,7 @@ public class PaneLevelOne extends Pane {
     public void handleObelixVictory() {
         if (gameLoop != null) gameLoop.stop();
         try {
-            manager.showVictoryScreen(stage, scene);
+            manager.showVictoryScreen(stage, scene,score);
         } catch (IOException e) {
             e.printStackTrace();
         }

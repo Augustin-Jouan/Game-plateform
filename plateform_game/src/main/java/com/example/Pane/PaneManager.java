@@ -38,9 +38,9 @@ public class PaneManager {
         paneDeathScreen.startDeathScreen(stage, scene);
     }
 
-    public void showVictoryScreen(Stage stage, Scene scene) throws IOException {
+    public void showVictoryScreen(Stage stage, Scene scene,int score) throws IOException {
         scene.setRoot(paneVictoryScreen);
-        paneVictoryScreen.startVictoryScreen(stage, scene);
+        paneVictoryScreen.startVictoryScreen(stage, scene,score);
     }
 
     //Getters
