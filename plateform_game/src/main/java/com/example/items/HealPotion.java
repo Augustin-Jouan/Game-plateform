@@ -5,6 +5,7 @@ import com.example.Displayable;
 import com.example.Entity.Obelix;
 import com.example.Location;
 import com.example.Pane.PaneLevelOne;
+import com.example.interfaces.VerticalMovement;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
@@ -12,10 +13,13 @@ public class HealPotion {
     Location location;
     Rectangle rectangle;
     Displayable displayable;
+    VerticalMovement verticalMovement;
     public HealPotion(Location location, Pane pane, Camera camera) {
         this.location = location;
         this.displayable = new Displayable(location,pane, "/potion.png",camera);
+        this.displayable.newSize(50,50);
         this.rectangle = new Rectangle(location.getX(),location.getY(),displayable.getWidth(),displayable.getHeight());
+        this.verticalMovement = new com.example.Movement.VerticalMovement(location);
 
     }
     public boolean check(Obelix obelix, PaneLevelOne pane) {
