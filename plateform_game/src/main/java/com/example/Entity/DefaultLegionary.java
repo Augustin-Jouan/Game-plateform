@@ -15,6 +15,10 @@ public class DefaultLegionary extends Legionary {
     }
 
     public boolean hitHead(Component component) {
+        this.movementState = MovementState.Death;
+        if (deathTimer <= 3 ) {
+            updateSprite(); // pour lancer l'animation de mort
+        }
         return head.collide(component);
     }
 

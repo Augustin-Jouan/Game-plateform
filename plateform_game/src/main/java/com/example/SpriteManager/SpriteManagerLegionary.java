@@ -33,6 +33,13 @@ public class SpriteManagerLegionary {
                     basePath + "walk/Legionary01_walk05.png",
                 };
                 break;
+            case Death:
+                frames = new String[] {
+                    basePath + "death/Legionary01_death1.png",
+                    basePath + "death/Legionary01_death2.png",
+                    basePath + "death/Legionary01_death3.png",
+                };
+                break;
             default:
                 frames = new String[] { basePath + "wait/Legionary01_wait.png"};
         }
