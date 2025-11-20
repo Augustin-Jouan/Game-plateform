@@ -18,8 +18,10 @@ public abstract class Legionary extends Enemy {
     private final Component detectionZone;
     protected Obelix obelix;
     protected boolean patrolLeft;
+    protected double leftLimit;
+    protected double rightLimit;
 
-    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix) {
+    public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix, double leftLimit, double rightLimit) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
         this.spriteManager = spriteManager;
         this.movementState = MovementState.WalkRight;
@@ -27,14 +29,16 @@ public abstract class Legionary extends Enemy {
         this.detectionZone = new Component(location, rectangle.getWidth()+40, rectangle.getHeight(), -20,0);
         this.obelix = obelix;
         patrolLeft = false;
+        this.leftLimit = leftLimit;
+        this.rightLimit = rightLimit;
 
     }
 
     public void patrol(){
-        if (getLocation().getX() <= 100) {
+        if (getLocation().getX() <= leftLimit) {
             patrolLeft = false;
         }
-        else if (getLocation().getX() >= 400) {
+        else if (getLocation().getX() >= rightLimit) {
             patrolLeft = true;
         }
 

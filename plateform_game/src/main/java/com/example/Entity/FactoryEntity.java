@@ -25,7 +25,7 @@ public class FactoryEntity {
         HorizontalCollidableMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
-        DefaultLegionary result = new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement, rectangle,obelix);
+        DefaultLegionary result = new DefaultLegionary(location, displayable, horizontalMovement, verticalMovement, rectangle,obelix,x-200,x+200);
         horizontalMovement.setEntity(result);
         verticalMovement.addEntity(result);
         return result;

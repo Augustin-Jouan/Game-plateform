@@ -9,8 +9,8 @@ import javafx.scene.shape.Rectangle;
 public class DefaultLegionary extends Legionary {
     private Component head;
 
-    public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle, Obelix obelix) {
-        super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle,obelix);
+    public DefaultLegionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, Rectangle rectangle, Obelix obelix,double leftLimit,double rightLimit) {
+        super(location, displayable, horizontalMovement, verticalMovement,new SpriteManagerLegionary(), rectangle,obelix,leftLimit,rightLimit);
         this.head = new Component(location, rectangle.getWidth() * 0.9, rectangle.getHeight()/10, rectangle.getWidth() * 0.05, 0);
     }
 
