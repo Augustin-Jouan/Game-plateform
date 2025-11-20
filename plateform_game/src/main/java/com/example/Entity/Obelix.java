@@ -104,7 +104,7 @@ public class Obelix extends Entity {
                 return;
             case Jump:
                 if (isOnGround()) {
-                    this.verticalMovement.accelerate(-12.5);
+                    this.verticalMovement.accelerate(-15);
                     setOnGround(false);
                 }
                 return;

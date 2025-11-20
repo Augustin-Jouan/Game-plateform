@@ -75,10 +75,13 @@ public class PaneLevelOne extends Pane {
         obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
         entities.add(obelix);
         obelix.setCheckpoint(checkpoint);
+        double legionaryPositionX;
+        for (double i = 0.0; i < 5; i++){
+            legionaryPositionX = i * 600 + 300;
+            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix));
+            entities.add(enemies.get(enemies.size()-1));
+        }
 
-
-        enemies.add(factory.newDefaultLegionary(150, 1820,level.getBlocks(),entities,obelix));
-        entities.add(enemies.get(enemies.size()-1));
 
         //Focus camera on Obelix
         camera.setFocus(obelix);
