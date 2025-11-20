@@ -1,5 +1,9 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.*;
+import com.example.Movement.VerticalMovement;
+import com.example.Pane.PaneLevelOne;
+import com.example.SpriteManager.SpriteManagerObelix;
 import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
@@ -8,7 +12,7 @@ import java.util.List;
 
 public class Obelix extends Entity {
 
-    enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
+    public enum MovementState {WalkLeft,WalkRight,RunRight,RunLeft,Steady,Jump}
     int inertia;
     private MovementState movementState;
     private SpriteManagerObelix spriteManager;
@@ -17,7 +21,7 @@ public class Obelix extends Entity {
     private final Component foot;
     private Location lastCheckpoint;
  
-    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement,SpriteManagerObelix spriteManager, Rectangle rectangle) {
+    public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
         movementState = MovementState.Steady;
         inertia = 0;

@@ -1,5 +1,8 @@
-package com.example;
+package com.example.Block;
 
+import com.example.Camera;
+import com.example.Entity.Entity;
+import com.example.Location;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 

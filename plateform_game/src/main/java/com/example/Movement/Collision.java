@@ -1,4 +1,10 @@
-package com.example;
+package com.example.Movement;
+
+import com.example.Block.Block;
+import com.example.Displayable;
+import com.example.Entity.Enemy;
+import com.example.Entity.Entity;
+import com.example.Level;
 
 import java.util.List;
 

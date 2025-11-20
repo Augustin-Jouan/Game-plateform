@@ -1,6 +1,7 @@
-package com.example;
+package com.example.Movement;
 
-import com.example.interfaces.VerticalMovement;
+import com.example.Block.Block;
+import com.example.Entity.Entity;
 import javafx.scene.shape.Line;
 
 import java.util.List;
@@ -11,13 +12,13 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
     List<Entity> entities;
     List<Block> blocks;
 
-    HorizontalCollidableMovement(List<Entity> entities,List<Block> blocks){
+    public HorizontalCollidableMovement(List<Entity> entities, List<Block> blocks){
         this.entities = entities;
         this.blocks = blocks;
     }
 
     public void setEntity(Entity entity){
-        this.basicMovement = new com.example.HorizontalMovement(entity);
+        this.basicMovement = new HorizontalMovement(entity);
         basicMovement.setEntity(entity);
         this.entity = entity;
     }
@@ -44,10 +45,10 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
             if (trajectory.intersects(e.getRectangle().getBoundsInParent()) && !(e.equals(entity))){
                 collide = true;
                 if (e.getLocation().getX() >= entity.getLocation().getX()){
-                    entity.changeX(e.getLocation().getX() - entity.getRectangle().getWidth());
+                    entity.getLocation().setX(e.getLocation().getX() - entity.getRectangle().getWidth());
                 }
                 else{
-                    entity.changeX(e.getLocation().getX() + e.getRectangle().getWidth());
+                    entity.getLocation().setX(e.getLocation().getX() + e.getRectangle().getWidth());
                 }
             }
         }
@@ -65,4 +66,5 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
     public double getSpeed() {
         return basicMovement.getSpeed();
     }
+
 }

@@ -8,7 +8,7 @@ public class Component {
     private double offsetY;
     private Rectangle rectangle;
 
-    Component(Location location,double width, double height, double offsetX, double offsetY) {
+    public Component(Location location, double width, double height, double offsetX, double offsetY) {
         this.location = location;
         this.rectangle = new Rectangle(location.getX(), location.getY(), width, height);
         this.offsetX = offsetX;

@@ -1,11 +1,16 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.Component;
+import com.example.Displayable;
+import com.example.Location;
+import com.example.Movement.VerticalMovement;
+import com.example.SpriteManager.SpriteManagerLegionary;
 import com.example.interfaces.HorizontalMovement;
 import javafx.scene.shape.Rectangle;
 
 public abstract class Legionary extends Enemy {
 
-    enum MovementState {WalkLeft,WalkRight,Steady};
+    public enum MovementState {WalkLeft,WalkRight,Steady};
     int inertia;
     private MovementState movementState;
     private final SpriteManagerLegionary spriteManager;

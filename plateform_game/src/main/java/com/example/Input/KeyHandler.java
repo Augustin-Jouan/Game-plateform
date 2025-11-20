@@ -1,4 +1,4 @@
-package com.example;
+package com.example.Input;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;

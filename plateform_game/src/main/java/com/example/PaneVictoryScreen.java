@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.Pane.PaneManager;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;

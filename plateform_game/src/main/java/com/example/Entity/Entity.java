@@ -1,12 +1,14 @@
-package com.example;
+package com.example.Entity;
 
+import com.example.*;
+import com.example.Block.Block;
+import com.example.Block.GroundBlock;
+import com.example.Movement.VerticalMovement;
 import com.example.interfaces.HorizontalMovement;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-
-import java.util.List;
 
 public abstract class Entity {
 
@@ -18,7 +20,7 @@ public abstract class Entity {
     private Displayable displayable;
     protected HorizontalMovement horizontalMovement;
     protected VerticalMovement verticalMovement;
-    protected boolean onGround = false;
+    public boolean onGround = false;
     protected Rectangle rectangle;
 
     // --- Constructeur ---

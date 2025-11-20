@@ -1,12 +1,12 @@
 package com.example;
 
 import java.io.IOException;
+
+import com.example.Pane.PaneManager;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
 
 public class App extends Application {
 

@@ -3,6 +3,10 @@ package com.example;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.Block.Block;
+import com.example.Block.DirtBlock;
+import com.example.Block.DirtBlock2;
+import com.example.Block.GroundBlock;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
