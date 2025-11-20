@@ -33,6 +33,13 @@ public class SpriteManagerLegionary {
                     basePath + "walk/Legionary01_walk05.png",
                 };
                 break;
+            case Death:
+                frames = new String[] {
+                    basePath + "death/Legionary01_death1.png",
+                    basePath + "death/Legionary01_death2.png",
+                    basePath + "death/Legionary01_death3.png",
+                };
+                break;
             default:
                 frames = new String[] { basePath + "wait/Legionary01_wait.png"};
         }
@@ -58,7 +65,15 @@ public class SpriteManagerLegionary {
             } else {
                 legionary.getSprite().setScaleX(1);
             }
+        }
 
+        // pour mettre le sprite en bas lors de la mort
+        if (legionary.getMovementState() == MovementState.Death) {
+            double hitboxHeight = legionary.getRectangle().getHeight();
+            double spriteHeight = legionary.getSprite().getImage().getHeight();
+            legionary.getSprite().setTranslateY(hitboxHeight - spriteHeight);
+        } else {
+            legionary.getSprite().setTranslateY(0);
         }
     }
 

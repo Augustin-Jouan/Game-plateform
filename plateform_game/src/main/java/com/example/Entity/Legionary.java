@@ -10,9 +10,9 @@ import javafx.scene.shape.Rectangle;
 
 public abstract class Legionary extends Enemy {
 
-    public enum MovementState {WalkLeft,WalkRight,Steady};
+    public enum MovementState {WalkLeft,WalkRight,Steady,Death};
     int inertia;
-    private MovementState movementState;
+    public MovementState movementState;
     private final SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
     private final Component detectionZone;
@@ -20,6 +20,7 @@ public abstract class Legionary extends Enemy {
     protected boolean patrolLeft;
     protected double leftLimit;
     protected double rightLimit;
+    public int deathTimer = 0;
 
     public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix, double leftLimit, double rightLimit) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
@@ -33,6 +34,16 @@ public abstract class Legionary extends Enemy {
         this.leftLimit = leftLimit;
         this.rightLimit = rightLimit;
 
+    }
+
+    public void die() {
+        if (movementState != MovementState.Death) {
+            movementState = MovementState.Death;
+        }
+    }
+
+    public int getDeathTimer() {
+        return deathTimer;
     }
 
     public void patrol(){
@@ -70,18 +81,21 @@ public abstract class Legionary extends Enemy {
     }
 
     private void updateSpeed(){
-    switch(movementState){
-        case WalkLeft:
-            horizontalMovement.changeSpeed(-inertia);
-            break;
-        case WalkRight:
-            horizontalMovement.changeSpeed(inertia);
-            break;
-        case Steady:
-            horizontalMovement.changeSpeed(0);
-            break;
+        switch(movementState){
+            case WalkLeft:
+                horizontalMovement.changeSpeed(-inertia);
+                break;
+            case WalkRight:
+                horizontalMovement.changeSpeed(inertia);
+                break;
+            case Steady:
+                horizontalMovement.changeSpeed(0);
+                break;
+            case Death:
+                horizontalMovement.changeSpeed(0);
+                break;
+            }
         }
-    }
 
     public void updateSprite() {
         spriteManager.changeSprite(this);
@@ -92,7 +106,19 @@ public abstract class Legionary extends Enemy {
     }
 
     public void update() {
-        patrol();
+        // pour la mort du legionaire
+        if (movementState == MovementState.Death) {
+            deathTimer++;
+            super.update();
+            updateSprite(); // pour l'animation de mort
+            return;
+        }
+        if (!detectObelix()) {
+            patrol();
+        }
+        else{
+            movementState = MovementState.Steady;
+        }
         updateSpeed();
         super.update();
         updateSprite();

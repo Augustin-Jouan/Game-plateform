@@ -5,6 +5,7 @@ import com.example.Camera;
 import com.example.Entity.Enemy;
 import com.example.Entity.Entity;
 import com.example.Entity.FactoryEntity;
+import com.example.Entity.Legionary;
 import com.example.Entity.Obelix;
 import com.example.Input.KeyFactory;
 import com.example.Input.KeyHandler;
@@ -148,6 +149,15 @@ public class PaneLevelOne extends Pane {
         // obelix.updateSprite(); //Update sprite
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
 
+        // supp des légions morts après la fin de l'anim
+        enemies.removeIf(enemy -> {
+            if (enemy instanceof Legionary && ((Legionary) enemy).getDeathTimer() > 10) {
+                enemy.destroy();
+                return true;
+            }
+            return false;
+        });
+
         //Legionary
         for (Enemy enemy:  enemies) {
             enemy.onGround = false;
@@ -200,8 +210,10 @@ public class PaneLevelOne extends Pane {
         System.out.println("Obelix wins!");
     }
 
-    public void kill(List<Enemy> enemies2) {
+public void kill(List<Enemy> enemies2) {
         for (Enemy enemy: enemies2) {
+            if (enemy instanceof Legionary) continue; 
+            
             enemy.destroy();
             this.enemies.remove(enemy);
         }
