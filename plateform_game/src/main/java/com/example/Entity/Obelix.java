@@ -30,6 +30,7 @@ public class Obelix extends Entity {
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
         lastAttackTime = System.currentTimeMillis();
+        this.components.add(foot);
 
     }
 
@@ -120,16 +121,15 @@ public class Obelix extends Entity {
 
     public void update(PaneLevelOne pane) {
         super.update();
-        foot.updateLocation();
-        if (location.getY() > 2400) {
+        if (getY() > 2400) {
             hp--;
-            changeX(lastCheckpoint.getX());
-            changeY(lastCheckpoint.getY());
+            setX(lastCheckpoint.getX());
+            setY(lastCheckpoint.getY());
         }
         if (hp < 1) {
             pane.handleObelixDeath();
         }
-        if (location.getX() > 24000) {
+        if (getX() > 24000) {
             pane.handleObelixVictory();
         }
     }

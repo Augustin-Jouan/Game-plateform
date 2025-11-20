@@ -27,6 +27,7 @@ public abstract class Legionary extends Enemy {
         this.movementState = MovementState.WalkRight;
         this.inertia = 2;
         this.detectionZone = new Component(location, rectangle.getWidth()+40, rectangle.getHeight(), -20,0);
+        components.add(detectionZone);
         this.obelix = obelix;
         patrolLeft = false;
         this.leftLimit = leftLimit;
@@ -87,7 +88,6 @@ public abstract class Legionary extends Enemy {
     }
 
     public boolean detectObelix() {
-        detectionZone.updateLocation();
         return detectionZone.collide(obelix.getRectangle());
     }
 
