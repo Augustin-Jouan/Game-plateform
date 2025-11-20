@@ -65,7 +65,15 @@ public class SpriteManagerLegionary {
             } else {
                 legionary.getSprite().setScaleX(1);
             }
+        }
 
+        // pour mettre le sprite en bas lors de la mort
+        if (legionary.getMovementState() == MovementState.Death) {
+            double hitboxHeight = legionary.getRectangle().getHeight();
+            double spriteHeight = legionary.getSprite().getImage().getHeight();
+            legionary.getSprite().setTranslateY(hitboxHeight - spriteHeight);
+        } else {
+            legionary.getSprite().setTranslateY(0);
         }
     }
 
