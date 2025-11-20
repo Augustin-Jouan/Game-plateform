@@ -20,6 +20,7 @@ public class Obelix extends Entity {
     private int hp;
     private final Component foot;
     private Location lastCheckpoint;
+    private long lastAttackTime;
  
     public Obelix(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerObelix spriteManager, Rectangle rectangle) {
         super(location,displayable,horizontalMovement, verticalMovement,rectangle);
@@ -28,6 +29,7 @@ public class Obelix extends Entity {
         hp = 10;
         this.spriteManager = spriteManager;
         this.foot = new Component(location,rectangle.getWidth(), rectangle.getHeight()/10,0, rectangle.getHeight() * ((double) 9 /10));
+        lastAttackTime = System.currentTimeMillis();
 
     }
 
@@ -178,11 +180,10 @@ public class Obelix extends Entity {
         }
     }
 
-    public MovementState getState(){
-        return movementState;
-    }
-
-    public void takeDamage(double damage) {
-        this.hp -= damage;
+    public void takeDamage(int damage) {
+        if (System.currentTimeMillis() - lastAttackTime > 500) {
+            this.hp -= damage;
+            lastAttackTime = System.currentTimeMillis();
+        }
     }
 }
