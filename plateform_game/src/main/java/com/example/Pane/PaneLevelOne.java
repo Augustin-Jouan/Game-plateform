@@ -2,6 +2,7 @@ package com.example.Pane;
 
 import com.example.Block.Block;
 import com.example.Camera;
+import com.example.Displayable;
 import com.example.Entity.*;
 import com.example.Input.KeyFactory;
 import com.example.Input.KeyHandler;
@@ -41,6 +42,7 @@ public class PaneLevelOne extends Pane {
     private ImageView backgroundView;
     private List<HealPotion> healPotions;
     private Idefix idefix;
+    private List<Displayable> displayables;
 
 
     //Constructors
@@ -50,7 +52,7 @@ public class PaneLevelOne extends Pane {
 
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
-
+        displayables = new ArrayList<>();
         this.getChildren().clear();
 
         this.stage = stage;
@@ -62,7 +64,7 @@ public class PaneLevelOne extends Pane {
         camera = new Camera(new Location(0, 500), 100, 1280, 720);
 
         //Level
-        level = new Level(this, camera);
+        level = new Level(this, camera,displayables);
 
         Location checkpoint = new Location(0, 100);
         //Setting entities
@@ -72,17 +74,17 @@ public class PaneLevelOne extends Pane {
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
 
-        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
+        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this,displayables);
         entities.add(obelix);
         obelix.setCheckpoint(checkpoint);
         double legionaryPositionX;
         for (double i = 0.0; i < 5; i++){
             legionaryPositionX = i * 600 + 300;
-            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix));
+            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix,displayables));
             entities.add(enemies.get(enemies.size()-1));
         }
 
-        idefix = new Idefix(new Location(4100,2000 - 31 * 1.25),this,camera);
+        idefix = new Idefix(new Location(4100,2000 - 31 * 1.25),this,camera,displayables);
         //Focus camera on Obelix
         camera.setFocus(obelix);
 
@@ -102,7 +104,7 @@ public class PaneLevelOne extends Pane {
         gameLoop.play();
 
         healPotions = new ArrayList<>();
-        healPotions.add(new HealPotion(new Location(2000,1820),this,camera));
+        healPotions.add(new HealPotion(new Location(2000,1820),this,camera,displayables));
     }
 
     private void setObelixHPLabel() {
@@ -181,12 +183,9 @@ public class PaneLevelOne extends Pane {
         healPotions.removeAll(toRemove);
         obelix.updateSprite();
 
-        //Display a block
-        for(Block block : level.getBlocks()){
-            block.display();
+        for (Displayable displayable:displayables) {
+            displayable.display();
         }
-
-        idefix.update();
     }
 
     public void handleObelixDeath() {

@@ -49,7 +49,7 @@ public abstract class Entity {
             verticalMovement.accelerate(App.GRAVITY);
         }
         verticalMovement.update();
-        displayable.display();
+
         for (Component component : components) {
             component.updateLocation();
         }

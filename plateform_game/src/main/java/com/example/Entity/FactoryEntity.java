@@ -19,9 +19,9 @@ public class FactoryEntity {
         this.camera = camera;
     }
 
-    public Legionary newDefaultLegionary(double x, double y, List<Block> blocks, List<Entity> entities, Obelix obelix) {
+    public Legionary newDefaultLegionary(double x, double y, List<Block> blocks, List<Entity> entities, Obelix obelix,List<Displayable> displayables) {
         Location location = new Location(x, y);
-        Displayable displayable = new Displayable(location, pane, "/asset/legionary01/wait/Legionary01_wait.png", camera);
+        Displayable displayable = new Displayable(location, pane, "/asset/legionary01/wait/Legionary01_wait.png", camera,displayables);
         HorizontalCollidableMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
         VerticalMovement verticalMovement = new VerticalMovement(location);
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
@@ -32,10 +32,10 @@ public class FactoryEntity {
     }
 
 
-    public Obelix newObelix(double x, double y, List<Block> blocks, List<Entity> entities, PaneLevelOne pane){
+    public Obelix newObelix(double x, double y, List<Block> blocks, List<Entity> entities, PaneLevelOne pane,List<Displayable> displayables){
         Location location = new Location(x, y);
 
-        Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png",camera);
+        Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png",camera,displayables);
 
         HorizontalCollidableMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
 
