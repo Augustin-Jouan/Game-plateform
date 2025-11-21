@@ -2,6 +2,8 @@ package com.example.Entity;
 
 import com.example.*;
 import com.example.Block.Block;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import com.example.Movement.HorizontalCollidableMovement;
 import com.example.Movement.VerticalMovement;
 import com.example.Pane.PaneLevelOne;
@@ -34,21 +36,13 @@ public class FactoryEntity {
 
     public Obelix newObelix(double x, double y, List<Block> blocks, List<Entity> entities, PaneLevelOne pane,List<Displayable> displayables){
         Location location = new Location(x, y);
-
         Displayable displayable = new Displayable(location, pane,"/asset/obelix/wait/obelix_wait.png",camera,displayables);
-
         HorizontalCollidableMovement horizontalMovement = new HorizontalCollidableMovement(entities,blocks);
-
         VerticalMovement verticalMovement = new VerticalMovement(location);
-
         SpriteManagerObelix spriteManager = new SpriteManagerObelix();
-
         Rectangle rectangle= new Rectangle(x,y,displayable.getWidth(),displayable.getHeight());
-
         Obelix result = new Obelix(location, displayable, horizontalMovement, verticalMovement,spriteManager,rectangle);
-
         horizontalMovement.setEntity(result);
-
         verticalMovement.addEntity(result);
 
         return result;

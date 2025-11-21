@@ -1,6 +1,7 @@
 package com.example.Entity;
 
 import com.example.*;
+import com.example.Graphics.Displayable;
 import com.example.Movement.VerticalMovement;
 import com.example.Pane.PaneLevelOne;
 import com.example.SpriteManager.SpriteManagerObelix;

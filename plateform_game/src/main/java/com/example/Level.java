@@ -7,6 +7,8 @@ import com.example.Block.Block;
 import com.example.Block.DirtBlock;
 import com.example.Block.DirtBlock2;
 import com.example.Block.GroundBlock;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
@@ -30,7 +32,7 @@ public class Level {
 
     };
 
-    public Level(Pane root,Camera camera,List<Displayable> displayables) {
+    public Level(Pane root, Camera camera, List<Displayable> displayables) {
         this.root = root;
         load(camera,displayables);
     }

@@ -1,6 +1,6 @@
 package com.example.Entity;
 
-import com.example.Displayable;
+import com.example.Graphics.Displayable;
 import com.example.Location;
 import com.example.Movement.VerticalMovement;
 import com.example.interfaces.HorizontalMovement;

@@ -1,7 +1,7 @@
 package com.example.Entity;
 
-import com.example.Camera;
-import com.example.Displayable;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import com.example.Location;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
