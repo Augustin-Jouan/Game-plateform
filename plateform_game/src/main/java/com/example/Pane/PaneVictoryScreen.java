@@ -50,15 +50,23 @@ public class PaneVictoryScreen extends Pane {
         quitButton.setFont(new Font(25));
 
         // Centering text
-        mainText.setX(1280 / 2 - mainText.getLayoutBounds().getWidth() / 2);
-        mainText.setY(720 / 2);
 
-        quitButton.setLayoutX(1280 / 2 - quitButton.getLayoutBounds().getWidth() / 2);
-        quitButton.setLayoutY(720 / 2 + 50);
+        restartButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(restartButton.widthProperty().divide(2)));
+        restartButton.layoutYProperty().bind(this.heightProperty().multiply(0.55));
 
-        scoreText.setFont(new Font(50));
-        scoreText.setX(1280 / 2 - scoreText.getLayoutBounds().getWidth() / 2);
-        scoreText.setY(720 / 2 + mainText.getLayoutBounds().getHeight() + quitButton.getLayoutBounds().getHeight() + 100);
+        quitButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(quitButton.widthProperty().divide(2)));
+        quitButton.layoutYProperty().bind(this.heightProperty().multiply(0.8));
+
+
+        //mainText.setX(1280 / 2 - mainText.getLayoutBounds().getWidth() / 2);
+        //mainText.setY(720 / 2);
+
+        //quitButton.setLayoutX(1280 / 2 - quitButton.getLayoutBounds().getWidth() / 2);
+        //quitButton.setLayoutY(720 / 2 + 50);
+
+        //scoreText.setFont(new Font(50));
+        //scoreText.setX(1280 / 2 - scoreText.getLayoutBounds().getWidth() / 2);
+        //scoreText.setY(720 / 2 + mainText.getLayoutBounds().getHeight() + quitButton.getLayoutBounds().getHeight() + 100);
 
 
         // Add to pane (this)

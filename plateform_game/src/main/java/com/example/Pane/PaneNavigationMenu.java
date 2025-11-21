@@ -1,7 +1,6 @@
 package com.example.Pane;
 
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -20,7 +19,7 @@ public class PaneNavigationMenu extends Pane {
         this.paneManager = paneManager;
 
         // Set background image
-        Image bgImage = new Image(getClass().getResourceAsStream("/asset/pane/navigationmenu.png"));
+        Image bgImage = new Image(getClass().getResourceAsStream("/asset/pane/navmenu.png"));
         ImageView bgImageView = new ImageView(bgImage);
         bgImageView.fitWidthProperty().bind(this.widthProperty());
         bgImageView.fitHeightProperty().bind(this.heightProperty());
@@ -30,16 +29,6 @@ public class PaneNavigationMenu extends Pane {
         startButton = createButton("Start");
         optionsButton = createButton("Options");
         quitButton = createButton("Quit");
-
-        // Position buttons (adjust X/Y to match your background image)
-//        startButton.setLayoutX(500);
-//        startButton.setLayoutY(400);
-
-//        optionsButton.setLayoutX(500);
-//        optionsButton.setLayoutY(490);
-
-//        quitButton.setLayoutX(500);
-//        quitButton.setLayoutY(580);
 
         // Add hover effect
         addHoverEffect(startButton);
@@ -58,26 +47,6 @@ public class PaneNavigationMenu extends Pane {
 
         quitButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(quitButton.widthProperty().divide(2)));
         quitButton.layoutYProperty().bind(this.heightProperty().multiply(0.8));
-
-        // Bind button size to window size
-        startButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));  // 30% of pane width
-        optionsButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));
-        quitButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));
-
-        startButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08)); // 8% of pane height
-        optionsButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08));
-        quitButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08));
-
-        // Bind font size to pane width (or height)
-        startButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
-                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
-        ));
-        optionsButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
-                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
-        ));
-        quitButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
-                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
-        ));
 
         // Add button actions
         startButton.setOnAction(e -> {
