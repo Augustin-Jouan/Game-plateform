@@ -19,4 +19,6 @@ module com.example {
     opens com.example.Pane to javafx.fxml;
     exports com.example.SpriteManager;
     opens com.example.SpriteManager to javafx.fxml;
+    exports com.example.Graphics;
+    opens com.example.Graphics to javafx.fxml;
 }

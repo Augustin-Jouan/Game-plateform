@@ -3,10 +3,9 @@ package com.example.Entity;
 import com.example.*;
 import com.example.Block.Block;
 import com.example.Block.GroundBlock;
+import com.example.Graphics.Displayable;
 import com.example.Movement.VerticalMovement;
 import com.example.interfaces.HorizontalMovement;
-import javafx.geometry.Point2D;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 

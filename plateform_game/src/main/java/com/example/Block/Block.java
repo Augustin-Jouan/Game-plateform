@@ -1,7 +1,7 @@
 package com.example.Block;
 
-import com.example.Camera;
-import com.example.Displayable;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import com.example.Entity.Entity;
 import com.example.Location;
 import javafx.scene.layout.Pane;

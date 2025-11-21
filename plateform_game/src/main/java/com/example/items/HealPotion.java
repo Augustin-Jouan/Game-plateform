@@ -1,7 +1,7 @@
 package com.example.items;
 
-import com.example.Camera;
-import com.example.Displayable;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import com.example.Entity.Obelix;
 import com.example.Location;
 import com.example.Pane.PaneLevelOne;

@@ -1,5 +1,6 @@
-package com.example;
+package com.example.Graphics;
 
+import com.example.Location;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;

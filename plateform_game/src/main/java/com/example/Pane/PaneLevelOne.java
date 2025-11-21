@@ -1,7 +1,7 @@
 package com.example.Pane;
 
-import com.example.Camera;
-import com.example.Displayable;
+import com.example.Graphics.Camera;
+import com.example.Graphics.Displayable;
 import com.example.Entity.*;
 import com.example.Input.KeyFactory;
 import com.example.Input.KeyHandler;

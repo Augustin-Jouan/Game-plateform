@@ -1,7 +1,7 @@
 package com.example.Entity;
 
 import com.example.Component;
-import com.example.Displayable;
+import com.example.Graphics.Displayable;
 import com.example.Location;
 import com.example.Movement.VerticalMovement;
 import com.example.SpriteManager.SpriteManagerLegionary;
@@ -22,6 +22,18 @@ public abstract class Legionary extends Enemy {
     protected double rightLimit;
     public int deathTimer = 0;
 
+    /**
+     * Bref
+     * @param location
+     * @param displayable Objet bizzare
+     * @param horizontalMovement
+     * @param verticalMovement
+     * @param spriteManager
+     * @param rectangle
+     * @param obelix
+     * @param leftLimit
+     * @param rightLimit
+     */
     public Legionary(Location location, Displayable displayable, HorizontalMovement horizontalMovement, VerticalMovement verticalMovement, SpriteManagerLegionary spriteManager, Rectangle rectangle, Obelix obelix, double leftLimit, double rightLimit) {
         super(location, displayable, horizontalMovement, verticalMovement,rectangle);
         this.spriteManager = spriteManager;
