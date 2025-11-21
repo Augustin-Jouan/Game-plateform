@@ -1,6 +1,7 @@
 package com.example.Pane;
 
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -14,6 +15,9 @@ public class PaneNavigationMenu extends Pane {
     private final Button startButton;
     private final Button optionsButton;
     private final Button quitButton;
+    private Stage stage;
+    private Scene scene;
+    private int score;
 
     public PaneNavigationMenu(PaneManager paneManager) {
         this.paneManager = paneManager;
@@ -59,7 +63,17 @@ public class PaneNavigationMenu extends Pane {
         });
 
         optionsButton.setOnAction(e -> {
-            System.out.println("Options clicked!"); // placeholder
+            Scene currentScene = this.getScene();
+            if (currentScene == null) {
+                System.err.println("PaneNavigationMenu not attached to a Scene yet");
+                return;
+            }
+            Stage stage = (Stage) currentScene.getWindow();
+            try {
+                paneManager.showOptionsScreen(stage, currentScene, score);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
         });
 
         quitButton.setOnAction(e -> {
