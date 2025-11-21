@@ -26,9 +26,9 @@ public class PaneNavigationMenu extends Pane {
         getChildren().add(bgImageView);
 
         // Create buttons
-        startButton = createButton("Start");
+        startButton = createButton("Démarrer");
         optionsButton = createButton("Options");
-        quitButton = createButton("Quit");
+        quitButton = createButton("Quitter");
 
         // Add hover effect
         addHoverEffect(startButton);
