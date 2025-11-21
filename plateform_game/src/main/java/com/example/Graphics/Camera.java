@@ -43,7 +43,7 @@ public class Camera {
         else if (distance < -range){
             location.setX(location.getX() - (distance + range));
         }
-        location.setY(focus.getLocation().getY());
+        // location.setY(focus.getLocation().getY());
 
     }
 

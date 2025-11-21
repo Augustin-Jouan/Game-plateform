@@ -57,8 +57,18 @@ public class HorizontalCollidableMovement implements com.example.interfaces.Hori
                 collide = true;
             }
         }
-        if (!collide){
-            basicMovement.update();
+        if (!collide) {
+            // Calcul de la prochaine position théorique
+            double nextX = entity.getLocation().getX() + basicMovement.getSpeed();
+
+            // MUR INVISIBLE À x= 0 et x = 4070 (là ou est idefix)
+            if (nextX < 0) {
+                entity.setX(0); 
+            } else if ((nextX > 4070)){
+                entity.setX(4070);
+            } else{
+                basicMovement.update(); 
+            }
         }
     }
 
