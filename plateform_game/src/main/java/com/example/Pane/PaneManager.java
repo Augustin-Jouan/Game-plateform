@@ -7,26 +7,34 @@ import java.io.IOException;
 
 public class PaneManager {
 
-    //Attributes
+    // Attributes
     private Scene scene;
     private PaneLevelOne levelOnePane;
     private PaneNavigationMenu paneNavigationMenu;
     private PaneDeathScreen paneDeathScreen;
     private PaneVictoryScreen paneVictoryScreen;
 
-    //Constructors
+    // Constructors
     public PaneManager(Scene scene) {
         this.scene = scene;
         levelOnePane = new PaneLevelOne(this);
-        paneNavigationMenu = new PaneNavigationMenu(this);
+        paneNavigationMenu = new PaneNavigationMenu(this); // Constructor already calls addMenuButtons()
         paneDeathScreen = new PaneDeathScreen(this);
         paneVictoryScreen = new PaneVictoryScreen(this);
     }
 
-    //Methods
+    // Methods
     public void navigationMenu(Stage stage) throws IOException {
         scene.setRoot(paneNavigationMenu);
-        paneNavigationMenu.startNavigationMenu(stage, scene);
+
+        // Bind the menu pane to the scene size
+        paneNavigationMenu.minWidthProperty().bind(scene.widthProperty());
+        paneNavigationMenu.minHeightProperty().bind(scene.heightProperty());
+
+        paneNavigationMenu.maxWidthProperty().bind(scene.widthProperty());
+        paneNavigationMenu.maxHeightProperty().bind(scene.heightProperty());
+
+        // No need to call addMenuButtons() here — it's private and already called in the constructor
     }
 
     public void startGame(Stage stage) throws IOException {
@@ -44,7 +52,7 @@ public class PaneManager {
         paneVictoryScreen.startVictoryScreen(stage, scene);
     }
 
-    //Getters
+    // Getters
     public Scene getScene() {
         return scene;
     }
