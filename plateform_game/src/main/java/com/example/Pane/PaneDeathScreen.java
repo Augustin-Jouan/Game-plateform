@@ -1,64 +1,89 @@
 package com.example.Pane;
 
-import javafx.scene.Scene;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import java.io.IOException;
 
 public class PaneDeathScreen extends Pane {
 
     // Global attributes
-    private PaneManager manager;
+    private final PaneManager paneManager;
+    private final Button startButton;
+    private final Button optionsButton;
+    private final Button quitButton;
 
+    public PaneDeathScreen(PaneManager paneManager) {
+        this.paneManager = paneManager;
 
-    public PaneDeathScreen(PaneManager manager) {
-        this.manager = manager;
-    }
+        // Set background image
+        Image bgImage = new Image(getClass().getResourceAsStream("/asset/pane/navmenu.png"));
+        ImageView bgImageView = new ImageView(bgImage);
+        bgImageView.fitWidthProperty().bind(this.widthProperty());
+        bgImageView.fitHeightProperty().bind(this.heightProperty());
+        getChildren().add(bgImageView);
 
-    // Methods
-    public void startDeathScreen(Stage stage, Scene scene) throws IOException {
+        // Create buttons
+        startButton = createButton("Recommencer");
+        optionsButton = createButton("Options");
+        quitButton = createButton("Quitter");
 
-        // Texts
-        Text mainText = new Text("You have lost.");
-        Button restartButton = new Button("Start again?");
-        Button quitButton = new Button("Quit?");
+        // Add hover effect
+        addHoverEffect(startButton);
+        addHoverEffect(optionsButton);
+        addHoverEffect(quitButton);
 
-        // Position the buttons
-        restartButton.setLayoutX(100);
-        restartButton.setLayoutY(100);
+        // Add buttons to pane
+        getChildren().addAll(startButton, optionsButton, quitButton);
 
-        quitButton.setLayoutX(100);
-        quitButton.setLayoutY(150);
+        // Bind button positions proportionally
+        startButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(startButton.widthProperty().divide(2)));
+        startButton.layoutYProperty().bind(this.heightProperty().multiply(0.55));
+
+        optionsButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(optionsButton.widthProperty().divide(2)));
+        optionsButton.layoutYProperty().bind(this.heightProperty().multiply(0.67));
+
+        quitButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(quitButton.widthProperty().divide(2)));
+        quitButton.layoutYProperty().bind(this.heightProperty().multiply(0.8));
 
         // Add button actions
-        restartButton.setOnAction(e -> {
+        startButton.setOnAction(e -> {
+            Stage stage = (Stage) this.getScene().getWindow();
             try {
-                manager.startGame(stage);
-            } catch (IOException ex) {
+                paneManager.startGame(stage);
+            } catch (Exception ex) {
                 ex.printStackTrace();
             }
         });
 
-        quitButton.setOnAction(e -> stage.close());
+        optionsButton.setOnAction(e -> {
+            System.out.println("Options clicked!"); // placeholder
+        });
 
-        mainText.setFont(new Font(50));
-        restartButton.setFont(new Font(25));
-        quitButton.setFont(new Font(25));
-
-        // Centering text
-        mainText.setX(1280 / 2 - mainText.getLayoutBounds().getWidth() / 2);
-        mainText.setY(720 / 2);
-
-        quitButton.setLayoutX(1280 / 2 - quitButton.getLayoutBounds().getWidth() / 2);
-        quitButton.setLayoutY(720 / 2 + 50);
-
-        // Add to pane (this)
-        this.getChildren().add(mainText);
-        this.getChildren().add(restartButton);
-        this.getChildren().add(quitButton);
-
+        quitButton.setOnAction(e -> {
+            System.exit(0);
+        });
     }
+
+    private Button createButton(String text) {
+        Button button = new Button(text);
+        button.setPrefWidth(275);
+        button.setPrefHeight(60);
+        button.setFont(Font.font(24));
+        button.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;");
+        button.setAlignment(Pos.CENTER);
+        return button;
+    }
+
+    private void addHoverEffect(Button button) {
+        button.setOnMouseEntered(e -> button.setStyle("-fx-background-color: rgba(255,255,255,0.3); -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;"));
+        button.setOnMouseExited(e -> button.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;"));
+    }
+
+    // Methods
+    public void startDeathScreen(Stage stage, javafx.scene.Scene scene, int score) {}
+
 }
