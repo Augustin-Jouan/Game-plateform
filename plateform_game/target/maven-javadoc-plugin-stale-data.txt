@@ -1,0 +1,63 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+@argfile
+--class-path
+'/home/augustin-jouan/.m2/repository/org/openjfx/javafx-controls/13/javafx-controls-13.jar:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-graphics/13/javafx-graphics-13.jar:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-base/13/javafx-base-13.jar:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-fxml/13/javafx-fxml-13.jar:/home/augustin-jouan/.m2/repository/org/mockito/mockito-core/5.11.0/mockito-core-5.11.0.jar:/home/augustin-jouan/.m2/repository/net/bytebuddy/byte-buddy/1.14.12/byte-buddy-1.14.12.jar:/home/augustin-jouan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.12/byte-buddy-agent-1.14.12.jar:/home/augustin-jouan/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.0.0/junit-jupiter-engine-6.0.0.jar:/home/augustin-jouan/.m2/repository/org/junit/platform/junit-platform-engine/6.0.0/junit-platform-engine-6.0.0.jar:/home/augustin-jouan/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/augustin-jouan/.m2/repository/org/junit/platform/junit-platform-commons/6.0.0/junit-platform-commons-6.0.0.jar:/home/augustin-jouan/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.0.0/junit-jupiter-api-6.0.0.jar:/home/augustin-jouan/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/augustin-jouan/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar'
+--module-path
+'/home/augustin-jouan/.m2/repository/org/openjfx/javafx-base/13/javafx-base-13-linux.jar:/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/classes:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-fxml/13/javafx-fxml-13-linux.jar:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-graphics/13/javafx-graphics-13-linux.jar:/home/augustin-jouan/.m2/repository/org/openjfx/javafx-controls/13/javafx-controls-13-linux.jar'
+--patch-module
+com.example='/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java'
+-encoding
+'UTF-8'
+-protected
+-source
+'11'
+--module-source-path
+'/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/src'
+-author
+-bottom
+'Copyright &#169; 2025. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'plateform_game v1 API'
+-linkoffline
+'https://docs.oracle.com/en/java/javase/11/docs/api' '/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/javadoc-bundle-options'
+-use
+-version
+-windowtitle
+'plateform_game v1 API'
+com.example
+com.example.Movement
+com.example.SpriteManager
+com.example.Pane
+com.example.Input
+com.example.Block
+com.example.Entity
+'/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/src/main/java/module-info.java'
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/module-search-index.js = 1763736323464
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/tag-search-index.js = 1763736323465
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/help-doc.html = 1763736323482
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/element-list = 1763736323375
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/type-search-index.js = 1763736323465
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/link.svg = 1763736323484
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/constant-values.html = 1763736323402
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/member-search-index.js = 1763736323465
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/package-search-index.js = 1763736323465
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/copy.svg = 1763736323484
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/allclasses-index.html = 1763736323462
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/index-all.html = 1763736323476
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/allpackages-index.html = 1763736323463
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/search-page.js = 1763736323484
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/stylesheet.css = 1763736323482
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/script.js = 1763736323483
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/overview-tree.html = 1763736323452
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/search.js = 1763736323484
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/index.html = 1763736323478
+/home/augustin-jouan/Documents/Projets/T-JAV-501-REN_3/plateform_game/target/reports/apidocs/search.html = 1763736323477

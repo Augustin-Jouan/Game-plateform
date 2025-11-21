@@ -1,0 +1,8 @@
+module:com.example
+com.example
+com.example.Block
+com.example.Entity
+com.example.Input
+com.example.Movement
+com.example.Pane
+com.example.SpriteManager
