@@ -41,14 +41,14 @@ public class PaneManager {
         levelOnePane.startLevelOne(stage, scene);
     }
 
-    public void showDeathScreen(Stage stage, Scene scene) throws IOException {
+    public void showDeathScreen(Stage stage, Scene scene, int score) throws IOException {
         scene.setRoot(paneDeathScreen);
-        paneDeathScreen.startDeathScreen(stage, scene);
+        paneDeathScreen.startDeathScreen(stage, scene, score);
     }
 
     public void showVictoryScreen(Stage stage, Scene scene,int score) throws IOException {
         scene.setRoot(paneVictoryScreen);
-        paneVictoryScreen.startVictoryScreen(stage, scene,score);
+        paneVictoryScreen.startVictoryScreen(stage, scene, score);
     }
 
     // Getters
