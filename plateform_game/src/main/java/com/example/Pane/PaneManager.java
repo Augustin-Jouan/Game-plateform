@@ -12,14 +12,16 @@ public class PaneManager {
     private PaneNavigationMenu paneNavigationMenu;
     private PaneDeathScreen paneDeathScreen;
     private PaneVictoryScreen paneVictoryScreen;
+    private PaneOptionsScreen paneOptionsScreen;
 
     // Constructors
     public PaneManager(Scene scene) {
         this.scene = scene;
         levelOnePane = new PaneLevelOne(this);
-        paneNavigationMenu = new PaneNavigationMenu(this); // Constructor already calls addMenuButtons()
+        paneNavigationMenu = new PaneNavigationMenu(this);
         paneDeathScreen = new PaneDeathScreen(this);
         paneVictoryScreen = new PaneVictoryScreen(this);
+        paneOptionsScreen = new PaneOptionsScreen(this);
     }
 
     // Methods
@@ -49,6 +51,11 @@ public class PaneManager {
     public void showVictoryScreen(Stage stage, Scene scene,int score) throws IOException {
         scene.setRoot(paneVictoryScreen);
         paneVictoryScreen.startVictoryScreen(stage, scene, score);
+    }
+
+    public void showOptionsScreen(Stage stage, Scene scene,int score) throws IOException {
+        scene.setRoot(paneOptionsScreen);
+        paneOptionsScreen.startOptionsScreen(stage, scene, score);
     }
 
     // Getters
