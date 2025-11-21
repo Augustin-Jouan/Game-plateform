@@ -206,7 +206,7 @@ public class PaneLevelOne extends Pane {
     public void handleObelixDeath() {
         if (gameLoop != null) gameLoop.stop();
         try {
-            manager.showDeathScreen(stage, scene);
+            manager.showDeathScreen(stage, scene, score);
         } catch (IOException e) {
             e.printStackTrace();
         }
