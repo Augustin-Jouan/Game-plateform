@@ -52,5 +52,5 @@ Placez-vous dans le dossier **platform_game** (ou racine du projet selon votre o
 
 ```bash
 mvn javafx:run
-
+```
 Vous pouvez voir dans le wiki du github les UML.
