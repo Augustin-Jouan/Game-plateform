@@ -18,9 +18,6 @@ public class DefaultLegionary extends Legionary {
     public boolean hitHead(Component component) {
             if (head.collide(component)) {
                 this.movementState = MovementState.Death;
-                if (deathTimer <= 3 ) {
-                    updateSprite(); // pour lancer l'animation de mort
-                }
                 return true; // collision confirmée
             }
             return false; // pas de collision
@@ -40,7 +37,6 @@ public class DefaultLegionary extends Legionary {
             attackZone.setX(getX() - 3);
         }
         if (attackZone.intersects(obelix.getRectangle().getBoundsInParent())){
-            System.out.println("Attention Obélix !");
             obelix.takeDamage(1);
         }
     }

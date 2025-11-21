@@ -16,9 +16,6 @@ import java.util.List;
 public abstract class Entity {
 
     // --- Attributs ---
-    protected Point2D position;
-    protected Image spriteSheet;
-    protected ImageView sprite;
     private Location location;
     protected Displayable displayable;
     protected HorizontalMovement horizontalMovement;
@@ -52,7 +49,7 @@ public abstract class Entity {
             verticalMovement.accelerate(App.GRAVITY);
         }
         verticalMovement.update();
-        displayable.display();
+
         for (Component component : components) {
             component.updateLocation();
         }

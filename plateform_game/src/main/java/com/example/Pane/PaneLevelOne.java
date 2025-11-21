@@ -1,12 +1,8 @@
 package com.example.Pane;
 
-import com.example.Block.Block;
 import com.example.Camera;
-import com.example.Entity.Enemy;
-import com.example.Entity.Entity;
-import com.example.Entity.FactoryEntity;
-import com.example.Entity.Legionary;
-import com.example.Entity.Obelix;
+import com.example.Displayable;
+import com.example.Entity.*;
 import com.example.Input.KeyFactory;
 import com.example.Input.KeyHandler;
 import com.example.Input.keyReleaseHandler;
@@ -35,6 +31,7 @@ public class PaneLevelOne extends Pane {
     private Camera camera;
     private Obelix obelix;
     private Label obelixHpLabel;
+    private Label scoreLabel;
     private Level level;
     private PaneManager manager;
     private List<Enemy> enemies;
@@ -44,6 +41,10 @@ public class PaneLevelOne extends Pane {
     private Scene scene;
     private ImageView backgroundView;
     private List<HealPotion> healPotions;
+    private Idefix idefix;
+    private List<Displayable> displayables;
+    private List<HealPotion> toRemove;
+    private int score;
 
 
     //Constructors
@@ -53,7 +54,7 @@ public class PaneLevelOne extends Pane {
 
     //Methods
     public void startLevelOne(Stage stage, Scene scene) throws IOException {
-
+        displayables = new ArrayList<>();
         this.getChildren().clear();
 
         this.stage = stage;
@@ -65,7 +66,7 @@ public class PaneLevelOne extends Pane {
         camera = new Camera(new Location(0, 500), 100, 1280, 720);
 
         //Level
-        level = new Level(this, camera);
+        level = new Level(this, camera,displayables);
 
         Location checkpoint = new Location(0, 100);
         //Setting entities
@@ -75,22 +76,24 @@ public class PaneLevelOne extends Pane {
         enemies = new ArrayList<>();
         entities = new ArrayList<>();
 
-        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this);
+        obelix = factory.newObelix(0, 1820,level.getBlocks(),entities,this,displayables);
         entities.add(obelix);
         obelix.setCheckpoint(checkpoint);
         double legionaryPositionX;
         for (double i = 0.0; i < 5; i++){
             legionaryPositionX = i * 600 + 300;
-            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix));
+            enemies.add(factory.newDefaultLegionary(legionaryPositionX, 1820,level.getBlocks(),entities,obelix,displayables));
             entities.add(enemies.get(enemies.size()-1));
         }
 
-
+        idefix = new Idefix(new Location(4100,2000 - 31 * 1.25),this,camera,displayables);
         //Focus camera on Obelix
         camera.setFocus(obelix);
 
         //Setting Obelix HP label
         setObelixHPLabel();
+
+        setScoreLabel();
 
         //Key handlers
         KeyFactory keyFactory = new KeyFactory();
@@ -105,7 +108,7 @@ public class PaneLevelOne extends Pane {
         gameLoop.play();
 
         healPotions = new ArrayList<>();
-        healPotions.add(new HealPotion(new Location(2000,1820),this,camera));
+        healPotions.add(new HealPotion(new Location(2000,1820),this,camera,displayables));
     }
 
     private void setObelixHPLabel() {
@@ -115,6 +118,16 @@ public class PaneLevelOne extends Pane {
         obelixHpLabel.setTranslateY(40);
         obelixHpLabel.setTranslateX(1150);
         this.getChildren().add(obelixHpLabel);
+    }
+
+    private void setScoreLabel() {
+        score = 0;
+        scoreLabel = new Label("SCORE: 0");
+        scoreLabel.setFont(new Font("Arial", 30));
+        scoreLabel.setTextFill(Color.BLACK);
+        scoreLabel.setTranslateY(40);
+        scoreLabel.setTranslateX(100);
+        this.getChildren().add(scoreLabel);
     }
 
     private void addBackground() {
@@ -148,6 +161,7 @@ public class PaneLevelOne extends Pane {
         camera.update();
         // obelix.updateSprite(); //Update sprite
         obelixHpLabel.setText("HP: " + obelix.getHp()); //Update Hp
+        scoreLabel.setText("SCORE: " + score);
 
         // supp des légions morts après la fin de l'anim
         enemies.removeIf(enemy -> {
@@ -174,19 +188,19 @@ public class PaneLevelOne extends Pane {
         obelix.checkLandingStateChange();
 
 
-        List<HealPotion> toRemove = new ArrayList<>();
+        toRemove = new ArrayList<>();
         for(HealPotion healPotion:healPotions){
-            healPotion.update();
-            if (healPotion.check(obelix,this)){
-                toRemove.add(healPotion);
-            }
+            healPotion.evaluate(obelix,this);
         }
         healPotions.removeAll(toRemove);
         obelix.updateSprite();
 
-        //Display a block
-        for(Block block : level.getBlocks()){
-            block.display();
+        if (obelix.getRectangle().intersects(idefix.getRectangle().getBoundsInParent())){
+            handleObelixVictory();
+        }
+
+        for (Displayable displayable:displayables) {
+            displayable.display();
         }
     }
 
@@ -203,7 +217,7 @@ public class PaneLevelOne extends Pane {
     public void handleObelixVictory() {
         if (gameLoop != null) gameLoop.stop();
         try {
-            manager.showVictoryScreen(stage, scene);
+            manager.showVictoryScreen(stage, scene,score);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -212,15 +226,14 @@ public class PaneLevelOne extends Pane {
 
 public void kill(List<Enemy> enemies2) {
         for (Enemy enemy: enemies2) {
-            if (enemy instanceof Legionary) continue; 
-            
+            score += 10;
             enemy.destroy();
             this.enemies.remove(enemy);
         }
     }
 
     public void removeItem(HealPotion potion){
-        healPotions.remove(potion);
+        toRemove.add(potion);
     }
     
 }
