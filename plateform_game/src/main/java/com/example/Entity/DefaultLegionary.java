@@ -18,7 +18,7 @@ public class DefaultLegionary extends Legionary {
 
     public boolean hitHead(Component component) {
             if (head.collide(component)) {
-                this.movementState = MovementState.Death;
+                this.setMovementState(MovementState.Death);
                 return true; // collision confirmée
             }
             return false; // pas de collision

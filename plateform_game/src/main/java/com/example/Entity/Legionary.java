@@ -12,7 +12,7 @@ public abstract class Legionary extends Enemy {
 
     public enum MovementState {WalkLeft,WalkRight,Steady,Death};
     int inertia;
-    public MovementState movementState;
+    private MovementState movementState;
     private final SpriteManagerLegionary spriteManager;
     private boolean facingLeft = false;
     private final Component detectionZone;
@@ -20,7 +20,7 @@ public abstract class Legionary extends Enemy {
     protected boolean patrolLeft;
     protected double leftLimit;
     protected double rightLimit;
-    public int deathTimer = 0;
+    private int deathTimer = 0;
 
     /**
      * Bref
@@ -90,6 +90,10 @@ public abstract class Legionary extends Enemy {
 
     public MovementState getMovementState(){
         return movementState;
+    }
+
+    public void setMovementState(MovementState movementState) {
+        this.movementState = movementState;
     }
 
     private void updateSpeed(){
