@@ -1,99 +1,115 @@
 package com.example.Pane;
 
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.Background;
 import javafx.scene.image.Image;
-import java.io.IOException;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
-public class  PaneNavigationMenu extends Pane {
+public class PaneNavigationMenu extends Pane {
 
-    // Global attributes
-    private PaneManager manager;
+    private final PaneManager paneManager;
+    private final Button startButton;
+    private final Button optionsButton;
+    private final Button quitButton;
 
-    // Constructors
-    public PaneNavigationMenu(PaneManager manager) {
-        this.manager = manager;
-        setBackgroundImage();
-    }
+    public PaneNavigationMenu(PaneManager paneManager) {
+        this.paneManager = paneManager;
 
-    // Method to set background image
-    private void setBackgroundImage() {
-        try {
-            // Load image from resources
-            String imagePath = "/asset/pane/navigationmenu.png"; // Change to your image filename
-            Image backgroundImage = new Image(getClass().getResourceAsStream(imagePath));
+        // Set background image
+        Image bgImage = new Image(getClass().getResourceAsStream("/asset/pane/navigationmenu.png"));
+        ImageView bgImageView = new ImageView(bgImage);
+        bgImageView.fitWidthProperty().bind(this.widthProperty());
+        bgImageView.fitHeightProperty().bind(this.heightProperty());
+        getChildren().add(bgImageView);
 
-            // Create BackgroundImage with sizing options
-            BackgroundImage bgImage = new BackgroundImage(
-                    backgroundImage,
-                    BackgroundRepeat.NO_REPEAT,   // Don't repeat horizontally
-                    BackgroundRepeat.NO_REPEAT,   // Don't repeat vertically
-                    BackgroundPosition.CENTER,     // Center the image
-                    new BackgroundSize(
-                            BackgroundSize.AUTO,       // Width
-                            BackgroundSize.AUTO,       // Height
-                            false,                     // Don't use width as percentage
-                            false,                     // Don't use height as percentage
-                            true,                      // Contain - fit within pane
-                            false                      // Don't cover - use contain instead
-                    )
-            );
+        // Create buttons
+        startButton = createButton("Start");
+        optionsButton = createButton("Options");
+        quitButton = createButton("Quit");
 
-            // Set background
-            this.setBackground(new Background(bgImage));
+        // Position buttons (adjust X/Y to match your background image)
+//        startButton.setLayoutX(500);
+//        startButton.setLayoutY(400);
 
-        } catch (Exception e) {
-            System.err.println("Error loading background image: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
+//        optionsButton.setLayoutX(500);
+//        optionsButton.setLayoutY(490);
 
-    // Methods
-    public void startNavigationMenu(Stage stage, Scene scene) throws IOException {
+//        quitButton.setLayoutX(500);
+//        quitButton.setLayoutY(580);
 
-        // Buttons
-        Button startGame = new Button("Start");
-        Button quitGame = new Button("Quit");
+        // Add hover effect
+        addHoverEffect(startButton);
+        addHoverEffect(optionsButton);
+        addHoverEffect(quitButton);
 
-        // Position the buttons
-        startGame.setPrefWidth(120);
-        quitGame.setPrefWidth(120);
+        // Add buttons to pane
+        getChildren().addAll(startButton, optionsButton, quitButton);
 
-        // Bind button positions to center them dynamically
-        // Center horizontally
-        startGame.layoutXProperty().bind(
-                this.widthProperty().subtract(startGame.widthProperty()).divide(2)
-        );
-        quitGame.layoutXProperty().bind(
-                this.widthProperty().subtract(quitGame.widthProperty()).divide(2)
-        );
+        // Bind button positions proportionally
+        startButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(startButton.widthProperty().divide(2)));
+        startButton.layoutYProperty().bind(this.heightProperty().multiply(0.55));
 
-        // Center vertically with spacing
-        startGame.layoutYProperty().bind(
-                this.heightProperty().divide(2).subtract(40)
-        );
-        quitGame.layoutYProperty().bind(
-                this.heightProperty().divide(2).add(10)
-        );
+        optionsButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(optionsButton.widthProperty().divide(2)));
+        optionsButton.layoutYProperty().bind(this.heightProperty().multiply(0.67));
+
+        quitButton.layoutXProperty().bind(this.widthProperty().multiply(0.5).subtract(quitButton.widthProperty().divide(2)));
+        quitButton.layoutYProperty().bind(this.heightProperty().multiply(0.8));
+
+        // Bind button size to window size
+        startButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));  // 30% of pane width
+        optionsButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));
+        quitButton.prefWidthProperty().bind(this.widthProperty().multiply(0.3));
+
+        startButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08)); // 8% of pane height
+        optionsButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08));
+        quitButton.prefHeightProperty().bind(this.heightProperty().multiply(0.08));
+
+        // Bind font size to pane width (or height)
+        startButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
+                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
+        ));
+        optionsButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
+                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
+        ));
+        quitButton.styleProperty().bind(this.widthProperty().multiply(0.03).asString(
+                "-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2; -fx-font-size: %.0fpx;"
+        ));
 
         // Add button actions
-        startGame.setOnAction(e -> {
+        startButton.setOnAction(e -> {
+            Stage stage = (Stage) this.getScene().getWindow();
             try {
-                manager.startGame(stage);
-            } catch (IOException ex) {
+                paneManager.startGame(stage);
+            } catch (Exception ex) {
                 ex.printStackTrace();
             }
         });
 
-        quitGame.setOnAction(e -> stage.close());
+        optionsButton.setOnAction(e -> {
+            System.out.println("Options clicked!"); // placeholder
+        });
 
-        this.getChildren().addAll(startGame, quitGame);
+        quitButton.setOnAction(e -> {
+            System.exit(0);
+        });
+    }
+
+    private Button createButton(String text) {
+        Button button = new Button(text);
+        button.setPrefWidth(275);
+        button.setPrefHeight(60);
+        button.setFont(Font.font(24));
+        button.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;");
+        button.setAlignment(Pos.CENTER);
+        return button;
+    }
+
+    private void addHoverEffect(Button button) {
+        button.setOnMouseEntered(e -> button.setStyle("-fx-background-color: rgba(255,255,255,0.3); -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;"));
+        button.setOnMouseExited(e -> button.setStyle("-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: white; -fx-border-width: 2;"));
     }
 }
