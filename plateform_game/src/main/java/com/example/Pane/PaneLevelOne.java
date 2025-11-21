@@ -63,7 +63,7 @@ public class PaneLevelOne extends Pane {
         // ajout de background
         addBackground();
         //Setting camera
-        camera = new Camera(new Location(0, 500), 100, 1280, 720);
+        camera = new Camera(new Location(0, 1750), 100, 1280, 720);
 
         //Level
         level = new Level(this, camera,displayables);

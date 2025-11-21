@@ -19,14 +19,14 @@ public class Level {
     // Simple level layout
     // 0 = empty, 1 = ground
     private final int[][] map = {
-            {0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {2,1,3,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {3,2,2,2,2,2,3,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0},
-            {2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0}
+            {0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+            {1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
+            {2,2,2,1,3,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0},
+            {3,2,3,2,2,2,2,2,3,2,2,2,0,0,0,0,0,0,0,0,0,0},
+            {2,3,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0},
+            {2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0},
+            {2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0},
+            {2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0}
 
     };
 
@@ -43,25 +43,28 @@ public class Level {
         double blockDirt2Height = new Image("/dirt_block2.png").getHeight();
         double blockDirt2Width = new Image("/dirt_block2.png").getWidth();
         Rectangle rectangle;
+        // ici je change le debut de la matrice pour mettre des blocs à gauche de x=0
+        double startX = -2 * blockGroundWidth;
+
         for (int row = 0; row < map.length; row++) {
             for (int col = 0; col < map[row].length; col++) {
                 switch (map[row][col]) {
                     case 1:
-                        double a = col * blockGroundWidth;
+                        double a = startX + (col * blockGroundWidth);
                         double b = 1800 + row * blockGroundHeight; // adjust ground height
                         rectangle = new Rectangle(a,b,blockGroundWidth,blockGroundHeight);
                         GroundBlock groundBlock = new GroundBlock(a, b, root,camera,rectangle,displayables);
                         blocks.add(groundBlock);
                         break;
                     case 2:
-                        double c = col * blockDirtWidth;
+                        double c = startX + (col * blockDirtWidth);
                         double d = 1800 + row * blockDirtHeight; // adjust ground height
                         rectangle = new Rectangle(c,d,blockDirtWidth,blockDirtHeight);
                         DirtBlock dirtBlock = new DirtBlock(c, d, root,camera,rectangle,displayables);
                         blocks.add(dirtBlock);
                         break;
                     case 3:
-                        double e = col * blockDirt2Width;
+                        double e = startX + (col * blockDirt2Width);
                         double f = 1800 + row * blockDirt2Height; // adjust ground height
                         rectangle = new Rectangle(e,f,blockDirt2Width,blockDirt2Height);
                         DirtBlock2 dirt2Block = new DirtBlock2(e, f, root,camera,rectangle,displayables);
