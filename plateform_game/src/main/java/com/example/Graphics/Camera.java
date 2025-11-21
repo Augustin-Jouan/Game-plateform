@@ -1,6 +1,7 @@
-package com.example;
+package com.example.Graphics;
 
 import com.example.Entity.Entity;
+import com.example.Location;
 
 public class Camera {
     private final double screenHeight;
