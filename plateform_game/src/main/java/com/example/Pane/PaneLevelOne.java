@@ -133,7 +133,6 @@ public class PaneLevelOne extends Pane {
     private void addBackground() {
         Image backgroundImage = new Image(getClass().getResourceAsStream("/backgroung1.png"));
         this.backgroundView = new ImageView(backgroundImage);
-        this.backgroundView.setFitHeight(720); // Force la hauteur à 720px
         this.getChildren().add(backgroundView);
     }
 
@@ -147,7 +146,7 @@ public class PaneLevelOne extends Pane {
         double parallaxCameraX = camera.getX() * parallaxFactor;
         double parallaxCameraY = camera.getY() * parallaxFactor; 
         double backgroundScreenX = -parallaxCameraX;
-        double backgroundScreenY = -parallaxCameraY +450;
+        double backgroundScreenY = -parallaxCameraY +500;
         if (this.backgroundView != null) {
             this.backgroundView.setX(backgroundScreenX);
             this.backgroundView.setY(backgroundScreenY);
